@@ -1,0 +1,36 @@
+Section,Line Item,Basis / Formula,Conservative (INR),Base (INR),Growth (INR),Tag,Notes
+CAPEX,Machinery & Equipment,One-time,0,0,0,ESTIMATED,Match FILE 03 Section 9
+CAPEX,Land / Security Deposit / Civil,One-time,0,0,0,ESTIMATED,Rental deposit or owned allocation
+CAPEX,Infrastructure & Safety Fit-Out,One-time,0,0,0,ESTIMATED,Electrical, earthing, enclosures, HVAC
+CAPEX,Tooling / Jigs / Prototyping,One-time,0,0,0,ESTIMATED,Non-recurring engineering setup
+CAPEX,Compliance / Testing Reserve,One-time,0,0,0,TO-VERIFY,Third-party / NABL / statutory quotes
+CAPEX,Pre-Operative & Launch Setup,One-time,0,0,0,ESTIMATED,Registrations, manuals, demo unit
+CAPEX,TOTAL CAPEX,=SUM(CAPEX lines),0,0,0,FORMULA,Reconcile in Google Sheet
+Working Capital,Initial Raw Material Buffer (Days),Days x Daily BOM,0,0,0,ASSUMPTION,Adjust lead time for imported parts
+Working Capital,Operating Cash Reserve (Months),Months x Monthly Fixed OPEX,0,0,0,ASSUMPTION,Typically 3-6 months conservative
+Working Capital,TOTAL WORKING CAPITAL,=SUM(WC lines),0,0,0,FORMULA,Add to CAPEX for Initial Investment
+Total Investment,TOTAL INITIAL INVESTMENT,=TOTAL CAPEX + TOTAL WORKING CAPITAL,0,0,0,FORMULA,Indicative capital plan (no funding guarantee)
+Unit Cost,Direct Raw Materials & BOM,Per unit (from FILE 03),0,0,0,ESTIMATED,Reconcile with 02_bom_master.csv
+Unit Cost,Inbound Freight / Duties / Clearing,Per unit,0,0,0,TO-VERIFY,Check live HSN BCD & IGST
+Unit Cost,Direct Assembly & QA Labour,Per unit,0,0,0,ESTIMATED,Hours x loaded hourly wage
+Unit Cost,Utilities & Consumables (Variable),Per unit,0,0,0,ESTIMATED,Power, solder, shielding gas, etc.
+Unit Cost,Packaging & Warranty Reserve,Per unit,0,0,0,ASSUMPTION,Crate/foam + % defect buffer
+Unit Cost,TOTAL MANUFACTURING COST / UNIT,=SUM(Unit Cost lines),0,0,0,FORMULA,Variable cost per unit
+Pricing & Margin,Indicative Net Selling Price / Unit,Ex-GST assumption,0,0,0,ASSUMPTION,Benchmark vs. FILE 02 competitors
+Pricing & Margin,Gross Profit / Unit,=Selling Price - Mfg Cost / Unit,0,0,0,FORMULA,Contribution margin per unit
+Pricing & Margin,Gross Margin %,=(Gross Profit / Selling Price) * 100,0,0,0,FORMULA,Verify sensitivity
+Monthly OPEX,Salaries (Fixed Admin / Sales / Mgmt),Monthly,0,0,0,ESTIMATED,Exclude direct variable assembly if tracked above
+Monthly OPEX,Rent & Utilities (Fixed),Monthly,0,0,0,ESTIMATED,Lease + base power + internet
+Monthly OPEX,Marketing / Sales / Support,Monthly,0,0,0,ASSUMPTION,Demos, travel, digital channels
+Monthly OPEX,Insurance / Software / Compliance,Monthly amortized,0,0,0,ESTIMATED,Annual renewals / 12
+Monthly OPEX,TOTAL MONTHLY FIXED OPEX,=SUM(Monthly OPEX lines),0,0,0,FORMULA,Used for break-even calculation
+Annual Projection,Planned Annual Sales Volume (Units),Assumption,0,0,0,ASSUMPTION,Never assume 100% capacity Day 1
+Annual Projection,Annual Revenue,=Units x Selling Price,0,0,0,FORMULA,Ex-GST indicative revenue
+Annual Projection,Annual Variable Cost,=Units x Mfg Cost / Unit,0,0,0,FORMULA,Direct cost of goods sold
+Annual Projection,Annual Gross Profit,=Annual Revenue - Annual Variable Cost,0,0,0,FORMULA,Revenue minus direct COGS
+Annual Projection,Annual Fixed OPEX,=Monthly Fixed OPEX x 12,0,0,0,FORMULA,12 months fixed overhead
+Annual Projection,Indicative Operating Surplus (EBITDA),=Annual Gross Profit - Annual Fixed OPEX,0,0,0,FORMULA,Pre-tax, pre-interest, pre-depreciation
+Break-Even,Break-Even Units / Month,=Monthly Fixed OPEX / Gross Profit / Unit,0,0,0,FORMULA,Check when Gross Profit > 0
+Break-Even,Break-Even Revenue / Month,=BE Units x Selling Price,0,0,0,FORMULA,Indicative threshold
+
+Disclaimer,,,,,,,"SMart Startups provides business ideas, information, research, education and structured guidance. Financial figures and projections are illustrative planning structures only with zero guarantee of profitability, demand, funding, or returns. Independently verify with local quotes and a qualified Chartered Accountant."
