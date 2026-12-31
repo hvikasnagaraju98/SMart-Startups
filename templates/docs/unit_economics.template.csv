@@ -1,5 +1,0 @@
-Scenario,Cost Category,Line Item,Low (INR),High (INR),Basis,Verification Status,Notes
-Prototype (1 unit),CAPEX,Tools / jigs / test bench,0,0,One-time indicative,INDICATIVE,Replace with local supplier quotes
-Prototype (1 unit),Unit Cost,Direct BOM + assembly,0,0,Per unit indicative,INDICATIVE,Exclude taxes/freight unless noted
-
-Disclaimer,,,,,,,"Illustrative planning model only. Zero guarantee of costs, selling prices, demand, margins, funding, or ROI."
