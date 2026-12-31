@@ -1,17 +1,9 @@
 {
-  "nav.home": "Home",
-  "nav.sectors": "Sectors",
-  "nav.blueprints": "Blueprints",
-  "nav.howItWorks": "How It Works",
-  "nav.about": "About",
-  "nav.viewBlueprint": "View Blueprint",
+  "nav.home": "Basic Statements",
+  "nav.quality": "Quality Statements",
+  "nav.opportunities": "Free Opportunities",
   "common.backToTop": "Back to top",
   "common.disclaimerTitle": "Disclaimer:",
-  "common.disclaimerBody": "SMart Startups provides ideas, information, research, education, and structured guidance only—never guaranteed business success, revenue, funding, grants, approvals, or returns. Technical specifications, market benchmarks, and cost estimates are indicative references requiring independent validation. Customers remain responsible for their own due diligence, safety verification, regulatory compliance, and business decisions.",
-  "common.copyright": "© 2026 SMart Startups. All rights reserved.",
-  "badge.verified-portal": "Verified Portal",
-  "badge.published-std": "Published Standard",
-  "badge.benchmark": "Benchmark",
-  "badge.indicative": "Indicative Estimate",
-  "badge.to-verify": "Verify Before Buying"
+  "common.disclaimerBody": "SMart Startups provides business ideas, information, research, education and structured guidance. It does not guarantee business success, profitability, customer demand, funding, government approvals or financial returns. Investment figures and projections are indicative and subject to actual market conditions. Customers must independently verify information and make their own business decisions.",
+  "common.copyright": "© 2026 SMart Startups. All rights reserved."
 }

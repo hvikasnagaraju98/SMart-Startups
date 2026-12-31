@@ -1,0 +1,53 @@
+name: Deploy Public _site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build strict allow-listed _site directory
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp index.html quality.html smart_startups_home.html smart_startups_robotic_arm.html robots.txt sitemap.xml .nojekyll _site/
+          cp -r assets opportunities blueprints data _site/
+          # Fail fast if any disallowed extension sneaks into _site
+          if find _site -type f \( -name '*.pdf' -o -name '*.csv' -o -name '*.step' -o -name '*.stp' -o -name '*.dxf' -o -name '*.py' -o -name '*.mjs' -o -name '*.md' -o -name '*.xlsx' \) | grep -q .; then
+            echo "ERROR: Disallowed file type detected inside _site/!"
+            exit 1
+          fi
+
+      - name: Upload _site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

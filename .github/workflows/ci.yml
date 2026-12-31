@@ -1,16 +1,16 @@
-name: SMart Startups CI
+name: SMart Startups Public Site CI
 
 on:
   push:
     branches: ["**"]
   pull_request:
-    branches: [main, "improve/**"]
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
-  validate:
+  validate-public-site:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -21,15 +21,82 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Validate JSON schema, templates, links, CSVs & build freshness
-        run: node scripts/build.mjs --check
-
-      - name: Validate Master Opportunity System v2.0 (templates, SVGs, 3-sector checks)
-        run: node scripts/validate-master-system.mjs
-
-      - name: Check JavaScript syntax
+      - name: Check JS syntax
         run: |
-          for f in assets/js/*.js scripts/*.mjs; do
+          for f in assets/js/*.js; do
             echo "Checking $f"
             node --check "$f"
           done
+
+      - name: Assemble allow-listed _site and run security & link checks
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp index.html quality.html smart_startups_home.html smart_startups_robotic_arm.html robots.txt sitemap.xml .nojekyll _site/
+          cp -r assets opportunities blueprints data _site/
+
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import path from "node:path";
+
+            const root = "_site";
+            const forbiddenExts = new Set([".pdf", ".csv", ".step", ".stp", ".dxf", ".py", ".mjs", ".md", ".xlsx"]);
+            const forbiddenPaths = ["downloads", "templates", "tests", "docs", "scripts", "private-packages", "data/blueprints"];
+            const forbiddenLinkRe = /(downloads\/|templates\/|tests\/|docs\/|scripts\/|private-packages\/|data\/blueprints\/|\.pdf\b|\.csv\b|\.step\b|\.dxf\b)/i;
+
+            function walk(dir) {
+              let out = [];
+              for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, ent.name);
+                if (ent.isDirectory()) out = out.concat(walk(full));
+                else out.push(full);
+              }
+              return out;
+            }
+
+            const files = walk(root);
+            const errors = [];
+
+            for (const f of files) {
+              const rel = path.relative(root, f).replace(/\\/g, "/");
+              const ext = path.extname(f).toLowerCase();
+              if (forbiddenExts.has(ext)) errors.push(`Forbidden file type in _site/: ${rel}`);
+              for (const fp of forbiddenPaths) {
+                if (rel === fp || rel.startsWith(fp + "/")) errors.push(`Forbidden path in _site/: ${rel}`);
+              }
+              if (ext === ".html") {
+                const html = fs.readFileSync(f, "utf8");
+                if (forbiddenLinkRe.test(html)) {
+                  const m = html.match(forbiddenLinkRe);
+                  errors.push(`Forbidden reference "${m[0]}" in ${rel}`);
+                }
+                if (/<form\b/i.test(html)) errors.push(`Unexpected <form> (no fake login/payment allowed) in ${rel}`);
+                const hrefRe = /(?:href|src)="([^"]+)"/g;
+                let hm;
+                while ((hm = hrefRe.exec(html))) {
+                  const u = hm[1];
+                  if (/^(https?:|mailto:|tel:|#|data:)/i.test(u)) continue;
+                  const clean = u.split("#")[0].split("?")[0];
+                  if (!clean) continue;
+                  const target = path.resolve(path.dirname(f), clean);
+                  if (!fs.existsSync(target)) errors.push(`Broken local link "${u}" in ${rel}`);
+                }
+              }
+            }
+
+            if (errors.length) {
+              console.error("SECURITY / LINK ERRORS:\n" + errors.map(e => " - " + e).join("\n"));
+              process.exit(1);
+            }
+            console.log(`PASS: ${files.length} public files validated in _site/ (zero leaks, zero broken links, zero forms).`);
+          '
+
+      - name: Verify repo root contains no internal/paid dirs
+        run: |
+          for d in downloads templates tests docs scripts data/blueprints private-packages; do
+            if [ -e "$d" ]; then
+              echo "ERROR: Forbidden internal path present in public repo: $d"
+              exit 1
+            fi
+          done
+          echo "PASS: Public repo contains zero internal/paid directories."
