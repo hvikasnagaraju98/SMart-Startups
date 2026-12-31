@@ -1,6 +1,16 @@
 /* SMart Startups — Lightweight Accessible Horizontal Range-Bar Charts
  * Zero third-party charting dependencies.
  */
+function escapeChartText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  }[ch]));
+}
+
 window.SMartCharts = {
   formatINR(value) {
     return '₹' + Math.round(value).toLocaleString('en-IN');
@@ -18,18 +28,21 @@ window.SMartCharts = {
       .map((item) => {
         const lowPct = Math.min(100, ((item.low || 0) / maxVal) * 100);
         const highPct = Math.min(100, ((item.high || item.value || 0) / maxVal) * 100);
-        const color = item.color || '#FF7A00';
-        const valText =
+        const candidateColor = String(item.color || '#FF7A00');
+        const color = /^#[0-9a-f]{3,8}$/i.test(candidateColor) ? candidateColor : '#FF7A00';
+        const label = escapeChartText(item.label);
+        const valText = escapeChartText(
           item.low !== undefined && item.high !== undefined
             ? `${this.formatINR(item.low)} – ${this.formatINR(item.high)}`
-            : item.valueLabel || this.formatINR(item.value || 0);
+            : item.valueLabel || this.formatINR(item.value || 0)
+        );
         return `
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="font-semibold text-slate-800">${item.label}</span>
+              <span class="font-semibold text-slate-800">${label}</span>
               <span class="font-bold text-slate-700 tabular-nums">${valText}</span>
             </div>
-            <div class="relative h-3 rounded-full bg-slate-100 overflow-hidden" role="img" aria-label="${item.label}: ${valText}">
+            <div class="relative h-3 rounded-full bg-slate-100 overflow-hidden" role="img" aria-label="${label}: ${valText}">
               <div class="absolute inset-y-0 left-0 rounded-full opacity-35" style="width:${highPct.toFixed(1)}%; background:${color};"></div>
               <div class="absolute inset-y-0 left-0 rounded-full" style="width:${(lowPct || highPct).toFixed(1)}%; background:${color};"></div>
             </div>
@@ -39,7 +52,7 @@ window.SMartCharts = {
 
     container.innerHTML = `
       <div class="space-y-3.5">
-        ${opts.caption ? `<div class="text-[11px] font-bold uppercase tracking-widest text-slate-500">${opts.caption}</div>` : ''}
+        ${opts.caption ? `<div class="text-[11px] font-bold uppercase tracking-widest text-slate-500">${escapeChartText(opts.caption)}</div>` : ''}
         ${rowsHtml}
       </div>`;
   }
