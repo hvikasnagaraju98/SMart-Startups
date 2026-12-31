@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartstartups.local/schemas/blueprint.schema.json",
+  "title": "SMart Startups Master Idea Blueprint",
+  "description": "Canonical content schema inherited by every SMart Startups sector idea.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "slug",
+    "sector",
+    "status",
+    "lastVerified",
+    "meta",
+    "hero",
+    "abstract",
+    "marketResearch",
+    "competitors",
+    "technicalArchitecture",
+    "attachments",
+    "bom",
+    "manufacturing",
+    "unitEconomics",
+    "businessModel",
+    "regulatoryAndSchemes",
+    "downloads",
+    "citations",
+    "gapsRegister"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "id": { "type": "string", "pattern": "^SM-S[0-9]{2}-I[0-9]{2}$" },
+    "slug": { "type": "string", "pattern": "^s[0-9]{2}-[0-9]{2}-[a-z0-9-]+$" },
+    "sector": {
+      "type": "object",
+      "required": ["number", "title", "accent"],
+      "properties": {
+        "number": { "type": "string" },
+        "title": { "type": "string" },
+        "accent": { "type": "string", "enum": ["orange", "slate", "green"] }
+      }
+    },
+    "status": { "type": "string", "enum": ["draft", "in-review", "reference-complete", "published"] },
+    "lastVerified": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "meta": {
+      "type": "object",
+      "required": ["title", "description", "language", "version"],
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "language": { "type": "string", "const": "en" },
+        "version": { "type": "string" }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "required": ["eyebrow", "title", "highlight", "subtitle", "quickSpecs"],
+      "properties": {
+        "eyebrow": { "type": "string" },
+        "title": { "type": "string" },
+        "highlight": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "quickSpecs": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["label", "value", "badge"],
+            "properties": {
+              "label": { "type": "string" },
+              "value": { "type": "string" },
+              "badge": { "$ref": "#/$defs/verificationBadge" },
+              "accent": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "abstract": {
+      "type": "object",
+      "required": ["thesis", "summary", "inScope", "outOfScope"],
+      "properties": {
+        "thesis": { "type": "string" },
+        "summary": { "type": "string" },
+        "inScope": { "type": "array", "items": { "type": "string" } },
+        "outOfScope": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "marketResearch": {
+      "type": "object",
+      "required": ["headline", "kpis", "globalPoints", "indiaPoints", "drivers"],
+      "properties": {
+        "headline": { "type": "string" },
+        "kpis": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+        "globalPoints": { "type": "array", "items": { "type": "string" } },
+        "indiaPoints": { "type": "array", "items": { "type": "string" } },
+        "drivers": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "competitors": {
+      "type": "object",
+      "required": ["note", "rows"],
+      "properties": {
+        "note": { "type": "string" },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["model", "category", "dof", "payload", "reach", "repeatability", "priceBand", "badge", "positioning"],
+            "properties": {
+              "model": { "type": "string" },
+              "category": { "type": "string" },
+              "dof": { "type": "string" },
+              "payload": { "type": "string" },
+              "reach": { "type": "string" },
+              "repeatability": { "type": "string" },
+              "priceBand": { "type": "string" },
+              "badge": { "$ref": "#/$defs/verificationBadge" },
+              "positioning": { "type": "string" },
+              "sourceId": { "type": "string" },
+              "isReference": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "technicalArchitecture": {
+      "type": "object",
+      "required": ["overview", "subsystems", "flangeSpec", "controlStack", "safetyInterlocks"],
+      "properties": {
+        "overview": { "type": "string" },
+        "subsystems": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+        "flangeSpec": { "type": "array", "items": { "type": "string" } },
+        "controlStack": { "type": "array", "items": { "type": "string" } },
+        "safetyInterlocks": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "attachments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["badge", "title", "shortDesc", "business", "func", "revenue", "safetyNote"],
+        "properties": {
+          "badge": { "type": "string" },
+          "title": { "type": "string" },
+          "shortDesc": { "type": "string" },
+          "business": { "type": "string" },
+          "func": { "type": "string" },
+          "revenue": { "type": "string" },
+          "safetyNote": { "type": "string" }
+        }
+      }
+    },
+    "bom": {
+      "type": "object",
+      "required": ["currencyNote", "summary", "items"],
+      "properties": {
+        "currencyNote": { "type": "string" },
+        "summary": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["partId", "group", "component", "spec", "qty", "unit", "route", "routeCat", "costLowINR", "costHighINR", "hsCode", "badge"],
+            "properties": {
+              "partId": { "type": "string" },
+              "group": { "type": "string" },
+              "component": { "type": "string" },
+              "spec": { "type": "string" },
+              "qty": { "type": "number", "minimum": 0 },
+              "unit": { "type": "string" },
+              "route": { "type": "string" },
+              "routeCat": { "type": "string", "enum": ["india", "import", "mixed"] },
+              "costLowINR": { "type": "number", "minimum": 0 },
+              "costHighINR": { "type": "number", "minimum": 0 },
+              "hsCode": { "type": "string" },
+              "leadTime": { "type": "string" },
+              "badge": { "$ref": "#/$defs/verificationBadge" },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "manufacturing": {
+      "type": "object",
+      "required": ["footprint", "stages", "zones"],
+      "properties": {
+        "footprint": { "type": "string" },
+        "stages": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+        "zones": { "type": "array", "minItems": 1, "items": { "type": "object" } }
+      }
+    },
+    "unitEconomics": {
+      "type": "object",
+      "required": ["currency", "disclaimer", "fxNote", "scenarios"],
+      "properties": {
+        "currency": { "type": "string", "const": "INR" },
+        "disclaimer": { "type": "string" },
+        "fxNote": { "type": "string" },
+        "scenarios": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "batchSize", "capexItems", "unitCostItems", "referenceSellingBand", "notes"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "batchSize": { "type": "string" },
+              "capexItems": { "type": "array", "items": { "type": "object" } },
+              "unitCostItems": { "type": "array", "items": { "type": "object" } },
+              "referenceSellingBand": { "type": "string" },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "businessModel": {
+      "type": "object",
+      "required": ["segments", "revenueStreams", "roadmap", "trainingTrack"],
+      "properties": {
+        "segments": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+        "revenueStreams": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+        "roadmap": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+        "trainingTrack": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "regulatoryAndSchemes": {
+      "type": "object",
+      "required": ["standards", "schemes"],
+      "properties": {
+        "standards": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+        "schemes": { "type": "array", "minItems": 1, "items": { "type": "object" } }
+      }
+    },
+    "downloads": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type", "title", "description", "filename", "path", "accent"],
+        "properties": {
+          "type": { "type": "string" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "filename": { "type": "string" },
+          "path": { "type": "string" },
+          "accent": { "type": "string" }
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "publisher", "url", "accessDate", "badge"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "publisher": { "type": "string" },
+          "url": { "type": "string" },
+          "accessDate": { "type": "string" },
+          "badge": { "$ref": "#/$defs/verificationBadge" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "gapsRegister": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["area", "gap", "owner", "priority"],
+        "properties": {
+          "area": { "type": "string" },
+          "gap": { "type": "string" },
+          "owner": { "type": "string" },
+          "priority": { "type": "string", "enum": ["High", "Medium", "Low"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "verificationBadge": {
+      "type": "string",
+      "enum": ["verified-portal", "published-std", "benchmark", "indicative", "to-verify"]
+    }
+  }
+}

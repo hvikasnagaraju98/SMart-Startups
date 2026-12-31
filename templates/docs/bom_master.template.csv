@@ -1,0 +1,4 @@
+Part ID,Sub-Assembly,Component,Indicative Spec,Qty,Unit,Sourcing Route,Cost Low (INR),Cost High (INR),HSN Code (To Verify),Lead Time Note,Verification Status,Notes
+P-001,Group Name,Component Name,Material / grade / rating,1,pcs,Make in India,0,0,N/A (Local),1-2 weeks,INDICATIVE,Verify locally with vendor RFQ
+
+Disclaimer,,,,,,,,,,,,"SMart Startups only provides ideas, informational blueprints, and facilitation guidance. Costs and HSN codes are indicative references requiring independent verification."

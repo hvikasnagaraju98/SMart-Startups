@@ -1,0 +1,32 @@
+Scenario,Batch Size,Cost Category,Line Item,Low (INR),High (INR),Verification Status,Notes
+Prototype (1 Unit),1 validation arm,CAPEX,"Mechanical tools, gauges & arbor press",65000,120000,INDICATIVE,Zone 01 starter kit
+Prototype (1 Unit),1 validation arm,CAPEX,"Electronics bench (PSU, crimper, soldering, meter)",45000,95000,INDICATIVE,Zone 02 starter kit
+Prototype (1 Unit),1 validation arm,CAPEX,1 industrial FDM 3D printer & consumables,50000,110000,INDICATIVE,Zone 03 covers/jigs
+Prototype (1 Unit),1 validation arm,CAPEX,"ESD mats, E-stop rig & basic safety enclosure",35000,80000,INDICATIVE,Zone 04 baseline
+Prototype (1 Unit),1 validation arm,CAPEX,Fixtures & one-time CNC CAM setup,30000,65000,INDICATIVE,Non-recurring
+Prototype (1 Unit),1 validation arm,CAPEX Subtotal,Total Indicative Workshop / Setup CAPEX,225000,470000,INDICATIVE,Reconciled sum
+Prototype (1 Unit),1 validation arm,Unit Cost,"Core arm BOM (incl. fasteners, excluding heads)",111500,237000,INDICATIVE,Matches 16 core items in BOM
+Prototype (1 Unit),1 validation arm,Unit Cost,Starter gripper head (HD-01),5500,12000,INDICATIVE,Optional second head extra
+Prototype (1 Unit),1 validation arm,Unit Cost,"Import freight, clearing & contingency (~10%)",11000,25000,INDICATIVE,Verify duties/HSN
+Prototype (1 Unit),1 validation arm,Unit Cost,"Assembly, wiring & calibration labor",12000,24000,INDICATIVE,First-unit learning curve
+Prototype (1 Unit),1 validation arm,Unit Cost Subtotal,Total Indicative Direct Cost per Unit,140000,298000,INDICATIVE,Not for sale (internal R&D & demo unit)
+Pilot Batch (5 Units),5 units,CAPEX,Core workshop tools (Zones 01–04),195000,405000,INDICATIVE,Reused from prototype
+Pilot Batch (5 Units),5 units,CAPEX,Dedicated calibration jig & test stand,45000,95000,INDICATIVE,Improves repeatability QC
+Pilot Batch (5 Units),5 units,CAPEX,Small-batch spare buffer & packaging tooling,25000,55000,INDICATIVE,Wooden crates / foam
+Pilot Batch (5 Units),5 units,CAPEX Subtotal,Total Indicative Workshop / Setup CAPEX,265000,555000,INDICATIVE,Reconciled sum
+Pilot Batch (5 Units),5 units,Unit Cost,Core arm BOM (5-unit batch pricing ~5–8% lower),103000,218000,INDICATIVE,Indicative volume relief
+Pilot Batch (5 Units),5 units,Unit Cost,Starter gripper head (HD-01),5000,11000,INDICATIVE,Standardized jaws
+Pilot Batch (5 Units),5 units,Unit Cost,"Import freight, clearing & packaging",9500,21000,INDICATIVE,Consolidated shipment
+Pilot Batch (5 Units),5 units,Unit Cost,"Assembly, burn-in & QA labor",9500,18000,INDICATIVE,Repeatable SOP
+Pilot Batch (5 Units),5 units,Unit Cost Subtotal,Total Indicative Direct Cost per Unit,127000,268000,INDICATIVE,Indicative study band: ₹2.2L–₹4.2L (validate demand)
+Small Batch (25 Units),25 units,CAPEX,Expanded 2-bench workshop + 2 FDM printers,320000,650000,INDICATIVE,"~1,000–1,200 sq. ft."
+Small Batch (25 Units),25 units,CAPEX,"Production jigs, wire harness boards & burn-in rack",90000,180000,INDICATIVE,Parallel testing
+Small Batch (25 Units),25 units,CAPEX,Compliance / third-party safety testing reserve,150000,450000,INDICATIVE,BIS/NABL quote required
+Small Batch (25 Units),25 units,CAPEX Subtotal,Total Indicative Workshop / Setup CAPEX,560000,1280000,INDICATIVE,Reconciled sum
+Small Batch (25 Units),25 units,Unit Cost,Core arm BOM (25-unit volume negotiation ~12–15%),94500,198000,INDICATIVE,Direct factory MOQ
+Small Batch (25 Units),25 units,Unit Cost,Starter gripper head (HD-01),4500,10000,INDICATIVE,Batch machined fingers
+Small Batch (25 Units),25 units,Unit Cost,Sea/consolidated freight & crate packaging,7500,16500,INDICATIVE,Lower per-unit freight
+Small Batch (25 Units),25 units,Unit Cost,"Assembly, calibration & burn-in labor",7000,13500,INDICATIVE,Trained technicians
+Small Batch (25 Units),25 units,Unit Cost Subtotal,Total Indicative Direct Cost per Unit,113500,238000,INDICATIVE,Indicative study band: ₹2.0L–₹3.8L (validate demand)
+
+Disclaimer,,,,,,,"All figures below are illustrative planning ranges in INR (₹), ex-GST/freight, compiled to structure feasibility study—NOT vendor quotes, financial advice, or profit guarantees. Replace every line item with real local quotes before committing capital."

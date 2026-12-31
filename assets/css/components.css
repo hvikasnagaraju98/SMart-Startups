@@ -1,0 +1,295 @@
+/* SMart Startups — Reusable Component Styles
+ * Shared across Home and all Blueprint pages rendered from the Master Idea Template.
+ */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  font-family: var(--ss-font-sans);
+  background-color: var(--ss-surface);
+  color: var(--ss-ink);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: var(--ss-z-skip);
+  background: var(--ss-ink);
+  color: var(--ss-white);
+  padding: 0.625rem 1rem;
+  border-radius: var(--ss-radius-sub);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s var(--ss-ease);
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid var(--ss-orange);
+  outline-offset: 2px;
+}
+
+/* Ambient floating orbs */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(88px);
+  pointer-events: none;
+  z-index: var(--ss-z-orb);
+  opacity: 0.4;
+  animation: floatOrb 13s ease-in-out infinite alternate;
+}
+
+.orb-orange {
+  background: radial-gradient(circle, rgba(255, 122, 0, 0.52) 0%, rgba(249, 115, 22, 0.12) 68%, transparent 100%);
+}
+
+.orb-green {
+  background: radial-gradient(circle, rgba(0, 155, 31, 0.44) 0%, rgba(11, 138, 30, 0.1) 68%, transparent 100%);
+  animation-delay: -6s;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(26px, -22px) scale(1.06); }
+}
+
+@keyframes orbitSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.orbit-ring {
+  animation: orbitSlow 38s linear infinite;
+  transform-origin: center;
+}
+
+.orbit-ring-reverse {
+  animation: orbitReverse 54s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes floatPill {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.float-pill-1 { animation: floatPill 5.2s ease-in-out infinite; }
+.float-pill-2 { animation: floatPill 6.1s ease-in-out infinite 0.8s; }
+.float-pill-3 { animation: floatPill 5.7s ease-in-out infinite 1.6s; }
+
+/* Frosted surfaces */
+.glass-nav {
+  background: var(--ss-glass-nav-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--ss-line);
+  box-shadow: 0 4px 24px -10px rgba(15, 23, 42, 0.06);
+}
+
+.glass-card {
+  background: var(--ss-glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--ss-glass-border);
+  box-shadow: var(--ss-shadow-card);
+  transition: transform 0.35s var(--ss-ease), box-shadow 0.35s var(--ss-ease), border-color 0.35s var(--ss-ease);
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ss-shadow-card-hover);
+}
+
+.glass-hero-orb {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 249, 0.72));
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: var(--ss-shadow-hero-orb);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+/* Brand gradient text */
+.text-brand-gradient {
+  background: linear-gradient(135deg, var(--ss-orange) 0%, var(--ss-orange-deep) 32%, var(--ss-green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Logos */
+.nav-logo {
+  height: 36px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  display: block;
+}
+
+.hero-logo {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  display: block;
+}
+
+/* Verification status badges */
+.ss-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.625rem;
+  border-radius: var(--ss-radius-pill);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.ss-badge-verified-portal {
+  background: var(--ss-status-verified-bg);
+  color: var(--ss-status-verified-fg);
+  border-color: var(--ss-status-verified-bd);
+}
+
+.ss-badge-published-std {
+  background: var(--ss-status-std-bg);
+  color: var(--ss-status-std-fg);
+  border-color: var(--ss-status-std-bd);
+}
+
+.ss-badge-benchmark {
+  background: var(--ss-status-bench-bg);
+  color: var(--ss-status-bench-fg);
+  border-color: var(--ss-status-bench-bd);
+}
+
+.ss-badge-indicative {
+  background: var(--ss-status-indicative-bg);
+  color: var(--ss-status-indicative-fg);
+  border-color: var(--ss-status-indicative-bd);
+}
+
+.ss-badge-to-verify {
+  background: var(--ss-status-verify-bg);
+  color: var(--ss-status-verify-fg);
+  border-color: var(--ss-status-verify-bd);
+}
+
+/* Interactive active states */
+.att-card.active,
+.tab-btn.active {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(240, 253, 244, 0.85));
+  border-color: rgba(0, 155, 31, 0.45);
+  box-shadow:
+    0 14px 32px -12px rgba(0, 155, 31, 0.18),
+    0 0 0 1.5px rgba(0, 155, 31, 0.35),
+    inset 0 1px 0 #FFFFFF;
+}
+
+.filter-pill.active {
+  background: var(--ss-ink);
+  color: var(--ss-white);
+  border-color: var(--ss-ink);
+}
+
+/* Section Jump Rail (Blueprint pages) */
+.section-rail {
+  scrollbar-width: none;
+}
+.section-rail::-webkit-scrollbar {
+  display: none;
+}
+.section-rail a.active {
+  background: var(--ss-ink);
+  color: var(--ss-white);
+}
+
+/* Table wrapper prevents mobile overflow */
+.ss-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Accessible focus outlines */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--ss-orange);
+  outline-offset: 2px;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s var(--ss-ease), transform 0.7s var(--ss-ease);
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .orb, .orbit-ring, .orbit-ring-reverse, .float-pill-1, .float-pill-2, .float-pill-3 {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .glass-card {
+    transition: none !important;
+  }
+}
+
+/* Clean print styles for downloadable PDF printouts */
+@media print {
+  header, .section-rail, .no-print, .orb {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .glass-card {
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+    break-inside: avoid;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
