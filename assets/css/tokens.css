@@ -1,0 +1,84 @@
+/* SMart Startups — Master Design Tokens
+ * Single source of truth for brand palette, glass surfaces, typography, spacing, and motion.
+ * Used across index.html and every standardized blueprint page.
+ */
+
+:root {
+  /* Brand palette */
+  --ss-orange: #FF7A00;
+  --ss-orange-deep: #F97316;
+  --ss-orange-soft: #FFF7ED;
+  --ss-orange-border: rgba(255, 122, 0, 0.28);
+
+  --ss-green: #009B1F;
+  --ss-green-deep: #0B8A1E;
+  --ss-green-soft: #F0FDF4;
+  --ss-green-border: rgba(0, 155, 31, 0.28);
+
+  /* Neutrals */
+  --ss-ink: #0F172A;
+  --ss-ink-soft: #334155;
+  --ss-muted: #475569;
+  --ss-subtle: #64748B;
+  --ss-surface: #F8FAF9;
+  --ss-surface-alt: #F2F7F3;
+  --ss-white: #FFFFFF;
+  --ss-line: rgba(15, 23, 42, 0.08);
+  --ss-line-strong: rgba(15, 23, 42, 0.14);
+
+  /* Verification status palette */
+  --ss-status-verified-bg: #ECFDF5;
+  --ss-status-verified-fg: #047857;
+  --ss-status-verified-bd: #A7F3D0;
+
+  --ss-status-std-bg: #EFF6FF;
+  --ss-status-std-fg: #1D4ED8;
+  --ss-status-std-bd: #BFDBFE;
+
+  --ss-status-bench-bg: #F1F5F9;
+  --ss-status-bench-fg: #334155;
+  --ss-status-bench-bd: #CBD5E1;
+
+  --ss-status-indicative-bg: #FFF7ED;
+  --ss-status-indicative-fg: #C2410C;
+  --ss-status-indicative-bd: #FED7AA;
+
+  --ss-status-verify-bg: #FFFBEB;
+  --ss-status-verify-fg: #B45309;
+  --ss-status-verify-bd: #FDE68A;
+
+  /* Typography */
+  --ss-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Glassmorphism elevation */
+  --ss-glass-bg: rgba(255, 255, 255, 0.78);
+  --ss-glass-nav-bg: rgba(255, 255, 255, 0.82);
+  --ss-glass-border: rgba(255, 255, 255, 0.92);
+  --ss-shadow-card:
+    0 12px 34px -14px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(15, 23, 42, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --ss-shadow-card-hover:
+    0 20px 44px -16px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(0, 155, 31, 0.2),
+    inset 0 1px 0 #FFFFFF;
+  --ss-shadow-hero-orb:
+    0 30px 70px -18px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(15, 23, 42, 0.05),
+    inset 0 2px 1px #FFFFFF;
+
+  /* Radii */
+  --ss-radius-card: 1.5rem;
+  --ss-radius-sub: 1rem;
+  --ss-radius-pill: 9999px;
+
+  /* Motion */
+  --ss-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-layers */
+  --ss-z-orb: 0;
+  --ss-z-content: 10;
+  --ss-z-rail: 30;
+  --ss-z-nav: 50;
+  --ss-z-skip: 100;
+}

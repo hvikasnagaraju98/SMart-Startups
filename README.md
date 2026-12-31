@@ -1,43 +1,45 @@
 # SMart Startups
 
-Practical research, education, and step-by-step manufacturing blueprints—built for founders, workshops, and learners turning real-world ideas into buildable products.
+Practical research, education, and standardized manufacturing blueprints—built for founders, workshops, and learners turning real-world ideas into buildable products.
 
-## Core Sectors
+## Current Development Focus
 
-1. **Sector 01 — Manufacturing, Industrial Development & Technology Products** *(Active)*
-   - Idea 01: **Modular 6-Axis Robotic Arm** (`One Core Arm, Multiple Business Attachments`)
-2. **Sector 02 — Energy, Mobility & Infrastructure** *(Blueprints Coming Soon)*
-   - Drafting: Modular EV Battery Pack & BMS
-3. **Sector 03 — Agriculture, Food, Healthcare & Essential Industries** *(Blueprints Coming Soon)*
-   - Drafting: Solar Hybrid Food Dehydrator
+**Sector 01 · Idea 01 — Modular 6-Axis Robotic Arm (`SM-S01-I01`)** is the **Master Reference Blueprint** and reusable template for the entire SMart Startups platform. Sectors 02 and 03 remain in the strategic roadmap and are intentionally paused until `SM-S01-I01` is approved as complete.
 
-## Repository Structure
+## Platform Architecture
 
-| File | Description |
+| Path | Purpose |
 | --- | --- |
-| `index.html` | Main SMart Startups landing page (canonical home page) |
-| `smart_startups_home.html` | Lightweight redirect to `index.html` for backward compatibility |
-| `smart_startups_robotic_arm.html` | Interactive blueprint page for Sector 01 · Idea 01 (Modular 6-Axis Robotic Arm) |
-| `02_bom_master.csv` | Indicative Master Bill of Materials (Local vs. Import sourcing routes) |
-| `04_workshop_and_safety.md` | Lean 4-zone workshop setup & pre-operation safety checklist |
-| `s01_01_robotic_arm_package.md` | Launch content pack (Instagram Reels & YouTube scripts), verified sources & Govt scheme references |
-| `Smart Startups Logo with Arrow Symbol.png` | Brand logo asset |
+| `index.html` | Canonical landing page (uses shared design tokens & JS shell) |
+| `blueprints/s01-01-robotic-arm.html` | Generated static Master Reference page for `SM-S01-I01` |
+| `data/blueprints/s01-01-robotic-arm.json` | Single source of truth for `SM-S01-I01` content, BOM, & unit economics |
+| `data/catalog.json` | Platform registry of sectors & ideas |
+| `data/i18n/` | English primary (`en.json`) + future Kannada slot (`kn.json`, disabled) |
+| `downloads/s01-01-robotic-arm/` | Complete 7-file downloadable package (MD research, BOM CSV, unit-economics CSV, workshop/safety, regulatory, launch scripts, quick spec & interface sheet) |
+| `assets/css/` | Shared design tokens (`tokens.css`) & component styles (`components.css`) |
+| `assets/js/` | Shared shell, SVG charts, bilingual hook & blueprint interactions |
+| `assets/img/smart-startups-logo.png` | Optimized transparent logo (161 KB, URL-safe filename) |
+| `templates/` | JSON Schema (`blueprint.schema.json`), starter JSON & 6 doc templates |
+| `docs/standards/` | Research methodology, documentation standards, component architecture, onboarding & QC checklist |
+| `scripts/build.mjs` | Zero-dependency validator & static page/CSV generator |
+| `smart_startups_home.html` / `smart_startups_robotic_arm.html` | Legacy redirects preserving old links |
 
-## Local Preview
+## Build & Local Preview
 
-Since this is a static HTML site with no build step required, open `index.html` directly in a browser or serve the folder locally:
+Requires Node.js (no `npm install` needed):
 
 ```powershell
-# Using Python (if installed)
-python -m http.server 8000
+# Validate schema, regenerate BOM/unit-economics CSVs & static blueprint HTML
+node scripts/build.mjs
+
+# Preview locally
+npx serve .   # or any static HTTP server
 ```
 
-Then visit `http://localhost:8000`.
+## GitHub Pages Deployment
 
-## Deployment
-
-This repository can be deployed directly with **GitHub Pages** from the `main` branch root (`/`).
+The repository includes `.nojekyll` and exact-case URL-safe asset paths for clean static serving from GitHub Pages.
 
 ## Disclaimer
 
-SMart Startups provides ideas, research, education, and structured guidance only—never guaranteed business success, revenue, funding, grants, approvals, or returns. Technical specifications and sourcing routes are indicative references requiring independent validation. Customers remain responsible for their own due diligence, safety verification, regulatory compliance, and business decisions.
+SMart Startups provides ideas, research, education, and structured guidance only—never guaranteed business success, revenue, funding, grants, approvals, or returns. Technical specifications, market benchmarks, and cost estimates are indicative references requiring independent validation. Customers remain responsible for their own due diligence, safety verification, regulatory compliance, and business decisions.

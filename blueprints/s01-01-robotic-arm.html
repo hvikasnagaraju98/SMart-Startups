@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMart Startups — Modular 6-Axis Robotic Arm Blueprint (SM-S01-I01)</title>
+  <meta name="description" content="Master reference blueprint for a Modular 6-Axis Robotic Arm: global &amp; India market research, competitor benchmarking, J1–J6 architecture, component-level BOM, indicative INR unit economics, 5-stage SOP, standards, and govt portals." />
+  <meta property="og:title" content="SMart Startups — Modular 6-Axis Robotic Arm Blueprint (SM-S01-I01)" />
+  <meta property="og:description" content="Master reference blueprint for a Modular 6-Axis Robotic Arm: global &amp; India market research, competitor benchmarking, J1–J6 architecture, component-level BOM, indicative INR unit economics, 5-stage SOP, standards, and govt portals." />
+  <meta property="og:type" content="article" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23ffffff'/%3E%3Cpath d='M7 24C5 18 9 11 15 11C19 11 21 14 23 19L30 10' stroke='%23FF7A00' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M23 19L31 9M31 9H25M31 9V15' stroke='%23009B1F' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"SMart Startups — Modular 6-Axis Robotic Arm Blueprint (SM-S01-I01)","description":"Master reference blueprint for a Modular 6-Axis Robotic Arm: global & India market research, competitor benchmarking, J1–J6 architecture, component-level BOM, indicative INR unit economics, 5-stage SOP, standards, and govt portals.","identifier":"SM-S01-I01","version":"2.0","dateModified":"2026-12-31","inLanguage":"en","publisher":{"@type":"Organization","name":"SMart Startups"}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              orange: '#FF7A00',
+              orangeDeep: '#F97316',
+              green: '#009B1F',
+              greenDeep: '#0B8A1E',
+              ink: '#0F172A',
+              muted: '#475569',
+              surface: '#F8FAF9'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body class="min-h-screen relative selection:bg-orange-100 selection:text-slate-900">
+  <a href="#main-content" class="skip-link">Skip to blueprint content</a>
+
+  <!-- Shared Sticky Header -->
+  <header class="glass-nav sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-2.5 shrink-0 group" title="Back to Home">
+        <div class="h-11 px-2.5 rounded-2xl bg-white/95 border border-slate-200/80 shadow-sm flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+          <img src="../assets/img/smart-startups-logo.png" alt="SMart Startups" class="nav-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="hidden items-center gap-1.5" aria-hidden="true">
+            <svg viewBox="0 0 36 28" class="w-8 h-6" fill="none">
+              <path d="M5 20C3 14 7 7 13 7C17 7 19 10 21 15L29 6" stroke="#FF7A00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 15L31 5M31 5H24M31 5V12" stroke="#009B1F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-xs font-extrabold tracking-tight text-brand-green">SMart</span>
+          </div>
+        </div>
+        <div class="leading-tight hidden sm:block">
+          <div class="text-sm font-extrabold tracking-tight text-brand-green">
+            <span class="text-brand-orange">S</span>Mart <span class="text-slate-900">Startups</span>
+          </div>
+          <div class="text-[10px] font-medium uppercase tracking-widest text-slate-500">SM-S01-I01 · v2.0</div>
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1 bg-white/65 border border-slate-200/75 rounded-full p-1">
+        <a href="../index.html" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-brand-orange hover:bg-white transition-all" data-i18n="nav.home">← Home</a>
+        <a href="#market" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Market</a>
+        <a href="#architecture" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Architecture</a>
+        <a href="#bom" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all">BOM</a>
+        <a href="#economics" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Economics</a>
+        <a href="#downloads" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Downloads</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold bg-green-50 text-brand-green border border-green-200">
+          Verified 2026-12-31
+        </span>
+        <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu()" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/90 border border-slate-200/80 text-slate-700 shadow-sm" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200/70 bg-white/95 backdrop-blur-xl px-4 py-3 space-y-1 shadow-lg max-h-[70vh] overflow-y-auto">
+      <a href="../index.html" onclick="closeMobileMenu()" class="block px-4 py-2 rounded-xl text-sm font-semibold text-brand-orange hover:bg-orange-50">← Home</a>
+      <a href="#abstract" onclick="closeMobileMenu()" class="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-green-50 hover:text-brand-green">00 Abstract</a>
+      <a href="#market" onclick="closeMobileMenu()" class="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-green-50 hover:text-brand-green">01 Market</a>
+      <a href="#competitors" onclick="closeMobileMenu()" class="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-green-50 hover:text-brand-green">02 Benchmarks</a>
+      <a href="#architecture" onclick="closeMobileMenu()" class="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-green-50 hover:text-brand-green">03 Architecture</a>
+      <a href="#attachments" onclick="closeMobileMenu()" class="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-green-50 hover:text-brand-green">04 Attachments</a>
+      <a href="#bom" onclick="closeMobileMenu()" class="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-green-50 hover:text-brand-green">05 BOM</a>
+      <a href="#manufacturing" onclick="closeMobileMenu()" class="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-green-50 hover:text-brand-green">06 Workshop</a>
+      <a href="#economics" onclick="closeMobileMenu()" class="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-green-50 hover:text-brand-green">07 Economics</a>
+      <a href="#business" onclick="closeMobileMenu()" class="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-green-50 hover:text-brand-green">08 Model &amp; Roadmap</a>
+      <a href="#regulatory" onclick="closeMobileMenu()" class="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-green-50 hover:text-brand-green">09 Standards &amp; Govt</a>
+      <a href="#downloads" onclick="closeMobileMenu()" class="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-green-50 hover:text-brand-green">10 Downloads &amp; Sources</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="relative overflow-hidden">
+    <!-- Hero -->
+    <section id="top" class="relative pt-12 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-200/70 bg-gradient-to-b from-white via-[#F8FAF9] to-[#F3F7F4]">
+      <div class="orb orb-orange w-72 h-72 sm:w-96 sm:h-96 -top-12 -left-16"></div>
+      <div class="orb orb-green w-80 h-80 sm:w-[28rem] sm:h-[28rem] top-12 -right-20"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200/80 shadow-sm mb-5">
+              <span class="w-2 h-2 rounded-full bg-brand-orange"></span>
+              <span class="text-[11px] font-semibold tracking-wide text-slate-700 uppercase">Sector 01 · Idea 01 · SM-S01-I01 · Master Reference</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08] mb-4">
+              Modular 6-Axis <span class="text-brand-gradient">Robotic Arm</span>
+            </h1>
+            <p class="text-base sm:text-xl font-medium text-slate-600 mb-7 max-w-2xl mx-auto lg:mx-0 leading-relaxed">Standardized Manufacturing Blueprint — Desktop to Light-Industrial</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto lg:mx-0 mb-5">
+              
+              <div class="glass-card rounded-2xl p-3.5 text-left">
+                <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Target Payload</div>
+                <div class="text-sm sm:text-base font-bold text-slate-900">~1.0–2.5 kg</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5 text-left">
+                <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Target Reach</div>
+                <div class="text-sm sm:text-base font-bold text-slate-900">~500–750 mm</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5 text-left">
+                <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Repeatability</div>
+                <div class="text-sm sm:text-base font-bold text-slate-900">±0.1–0.2 mm</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5 text-left">
+                <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Sourcing Model</div>
+                <div class="text-sm sm:text-base font-bold text-brand-green">Local + Import</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs text-slate-500">
+              <span class="ss-badge ss-badge-indicative">Indicative Estimate</span>
+              <span>Concept Reference Blueprint — Not production-ready, commercially validated, or certified · Last verified 2026-12-31</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex items-center justify-center">
+            <div class="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+              <svg viewBox="0 0 360 360" class="w-full h-full absolute inset-0" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FF7A00" stop-opacity="0.7" />
+                    <stop offset="50%" stop-color="#CBD5E1" stop-opacity="0.3" />
+                    <stop offset="100%" stop-color="#009B1F" stop-opacity="0.75" />
+                  </linearGradient>
+                </defs>
+                <g class="orbit-ring">
+                  <circle cx="180" cy="180" r="162" stroke="url(#ringGrad)" stroke-width="1.5" stroke-dasharray="10 10" />
+                  <circle cx="180" cy="18" r="5" fill="#FF7A00" />
+                  <circle cx="342" cy="180" r="4" fill="#009B1F" />
+                </g>
+                <g class="orbit-ring-reverse">
+                  <circle cx="180" cy="180" r="134" stroke="rgba(15,23,42,0.09)" stroke-width="1" stroke-dasharray="4 14" />
+                  <circle cx="180" cy="46" r="3.5" fill="#009B1F" opacity="0.8" />
+                </g>
+              </svg>
+              <div class="glass-hero-orb relative z-10 w-44 h-44 sm:w-52 sm:h-52 rounded-full flex items-center justify-center p-5">
+                <img src="../assets/img/smart-startups-logo.png" alt="SMart Startups" class="hero-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="hidden flex-col items-center justify-center text-center" aria-hidden="true">
+                  <span class="text-sm font-extrabold text-brand-green">SMart Startups</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Section Jump Rail -->
+    <div class="sticky top-16 sm:top-20 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/70">
+      <nav aria-label="Blueprint sections" class="section-rail max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-1.5 overflow-x-auto">
+        <a href="#abstract" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">00 Abstract</a>
+        <a href="#market" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">01 Market</a>
+        <a href="#competitors" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">02 Benchmarks</a>
+        <a href="#architecture" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">03 Architecture</a>
+        <a href="#attachments" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">04 Attachments</a>
+        <a href="#bom" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">05 BOM</a>
+        <a href="#manufacturing" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">06 Workshop</a>
+        <a href="#economics" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">07 Economics</a>
+        <a href="#business" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">08 Model &amp; Roadmap</a>
+        <a href="#regulatory" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">09 Standards &amp; Govt</a>
+        <a href="#downloads" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">10 Downloads &amp; Sources</a>
+      </nav>
+    </div>
+
+    <!-- 00 Abstract & Scope -->
+    <section id="abstract" class="py-14 sm:py-20 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-3xl p-6 sm:p-10">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="inline-flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-50 text-brand-orange border border-orange-200/70">00</span>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Executive Abstract &amp; Scope</h2>
+            </div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-slate-400">SM-S01-I01 · Master Reference</span>
+          </div>
+          <p class="text-base sm:text-lg font-semibold text-slate-900 mb-3">One standardized 6-axis core arm paired with six quick-change business heads keeps SKUs low, fabrication local, and deployment flexible for SMEs, labs, and workshops.</p>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6 max-w-4xl">This SMart Startups master reference blueprint outlines a practical &#39;One Core Arm, Multiple Business Attachments&#39; approach for studying and prototyping a desktop-to-light-industrial 6-axis robotic arm in India under Sector 01. Instead of designing separate machines for every industry, one base platform with a universal quick-change tool flange supports grippers, diode lasers, syringe dispensers, paste extruders, vision inspection cameras, and college training kits. Structural aluminum links, bases, and enclosures can be machined locally via CNC and sheet-metal job shops, while precision motors, reducers, and optical/electronic cores are selectively imported.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div class="p-5 rounded-2xl bg-green-50/70 border border-green-200/70">
+              <div class="text-xs font-bold uppercase tracking-wider text-brand-green mb-2.5">In Scope (What This Blueprint Provides)</div>
+              <ul class="space-y-1.5 text-sm text-slate-700">
+                <li class="flex gap-2"><span class="text-brand-green font-bold">✓</span><span>Global and India market context with cited IFR benchmarks</span></li><li class="flex gap-2"><span class="text-brand-green font-bold">✓</span><span>5-model competitor comparison spanning education to cobot tiers</span></li><li class="flex gap-2"><span class="text-brand-green font-bold">✓</span><span>Indicative J1–J6 architecture, universal flange concept &amp; 18-line component BOM</span></li><li class="flex gap-2"><span class="text-brand-green font-bold">✓</span><span>Illustrative INR investment &amp; batch unit-economics planning model</span></li><li class="flex gap-2"><span class="text-brand-green font-bold">✓</span><span>5-stage assembly workflow, 4-zone lean workshop, safety &amp; govt portal links</span></li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-orange-50/60 border border-orange-200/70">
+              <div class="text-xs font-bold uppercase tracking-wider text-orange-700 mb-2.5">Out of Scope (Independent Verification Required)</div>
+              <ul class="space-y-1.5 text-sm text-slate-700">
+                <li class="flex gap-2"><span class="text-orange-600 font-bold">!</span><span>Production-ready CAD/STEP files, FEA load sign-off, or PE-stamped safety certificates</span></li><li class="flex gap-2"><span class="text-orange-600 font-bold">!</span><span>Guaranteed vendor pricing, customs duty rulings, or BIS certification outcomes</span></li><li class="flex gap-2"><span class="text-orange-600 font-bold">!</span><span>Guaranteed business success, sales volume, funding, grants, or ROI</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900 text-slate-200 text-xs leading-relaxed">
+            <strong class="text-white">Disclaimer:</strong> SMart Startups provides ideas, information, research, education, and structured guidance only—never guaranteed business success, revenue, funding, grants, approvals, or returns. Technical specifications, market benchmarks, and cost estimates are indicative references requiring independent validation. Customers remain responsible for their own due diligence, safety verification, regulatory compliance, and business decisions.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Market Research -->
+    <section id="market" class="py-14 sm:py-20 bg-white/55 border-y border-slate-200/70 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div class="inline-flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-green-50 text-brand-green border border-green-200/70">01</span>
+            <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Global &amp; Indian Context</span>
+          </div>
+          <span class="ss-badge ss-badge-benchmark">Benchmark</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-3">Market Research &amp; Demand Drivers</h2>
+        <p class="text-sm sm:text-base text-slate-600 max-w-4xl mb-8">Global industrial robot deployment crossed 5 million operational units in 2025, while India ranks 6th globally in annual installations with ~27% CAGR (2020–2025).</p>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Global Installs (2024)</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">542,000</div>
+            <div class="text-xs text-slate-500 mb-2">2nd-highest year on record · IFR</div>
+            <div class="flex items-center justify-between gap-2"><span class="ss-badge ss-badge-benchmark">Benchmark</span> <a href="#cite-C1" class="text-[11px] font-bold text-brand-orange hover:underline">[C1]</a></div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Global Stock (2025)</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">&gt;5.0M</div>
+            <div class="text-xs text-slate-500 mb-2">Secondary summary citing IFR; +11% installs</div>
+            <div class="flex items-center justify-between gap-2"><span class="ss-badge ss-badge-to-verify">Verify Before Buying</span> <a href="#cite-C2" class="text-[11px] font-bold text-brand-orange hover:underline">[C2]</a></div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">India Installs (2024)</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">9,120</div>
+            <div class="text-xs text-slate-500 mb-2">+7% YoY · #6 market globally · IFR</div>
+            <div class="flex items-center justify-between gap-2"><span class="ss-badge ss-badge-benchmark">Benchmark</span> <a href="#cite-C3" class="text-[11px] font-bold text-brand-orange hover:underline">[C3]</a></div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">India Installs (2025)</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">~10,500</div>
+            <div class="text-xs text-slate-500 mb-2">Secondary citing IFR · ~27% CAGR (2020–25)</div>
+            <div class="flex items-center justify-between gap-2"><span class="ss-badge ss-badge-to-verify">Verify Before Buying</span> <a href="#cite-C4" class="text-[11px] font-bold text-brand-orange hover:underline">[C4]</a></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="glass-card rounded-2xl p-6 border-t-4 border-t-slate-400">
+            <h3 class="text-base font-bold text-slate-900 mb-3">Global Snapshot</h3>
+            <ul class="space-y-2.5 text-sm text-slate-600 leading-relaxed"><li class="flex gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-500 mt-2 shrink-0"></span><span>Global factory installations reached 542,000 units in 2024 with 4.66M operational stock (+9% YoY), per IFR World Robotics press releases [C1].</span></li><li class="flex gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-500 mt-2 shrink-0"></span><span>In 2025, secondary summaries citing IFR report annual global installations surpassed 600,000 units (+11% YoY), pushing total operational stock past 5 million units [C2] — confirm against official IFR release.</span></li><li class="flex gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-500 mt-2 shrink-0"></span><span>Asia accounts for roughly 74%–76% of annual new industrial robot deployments globally, anchoring both component supply chains and demand [C1, C4].</span></li></ul>
+          </div>
+          <div class="glass-card rounded-2xl p-6 border-t-4 border-t-brand-orange">
+            <h3 class="text-base font-bold text-slate-900 mb-3">India Snapshot</h3>
+            <ul class="space-y-2.5 text-sm text-slate-600 leading-relaxed"><li class="flex gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-orange mt-2 shrink-0"></span><span>India ranked 6th globally in annual industrial robot installations in 2024 (9,120 units) and 10th in operational stock (52,570 units) [C3].</span></li><li class="flex gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-orange mt-2 shrink-0"></span><span>Automotive remains the largest sector (~45% share), while rubber/plastics/chemicals (+33%) and metal industries (+30%) led non-automotive expansion in 2024 [C3].</span></li><li class="flex gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-orange mt-2 shrink-0"></span><span>Low robot density compared with mature manufacturing economies leaves substantial white space for affordable, serviceable light-automation and training platforms [C3].</span></li></ul>
+          </div>
+          <div class="glass-card rounded-2xl p-6 border-t-4 border-t-brand-green">
+            <h3 class="text-base font-bold text-slate-900 mb-3">Key Adoption Drivers</h3>
+            <ul class="space-y-2.5 text-sm text-slate-600 leading-relaxed"><li class="flex gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-2 shrink-0"></span><span>PLI-backed domestic electronics, EV, and automotive component manufacturing expansion [C3].</span></li><li class="flex gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-2 shrink-0"></span><span>SME workshops seeking repeatable pick-and-place, dispensing, marking, and inspection without USD 30,000+ cobot CAPEX.</span></li><li class="flex gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-2 shrink-0"></span><span>Engineering colleges, polytechnics, and ITIs expanding hands-on robotics, kinematics, and automation labs.</span></li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Competitor Benchmarking -->
+    <section id="competitors" class="py-14 sm:py-20 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="inline-flex items-center gap-2.5 mb-3">
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-50 text-brand-orange border border-orange-200/70">02</span>
+          <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Reference Positioning</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-3">Competitor Benchmarking</h2>
+        <p class="text-sm text-slate-600 max-w-4xl mb-6">Public specifications and approximate international list/kit prices compiled for reference only. Note that Dobot MG400 is a 4-axis SCARA desktop robot, included because SMEs often cross-shop it against desktop 6-axis arms. Actual landed India pricing varies with duties, taxes, and accessories.</p>
+        <div class="glass-card rounded-3xl overflow-hidden">
+          <div class="ss-table-wrap">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-slate-200/80 bg-white/70">
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Model</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">DOF</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Payload</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Reach</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Repeatability</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Approx. Price</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Status</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Positioning</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200/60">
+                
+                <tr class="hover:bg-white/70">
+                  <td class="py-3.5 px-4 whitespace-nowrap"><div class="font-bold text-slate-900">Elephant Robotics myCobot 280</div><div class="text-[11px] text-slate-500">Entry Education / Maker</div></td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">6-Axis</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">250 g</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">280 mm</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">±0.5 mm</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap font-semibold">~USD 500–850</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-benchmark">Benchmark</span></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 min-w-[200px]">Affordable Python/ROS learning arm; very light payload limits workshop tasks. <a href="#cite-C5" class="font-bold text-brand-orange hover:underline">[C5]</a></td>
+                </tr>
+                <tr class="hover:bg-white/70">
+                  <td class="py-3.5 px-4 whitespace-nowrap"><div class="font-bold text-slate-900">Annin Robotics AR4 (MK3–MK5)</div><div class="text-[11px] text-slate-500">Open-Source Desktop</div></td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">6-Axis</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">~1.0–1.9 kg</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">600–675 mm</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">±0.2–0.25 mm</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap font-semibold">~USD 1,000–2,500 (kit/self)</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-benchmark">Benchmark</span></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 min-w-[200px]">Closest open stepper benchmark; no safety cert (requires guarding/enclosure). <a href="#cite-C6" class="font-bold text-brand-orange hover:underline">[C6]</a></td>
+                </tr>
+                <tr class="hover:bg-white/70">
+                  <td class="py-3.5 px-4 whitespace-nowrap"><div class="font-bold text-slate-900">Dobot MG400</div><div class="text-[11px] text-slate-500">Desktop Industrial (SCARA)</div></td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">4-Axis</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">500–750 g</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">440 mm</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">±0.05 mm</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap font-semibold">~USD 2,200–2,900</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-benchmark">Benchmark</span></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 min-w-[200px]">High repeatability, compact footprint; lacks 6-axis tool tilt flexibility. <a href="#cite-C7" class="font-bold text-brand-orange hover:underline">[C7]</a></td>
+                </tr>
+                <tr class="hover:bg-white/70">
+                  <td class="py-3.5 px-4 whitespace-nowrap"><div class="font-bold text-slate-900">uFactory Lite 6</div><div class="text-[11px] text-slate-500">Desktop Pro / Lab</div></td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">6-Axis</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">600 g</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">440 mm</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">±0.2–0.5 mm</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap font-semibold">~USD 2,999</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-benchmark">Benchmark</span></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 min-w-[200px]">Compact harmonic-drive arm with strong studio/ROS2 software; official spec lists ±0.5 mm (some resellers quote ±0.2 mm). <a href="#cite-C8" class="font-bold text-brand-orange hover:underline">[C8]</a></td>
+                </tr>
+                <tr class="hover:bg-white/70">
+                  <td class="py-3.5 px-4 whitespace-nowrap"><div class="font-bold text-slate-900">Universal Robots UR3e</div><div class="text-[11px] text-slate-500">Industrial Cobot</div></td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">6-Axis</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">3.0 kg</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">500 mm</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">±0.03 mm</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap font-semibold">~USD 30,000–35,000+</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-benchmark">Benchmark</span></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 min-w-[200px]">Safety-certified (ISO 10218-1 / PLd Cat. 3) industrial benchmark; high CAPEX. <a href="#cite-C9" class="font-bold text-brand-orange hover:underline">[C9]</a></td>
+                </tr>
+                <tr class="bg-green-50/60 font-medium">
+                  <td class="py-3.5 px-4 whitespace-nowrap"><div class="font-bold text-slate-900">SM-S01-I01 (Target Concept)</div><div class="text-[11px] text-slate-500">Modular Workshop &amp; Lab</div></td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">6-Axis</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">~1.0–2.5 kg</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">~500–750 mm</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">±0.1–0.2 mm</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap font-semibold">Target BOM ₹1.12–2.37L*</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 min-w-[200px]">Localized CNC structure + imported drives + 6 quick-change heads. *Core arm BOM only, excludes certification/margin.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Technical Architecture -->
+    <section id="architecture" class="py-14 sm:py-20 bg-white/55 border-y border-slate-200/70 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+          <div class="inline-flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-green-50 text-brand-green border border-green-200/70">03</span>
+            <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">J1–J6 System Design</span>
+          </div>
+          <span class="ss-badge ss-badge-indicative">Indicative Estimate</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-3">Technical Architecture &amp; Specifications</h2>
+        <p class="text-sm sm:text-base text-slate-600 max-w-4xl mb-8">A classic 6-DOF articulated serial manipulator with a rotating base (J1), shoulder/elbow links (J2–J3), and spherical-style 3-axis wrist (J4–J6) terminating in a standardized quick-change flange. Heavy structural castings are replaced by CNC-machined 6061-T6 aluminum billet and sheet-metal covers for low-volume feasibility in India.</p>
+
+        <div class="glass-card rounded-3xl overflow-hidden mb-6">
+          <div class="ss-table-wrap">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-slate-200/80 bg-white/70">
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Joint</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Subsystem</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Primary Role</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Indicative Specification</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200/60">
+                
+                <tr class="hover:bg-white/70">
+                  <td class="py-3 px-4 font-extrabold text-brand-orange whitespace-nowrap">J1</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">Base &amp; Turntable</td>
+                  <td class="py-3 px-4 text-slate-600">360°-class waist rotation; supports full arm moment</td>
+                  <td class="py-3 px-4 text-slate-700">Cross-roller or thrust bearing + high-ratio reducer</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="hover:bg-white/70">
+                  <td class="py-3 px-4 font-extrabold text-brand-orange whitespace-nowrap">J2</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">Shoulder Pitch</td>
+                  <td class="py-3 px-4 text-slate-600">Primary lift torque joint carrying J3–J6 + payload</td>
+                  <td class="py-3 px-4 text-slate-700">Highest torque stage; closed-loop stepper/servo + brake option</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="hover:bg-white/70">
+                  <td class="py-3 px-4 font-extrabold text-brand-orange whitespace-nowrap">J3</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">Elbow Pitch</td>
+                  <td class="py-3 px-4 text-slate-600">Controls radial extension and reach envelope</td>
+                  <td class="py-3 px-4 text-slate-700">Matched closed-loop drive + planetary/harmonic reducer</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="hover:bg-white/70">
+                  <td class="py-3 px-4 font-extrabold text-brand-orange whitespace-nowrap">J4</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">Wrist Roll</td>
+                  <td class="py-3 px-4 text-slate-600">Orients forearm roll axis before pitch</td>
+                  <td class="py-3 px-4 text-slate-700">Hollow/routed cabling allowance with belt or direct drive</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="hover:bg-white/70">
+                  <td class="py-3 px-4 font-extrabold text-brand-orange whitespace-nowrap">J5</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">Wrist Pitch</td>
+                  <td class="py-3 px-4 text-slate-600">Tilts end-effector perpendicular to work surface</td>
+                  <td class="py-3 px-4 text-slate-700">Compact low-backlash belt/gear drive to minimize wrist mass</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="hover:bg-white/70">
+                  <td class="py-3 px-4 font-extrabold text-brand-orange whitespace-nowrap">J6</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">Tool Flange Roll</td>
+                  <td class="py-3 px-4 text-slate-600">Final rotation + quick-change business head interface</td>
+                  <td class="py-3 px-4 text-slate-700">Standardized bolt pattern + locating dowel + guarded I/O connector</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-brand-orange mb-3">Quick-Change Flange Class</h3>
+            <ul class="space-y-2 text-sm text-slate-600"><li>• Standardized repeatable bolt pattern (ISO 9409-1-50-4-M6 reference class — same mechanical class as UR3e &amp; uFactory Lite 6; confirm CAD tolerances).</li><li>• Hardened locating dowel pin to preserve tool center point (TCP) repeatability across swaps.</li><li>• Dedicated quick-disconnect connector carrying 24V power, digital trigger/enable, and safety interlock loop.</li></ul>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-brand-green mb-3">Control &amp; Firmware Stack</h3>
+            <ul class="space-y-2 text-sm text-slate-600"><li>• 24V/48V DC SMPS powering 6 matched closed-loop stepper or AC/DC servo drivers with step/dir or CANopen/fieldbus interface.</li><li>• Real-time motion controller PCB/MCU executing forward &amp; inverse kinematics, trapezoidal/S-curve trajectories, and homing.</li><li>• Open host interface (Python / serial / ROS2-ready gateway) kept modular so labs and integrators can write custom workflows.</li></ul>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800 mb-3">Safety Interlocks</h3>
+            <ul class="space-y-2 text-sm text-slate-600"><li>• Hardwired dual-channel Emergency Stop (E-stop) cutting motor power independently of software.</li><li>• Hall-effect homing + hard-stop limit checks preventing over-travel crashes on every joint.</li><li>• Mandatory physical guarding or laser-safety enclosure (IEC 60825-1 interlock) whenever Class 3B/4 laser heads are fitted.</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Interactive Quick-Change Attachments -->
+    <section id="attachments" class="py-14 sm:py-20 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="inline-flex items-center gap-2.5 mb-3">
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-50 text-brand-orange border border-orange-200/70">04</span>
+          <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Interactive Ecosystem</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-2">Quick-Change Business Attachments</h2>
+        <p class="text-sm sm:text-base text-slate-600 mb-8 max-w-2xl">Select any head to inspect target businesses, function, repeat-revenue angle, and safety requirements.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <button type="button" onclick="selectAttachment(0)" aria-pressed="true" class="att-card active glass-card rounded-2xl p-5 text-left cursor-pointer">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-brand-orange mb-1.5">Head 01</div>
+              <div class="text-base font-bold text-slate-900 mb-1">Vacuum &amp; Parallel Gripper</div>
+              <div class="text-xs text-slate-500">Pick-and-place, packing &amp; light tending</div>
+            </button>
+            <button type="button" onclick="selectAttachment(1)" aria-pressed="false" class="att-card  glass-card rounded-2xl p-5 text-left cursor-pointer">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-brand-green mb-1.5">Head 02</div>
+              <div class="text-base font-bold text-slate-900 mb-1">Diode Laser Engraving Head</div>
+              <div class="text-xs text-slate-500">Logos, QR codes &amp; serial marking</div>
+            </button>
+            <button type="button" onclick="selectAttachment(2)" aria-pressed="false" class="att-card  glass-card rounded-2xl p-5 text-left cursor-pointer">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-brand-orange mb-1.5">Head 03</div>
+              <div class="text-base font-bold text-slate-900 mb-1">Precision Syringe Dispenser</div>
+              <div class="text-xs text-slate-500">Adhesive, paste, resin &amp; icing</div>
+            </button>
+            <button type="button" onclick="selectAttachment(3)" aria-pressed="false" class="att-card  glass-card rounded-2xl p-5 text-left cursor-pointer">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-brand-green mb-1.5">Head 04</div>
+              <div class="text-base font-bold text-slate-900 mb-1">3D Printing / Paste Extruder</div>
+              <div class="text-xs text-slate-500">Multi-angle prototypes &amp; clay work</div>
+            </button>
+            <button type="button" onclick="selectAttachment(4)" aria-pressed="false" class="att-card  glass-card rounded-2xl p-5 text-left cursor-pointer">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-brand-orange mb-1.5">Head 05</div>
+              <div class="text-base font-bold text-slate-900 mb-1">Vision Camera Inspection Head</div>
+              <div class="text-xs text-slate-500">Defect checks, orientation &amp; sorting</div>
+            </button>
+            <button type="button" onclick="selectAttachment(5)" aria-pressed="false" class="att-card  glass-card rounded-2xl p-5 text-left cursor-pointer">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-brand-green mb-1.5">Head 06</div>
+              <div class="text-base font-bold text-slate-900 mb-1">Education &amp; Training Kit</div>
+              <div class="text-xs text-slate-500">Colleges, ITIs &amp; robotics labs</div>
+            </button>
+          </div>
+          <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 lg:sticky lg:top-36 border-t-4 border-t-brand-green">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span id="detBadge" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-green-50 text-brand-green border border-green-200">Head 01</span>
+              <span class="text-xs font-medium text-slate-400">Quick-Change Mount</span>
+            </div>
+            <h3 id="detTitle" class="text-2xl font-bold text-slate-900 mb-4">Vacuum &amp; Parallel Gripper</h3>
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/70"><div class="text-[11px] font-bold uppercase tracking-wider text-brand-orange mb-1">Target Business</div><p id="detBusiness" class="text-sm text-slate-700">Small factories, electronics assemblers, packaging workshops, and light CNC job shops.</p></div>
+              <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/70"><div class="text-[11px] font-bold uppercase tracking-wider text-brand-green mb-1">Primary Function</div><p id="detFunction" class="text-sm text-slate-700">Picks and places light parts, loads trays, packs small boxes, and performs repetitive light machine tending.</p></div>
+              <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/70"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Repeat-Revenue Angle</div><p id="detRevenue" class="text-sm text-slate-700">Replacement suction cups, rubber finger pads, custom 3D-printed jaws, and upgraded gripper sizes.</p></div>
+              <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80"><div class="text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-1">Safety Reminder</div><p id="detSafety" class="text-xs text-amber-900 leading-relaxed">Verify pinch-point guarding and drop-hazard containment when handling rigid parts.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Component-Level BOM & Sourcing -->
+    <section id="bom" class="py-14 sm:py-20 bg-white/55 border-y border-slate-200/70 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
+          <div>
+            <div class="inline-flex items-center gap-2.5 mb-3">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-green-50 text-brand-green border border-green-200/70">05</span>
+              <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Global-to-India Sourcing</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Bill of Materials (BOM)</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setBOMView('summary', this)" aria-pressed="false" class="bom-view-btn tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 cursor-pointer">7-Group Summary</button>
+            <button type="button" onclick="setBOMView('detail', this)" aria-pressed="true" class="bom-view-btn tab-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-900 cursor-pointer">18-Line Detail</button>
+            <a href="../downloads/s01-01-robotic-arm/02_bom_master.csv" download class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-brand-green hover:opacity-95">Download CSV ↓</a>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 mb-5">Indicative planning ranges in INR (₹), ex-GST and ex-freight unless noted. Verify HSN codes, duties, and real component pricing via vendor RFQs before ordering. Core arm (16 lines, excl. heads): <strong>₹1,11,500 – ₹2,37,000</strong>. Full kit incl. starter &amp; optional head mount: <strong>₹1,21,000 – ₹2,59,000</strong>.</p>
+
+        <div class="glass-card rounded-2xl p-5 mb-6" id="bomMixChart"></div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <div class="inline-flex flex-wrap gap-1.5 bg-white/80 border border-slate-200/80 p-1.5 rounded-2xl">
+            <button type="button" onclick="filterBOM('all', this)" aria-pressed="true" class="bom-filter-btn filter-pill active px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-transparent cursor-pointer">All</button>
+            <button type="button" onclick="filterBOM('india', this)" aria-pressed="false" class="bom-filter-btn filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 border border-transparent cursor-pointer">Make in India</button>
+            <button type="button" onclick="filterBOM('import', this)" aria-pressed="false" class="bom-filter-btn filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 border border-transparent cursor-pointer">Import Phase 1</button>
+            <button type="button" onclick="filterBOM('mixed', this)" aria-pressed="false" class="bom-filter-btn filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 border border-transparent cursor-pointer">Mixed</button>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="bomSearchWrap">
+              <label for="bomSearchInput" class="sr-only">Search BOM components</label>
+              <input id="bomSearchInput" type="search" placeholder="Search part, spec, HSN..." class="px-3.5 py-2 rounded-xl text-xs bg-white border border-slate-200 w-56" />
+            </div>
+            <span id="bomCountLabel" class="text-xs font-semibold text-slate-500 whitespace-nowrap">Showing 18 component rows</span>
+          </div>
+        </div>
+
+        <!-- Summary View -->
+        <div id="bomSummaryWrap" class="hidden glass-card rounded-3xl overflow-hidden">
+          <div class="ss-table-wrap">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-slate-200/80 bg-white/70">
+                  <th class="py-3.5 px-5 text-[11px] font-bold uppercase tracking-wider text-slate-500">Sub-Assembly</th>
+                  <th class="py-3.5 px-5 text-[11px] font-bold uppercase tracking-wider text-slate-500">Key Components</th>
+                  <th class="py-3.5 px-5 text-[11px] font-bold uppercase tracking-wider text-slate-500">Sourcing Route</th>
+                  <th class="py-3.5 px-5 text-[11px] font-bold uppercase tracking-wider text-slate-500">Notes</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200/60">
+                
+                <tr class="bom-summary-row hover:bg-white/60" data-cat="india">
+                  <td class="py-3.5 px-5 font-semibold text-slate-900 whitespace-nowrap">Base &amp; Turntable (J1)</td>
+                  <td class="py-3.5 px-5 text-slate-600">Base plate, turntable housing, cross-roller/thrust bearings</td>
+                  <td class="py-3.5 px-5"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-brand-green border border-green-200 whitespace-nowrap">Make in India</span></td>
+                  <td class="py-3.5 px-5 text-slate-600 text-xs">CNC-milled 6061-T6 aluminum or mild steel plate via local machine shops.</td>
+                </tr>
+                <tr class="bom-summary-row hover:bg-white/60" data-cat="india">
+                  <td class="py-3.5 px-5 font-semibold text-slate-900 whitespace-nowrap">Structural Arm Links (J2, J3)</td>
+                  <td class="py-3.5 px-5 text-slate-600">Lower arm, upper arm, motor mounts, idler tension blocks</td>
+                  <td class="py-3.5 px-5"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-brand-green border border-green-200 whitespace-nowrap">Make in India</span></td>
+                  <td class="py-3.5 px-5 text-slate-600 text-xs">Billet CNC machining for early batches; consider die-casting at higher volume.</td>
+                </tr>
+                <tr class="bom-summary-row hover:bg-white/60" data-cat="india">
+                  <td class="py-3.5 px-5 font-semibold text-slate-900 whitespace-nowrap">Wrist Cluster (J4, J5, J6)</td>
+                  <td class="py-3.5 px-5 text-slate-600">Wrist housing, yoke, tool spindle, quick-change adapter flange</td>
+                  <td class="py-3.5 px-5"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-brand-green border border-green-200 whitespace-nowrap">Make in India</span></td>
+                  <td class="py-3.5 px-5 text-slate-600 text-xs">Precision CNC turning/milling for tight bearing bores and flat mating faces.</td>
+                </tr>
+                <tr class="bom-summary-row hover:bg-white/60" data-cat="india">
+                  <td class="py-3.5 px-5 font-semibold text-slate-900 whitespace-nowrap">Covers &amp; Cable Guides</td>
+                  <td class="py-3.5 px-5 text-slate-600">Outer protective shells, joint covers, drag-chain brackets, cabinet</td>
+                  <td class="py-3.5 px-5"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-brand-green border border-green-200 whitespace-nowrap">Make in India</span></td>
+                  <td class="py-3.5 px-5 text-slate-600 text-xs">Sheet-metal bending plus industrial 3D printing (PETG/ABS) in early batches.</td>
+                </tr>
+                <tr class="bom-summary-row hover:bg-white/60" data-cat="import">
+                  <td class="py-3.5 px-5 font-semibold text-slate-900 whitespace-nowrap">Joint Drive System (6×)</td>
+                  <td class="py-3.5 px-5 text-slate-600">Closed-loop steppers/servos, drivers, planetary/harmonic gear reducers</td>
+                  <td class="py-3.5 px-5"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-brand-orange border border-orange-200 whitespace-nowrap">Import Phase 1</span></td>
+                  <td class="py-3.5 px-5 text-slate-600 text-xs">Source matched motor, driver &amp; reducer kits; validate HSN codes and lead times.</td>
+                </tr>
+                <tr class="bom-summary-row hover:bg-white/60" data-cat="mixed">
+                  <td class="py-3.5 px-5 font-semibold text-slate-900 whitespace-nowrap">Sensors &amp; Electronics</td>
+                  <td class="py-3.5 px-5 text-slate-600">Hall-effect homing sensors, limit switches, controller PCB, SMPS, E-stop</td>
+                  <td class="py-3.5 px-5"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-300 whitespace-nowrap">Mixed</span></td>
+                  <td class="py-3.5 px-5 text-slate-600 text-xs">Import specialized MCUs/encoders; assemble harnesses &amp; control box locally.</td>
+                </tr>
+                <tr class="bom-summary-row hover:bg-white/60" data-cat="mixed">
+                  <td class="py-3.5 px-5 font-semibold text-slate-900 whitespace-nowrap">Quick-Change Business Heads</td>
+                  <td class="py-3.5 px-5 text-slate-600">Grippers, laser head, dispenser, extruder, vision camera inspection head</td>
+                  <td class="py-3.5 px-5"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-300 whitespace-nowrap">Mixed</span></td>
+                  <td class="py-3.5 px-5 text-slate-600 text-xs">Machine brackets &amp; fingers locally; import optics, laser diodes &amp; valves.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Component-Level Detail View -->
+        <div id="bomDetailWrap" class="glass-card rounded-3xl overflow-hidden">
+          <div class="ss-table-wrap">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200/80 bg-white/70">
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Part ID</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Component &amp; Spec</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Qty</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Route</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500 text-right">Indicative INR</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">HSN</th>
+                  <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200/60">
+                
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="india">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">BA-01</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">Base plate &amp; turntable housing</div><div class="text-[11px] text-slate-500">6061-T6 Al or MS CNC machined · Verify flatness &amp; local alloy cert.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">1 set</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-brand-green border border-green-200 whitespace-nowrap">Make in India</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹8,000 – ₹14,000</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">N/A (Local)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="mixed">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">BA-02</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">J1 cross-roller / thrust bearing</div><div class="text-[11px] text-slate-500">Sealed precision rotary bearing · Check axial/moment load rating.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">1 set</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-300 whitespace-nowrap">Mixed</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹4,500 – ₹9,000</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">8482 (Verify)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-to-verify">Verify Before Buying</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="india">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">AR-01</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">Lower arm link (J2)</div><div class="text-[11px] text-slate-500">6061-T6 billet CNC machined · Confirm stiffness/deflection via FEA.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">1 pcs</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-brand-green border border-green-200 whitespace-nowrap">Make in India</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹6,500 – ₹11,000</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">N/A (Local)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="india">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">AR-02</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">Upper arm link (J3) &amp; mounts</div><div class="text-[11px] text-slate-500">6061-T6 CNC + idler tension blocks · Inspect bore concentricity on receipt.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">1 set</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-brand-green border border-green-200 whitespace-nowrap">Make in India</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹7,000 – ₹12,000</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">N/A (Local)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="india">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">WR-01</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">Wrist housing, yoke &amp; spindle</div><div class="text-[11px] text-slate-500">Precision CNC turning/milling · Verify runout &amp; bearing bore fit.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">1 set</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-brand-green border border-green-200 whitespace-nowrap">Make in India</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹6,000 – ₹11,000</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">N/A (Local)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="india">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">WR-02</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">Quick-change adapter flange</div><div class="text-[11px] text-slate-500">ISO 9409-1 class + dowel + pogo · Lock CAD tolerance before batching.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">1 set</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-brand-green border border-green-200 whitespace-nowrap">Make in India</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹2,500 – ₹5,000</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">N/A (Local)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="mixed">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">BG-01</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">J2–J6 ball &amp; angular bearings</div><div class="text-[11px] text-slate-500">Matched sealed bearing set · Source from authorized distributors.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">1 set</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-300 whitespace-nowrap">Mixed</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹3,500 – ₹7,500</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">8482 (Verify)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="india">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">CV-01</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">Control cabinet &amp; sheet covers</div><div class="text-[11px] text-slate-500">CRCA/powder-coated sheet metal · Include earthing stud &amp; fan grille.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">1 set</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-brand-green border border-green-200 whitespace-nowrap">Make in India</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹4,500 – ₹8,500</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">N/A (Local)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="india">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">CV-02</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">3D-printed shrouds &amp; guides</div><div class="text-[11px] text-slate-500">PETG/ABS industrial FDM · Check flame-retardant grade near PCB.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">1 set</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-brand-green border border-green-200 whitespace-nowrap">Make in India</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹1,500 – ₹3,000</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">N/A (Local)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="import">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">DR-01</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">Closed-loop motors &amp; drivers</div><div class="text-[11px] text-slate-500">NEMA 17/23/24 class or servo (6×) · Indicative BCD ~7.5–15% + 18% IGST [C11].</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">6 sets</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-brand-orange border border-orange-200 whitespace-nowrap">Import Phase 1</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹24,000 – ₹48,000</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">8501 (Verify)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-to-verify">Verify Before Buying</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="import">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">DR-02</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">Planetary / harmonic reducers</div><div class="text-[11px] text-slate-500">Low-backlash ratios per joint (6×) · Biggest driver of precision &amp; cost swing.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">6 pcs</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-brand-orange border border-orange-200 whitespace-nowrap">Import Phase 1</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹28,000 – ₹75,000</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">8483 (Verify)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-to-verify">Verify Before Buying</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="mixed">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">EL-01</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">Controller PCB / MCU &amp; encoders</div><div class="text-[11px] text-slate-500">Motion MCU, opto-isolated I/O · Local harness/PCB assembly possible.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">1 set</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-300 whitespace-nowrap">Mixed</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹5,000 – ₹11,000</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">8542 / 8537 (Verify)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="mixed">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">EL-02</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">Homing &amp; limit sensors</div><div class="text-[11px] text-slate-500">Hall-effect / inductive NPN/PNP · Verify EMI shielding &amp; repeatability.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">6 sets</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-300 whitespace-nowrap">Mixed</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹1,200 – ₹2,800</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">8536 (Verify)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="mixed">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">EL-03</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">SMPS, E-stop relay &amp; switchgear</div><div class="text-[11px] text-slate-500">24V/48V PSU, dual-ch E-stop, MCB · Check BIS applicability for SMPS.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">1 set</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-300 whitespace-nowrap">Mixed</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹4,500 – ₹9,000</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">8504 / 8536 (Verify)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-to-verify">Verify Before Buying</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="india">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">EL-04</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">High-flex cable harness &amp; chain</div><div class="text-[11px] text-slate-500">Shielded multi-core + drag chain · Rate for continuous flex cycle life.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">1 set</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-brand-green border border-green-200 whitespace-nowrap">Make in India</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹3,000 – ₹6,500</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">N/A (Local)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="india">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">FN-01</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">Fasteners, pins, grease &amp; labels</div><div class="text-[11px] text-slate-500">SS/HT bolts, dowels, thread-locker · Use grade-8.8/10.9 on load joints.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">1 lot</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-brand-green border border-green-200 whitespace-nowrap">Make in India</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹1,800 – ₹3,700</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">N/A (Local)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="mixed">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">HD-01</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">Starter head: Gripper kit</div><div class="text-[11px] text-slate-500">Parallel/vacuum + local jaws · Included in bundled starter scenario.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">1 kit</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-300 whitespace-nowrap">Mixed</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹5,500 – ₹12,000</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">8479 (Verify)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+                <tr class="bom-detail-row hover:bg-white/70" data-cat="mixed">
+                  <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">HD-02</td>
+                  <td class="py-3 px-4"><div class="font-semibold text-slate-900">Optional head mount allowance</div><div class="text-[11px] text-slate-500">Adapter bracket (diode/optics extra) · Add optics/laser &amp; enclosure separately.</div></td>
+                  <td class="py-3 px-4 whitespace-nowrap">1 kit</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-300 whitespace-nowrap">Mixed</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap font-semibold">₹4,000 – ₹10,000</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">8479 / 9013 (Verify)</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-indicative">Indicative Estimate</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Manufacturing & Workshop Setup -->
+    <section id="manufacturing" class="py-14 sm:py-20 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="inline-flex items-center gap-2.5 mb-3">
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-50 text-brand-orange border border-orange-200/70">06</span>
+          <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">~800–1,200 sq. ft. (lean assembly, calibration &amp; test — CNC outsourced)</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-8">5-Stage Workflow &amp; Lean Workshop</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
+          
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-xl bg-orange-50 text-brand-orange border-orange-200 border font-bold text-xs flex items-center justify-center mb-3">1</div>
+              <h3 class="text-sm font-bold text-slate-900 mb-2">Design Release &amp; BOM Freeze</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">Finalize CAD drawings, bearing bore tolerances, reducer interfaces, and lock the universal quick-change flange.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-200/70 text-[11px] text-slate-700"><strong class="text-brand-green">QC Gate:</strong> Tolerance stack-up check &amp; signed BOM rev.</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-xl bg-green-50 text-brand-green border-green-200 border font-bold text-xs flex items-center justify-center mb-3">2</div>
+              <h3 class="text-sm font-bold text-slate-900 mb-2">Part Fabrication &amp; Incoming QC</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">Outsource CNC machining and sheet metal locally; receive imported drive kits and inspect critical bores and faces.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-200/70 text-[11px] text-slate-700"><strong class="text-brand-green">QC Gate:</strong> Vernier, micrometer &amp; bore-gauge log.</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-xl bg-orange-50 text-brand-orange border-orange-200 border font-bold text-xs flex items-center justify-center mb-3">3</div>
+              <h3 class="text-sm font-bold text-slate-900 mb-2">Sub-Assembly &amp; Wiring Harness</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">Build base cabinet, press-fit bearings, assemble J1–J6, crimp connectors, and route high-flex cabling with strain relief.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-200/70 text-[11px] text-slate-700"><strong class="text-brand-green">QC Gate:</strong> Torque mark check &amp; continuity/insulation test.</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-xl bg-green-50 text-brand-green border-green-200 border font-bold text-xs flex items-center justify-center mb-3">4</div>
+              <h3 class="text-sm font-bold text-slate-900 mb-2">Joint Zeroing &amp; Calibration</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">Install homing sensors, flash motion firmware, calibrate zero-offsets, and measure Cartesian repeatability.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-200/70 text-[11px] text-slate-700"><strong class="text-brand-green">QC Gate:</strong> Dial-indicator repeatability test log.</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-xl bg-orange-50 text-brand-orange border-orange-200 border font-bold text-xs flex items-center justify-center mb-3">5</div>
+              <h3 class="text-sm font-bold text-slate-900 mb-2">Final Testing &amp; Burn-In</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">Run continuous 24–48 hr cycle tests under rated payload and verify quick-change lock, E-stop, and thermal rise.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-200/70 text-[11px] text-slate-700"><strong class="text-brand-green">QC Gate:</strong> E-stop cut-off test &amp; burn-in sign-off sheet.</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-brand-orange mb-1.5">Zone 01</div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Mechanical Bench</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">Torque wrenches, arbor press, digital vernier calipers, micrometer, dial indicator + mag base, thread-locking compounds.</p>
+            <p class="text-[11px] text-amber-900 bg-amber-50/70 border border-amber-200/70 rounded-xl p-2.5"><strong>Safety:</strong> Secure heavy base plates; guard rotating/pinch zones.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-brand-green mb-1.5">Zone 02</div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Electronics &amp; Wiring Bench</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">Soldering/rework station, hydraulic wire crimper, multimeter, benchtop DC supply, heat-shrink gun, optional oscilloscope.</p>
+            <p class="text-[11px] text-amber-900 bg-amber-50/70 border border-amber-200/70 rounded-xl p-2.5"><strong>Safety:</strong> Proper earthing, insulated tools, fuse protection, dry bench.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-brand-orange mb-1.5">Zone 03</div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Prototyping</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">1–2 industrial FDM 3D printers for protective covers, cable guides, alignment jigs, and gripper fingers.</p>
+            <p class="text-[11px] text-amber-900 bg-amber-50/70 border border-amber-200/70 rounded-xl p-2.5"><strong>Safety:</strong> Ventilation for PETG/ABS fumes; shielded hot ends.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-brand-green mb-1.5">Zone 04</div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Safety &amp; Testing</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">Laser-safety enclosure &amp; OD eyewear (for laser testing), ESD mats, earthing bus, and E-stop test rig.</p>
+            <p class="text-[11px] text-amber-900 bg-amber-50/70 border border-amber-200/70 rounded-xl p-2.5"><strong>Safety:</strong> Test E-stop circuit before every powered motion cycle.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Unit Economics & Investment (Indicative) -->
+    <section id="economics" class="py-14 sm:py-20 bg-white/55 border-y border-slate-200/70 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+          <div class="inline-flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-green-50 text-brand-green border border-green-200/70">07</span>
+            <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Indicative Planning Model (INR ₹)</span>
+          </div>
+          <span class="ss-badge ss-badge-indicative">Indicative Estimate</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-3">Investment &amp; Unit Economics</h2>
+        <p class="text-xs sm:text-sm text-amber-900 bg-amber-50/80 border border-amber-200 rounded-2xl p-4 mb-6">All figures below are illustrative planning ranges in INR (₹), ex-GST/freight, compiled to structure feasibility study—NOT vendor quotes, financial advice, or profit guarantees. Replace every line item with real local quotes before committing capital. <span class="block mt-1 text-amber-800">Imported drive kits (DR-01, DR-02) fluctuate with USD/CNY exchange rates, BCD, and freight; check current rates on DGFT/ICEGATE before budgeting.</span></p>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="inline-flex flex-wrap gap-2 bg-white/85 border border-slate-200/80 p-1.5 rounded-2xl">
+            <button type="button" data-scenario="prototype" onclick="selectScenario('prototype', this)" aria-pressed="true" class="scenario-btn tab-btn active px-4 py-2 rounded-xl text-xs font-semibold border border-transparent cursor-pointer">Prototype (1 Unit)</button><button type="button" data-scenario="pilot" onclick="selectScenario('pilot', this)" aria-pressed="false" class="scenario-btn tab-btn  px-4 py-2 rounded-xl text-xs font-semibold border border-transparent cursor-pointer">Pilot Batch (5 Units)</button><button type="button" data-scenario="small-batch" onclick="selectScenario('small-batch', this)" aria-pressed="false" class="scenario-btn tab-btn  px-4 py-2 rounded-xl text-xs font-semibold border border-transparent cursor-pointer">Small Batch (25 Units)</button>
+          </div>
+          <a href="../downloads/s01-01-robotic-arm/03_unit_economics_model.csv" download class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-brand-orange hover:opacity-95">Download Model CSV ↓</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="glass-card rounded-2xl p-5"><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Scenario Volume</div><div id="ueBatchLabel" class="text-lg font-extrabold text-slate-900">—</div></div>
+          <div class="glass-card rounded-2xl p-5"><div class="text-[11px] font-semibold uppercase tracking-wider text-brand-orange mb-1">Setup / Workshop CAPEX</div><div id="ueCapexTotal" class="text-lg font-extrabold text-slate-900">—</div></div>
+          <div class="glass-card rounded-2xl p-5"><div class="text-[11px] font-semibold uppercase tracking-wider text-brand-green mb-1">Direct Cost / Unit</div><div id="ueUnitTotal" class="text-lg font-extrabold text-slate-900">—</div></div>
+          <div class="glass-card rounded-2xl p-5"><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Reference Study Band</div><div id="ueSellingBand" class="text-sm font-bold text-slate-800">—</div></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 glass-card rounded-3xl overflow-hidden">
+            <div class="ss-table-wrap">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-slate-200/80 bg-white/70">
+                    <th class="py-3 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Type</th>
+                    <th class="py-3 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Line Item</th>
+                    <th class="py-3 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500 text-right">Low</th>
+                    <th class="py-3 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500 text-right">High</th>
+                    <th class="py-3 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Basis</th>
+                  </tr>
+                </thead>
+                <tbody id="ueTableBody" class="divide-y divide-slate-200/60"></tbody>
+              </table>
+            </div>
+            <div class="p-4 border-t border-slate-200/70 bg-white/60 text-xs text-slate-600" id="ueScenarioNotes"></div>
+          </div>
+          <div class="lg:col-span-4 glass-card rounded-3xl p-6" id="ueScenarioChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 Customer Segments, Business Model & Roadmap -->
+    <section id="business" class="py-14 sm:py-20 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="inline-flex items-center gap-2.5 mb-3">
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-50 text-brand-orange border border-orange-200/70">08</span>
+          <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Go-To-Market &amp; Implementation</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-8">Customer Segments, Business Models &amp; Roadmap</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+          
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-base font-bold text-slate-900 mb-1">Engineering Colleges, ITIs &amp; Labs</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-brand-orange mb-2">Buyer: HOD / Lab Coordinator / Management</div>
+            <p class="text-xs text-slate-600 mb-2">Affordable industrial-style 6-axis platform for kinematics &amp; automation training</p>
+            <p class="text-xs font-semibold text-brand-green">Entry offer: Core Arm + Education Kit (Head 06) + Manuals</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-base font-bold text-slate-900 mb-1">SME Packaging &amp; Electronics Units</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-brand-orange mb-2">Buyer: Owner / Production Head</div>
+            <p class="text-xs text-slate-600 mb-2">Simple repetitive pick-and-place, tray loading, or light assembly</p>
+            <p class="text-xs font-semibold text-brand-green">Entry offer: Core Arm + Vacuum/Parallel Gripper (Head 01)</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-base font-bold text-slate-900 mb-1">Craft, Gift, Acrylic &amp; Resin Studios</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-brand-orange mb-2">Buyer: Founder / Workshop Operator</div>
+            <p class="text-xs text-slate-600 mb-2">Flexible marking or dispensing without buying 3 separate machines</p>
+            <p class="text-xs font-semibold text-brand-green">Entry offer: Core Arm + Enclosed Laser (Head 02) or Dispenser (Head 03)</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-base font-bold text-slate-900 mb-1">Prototyping &amp; QC Teams</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-brand-orange mb-2">Buyer: R&amp;D Lead / Quality Engineer</div>
+            <p class="text-xs text-slate-600 mb-2">Multi-angle paste extrusion or automated visual part orientation check</p>
+            <p class="text-xs font-semibold text-brand-green">Entry offer: Core Arm + Extruder (Head 04) or Vision Head (Head 05)</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-10">
+          
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">Launch</div>
+            <div class="text-sm font-bold text-slate-900 mb-1">Core Arm Hardware</div>
+            <p class="text-xs text-slate-600">Standardized 6-axis base unit + controller box + quick-change flange.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">Launch</div>
+            <div class="text-sm font-bold text-slate-900 mb-1">Quick-Change Heads</div>
+            <p class="text-xs text-slate-600">Modular add-on tools sold separately as customer needs expand.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">Repeat</div>
+            <div class="text-sm font-bold text-slate-900 mb-1">Consumables &amp; Spares</div>
+            <p class="text-xs text-slate-600">Suction cups, custom jaws, nozzles, syringes, lenses, filters, spare sensors.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">Repeat</div>
+            <div class="text-sm font-bold text-slate-900 mb-1">Training &amp; Lab Manuals</div>
+            <p class="text-xs text-slate-600">Curriculum packs (EN + future KN), faculty workshops, calibration guides.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">Scale</div>
+            <div class="text-sm font-bold text-slate-900 mb-1">AMC &amp; Custom Jigs</div>
+            <p class="text-xs text-slate-600">Annual preventive calibration, harness replacement, and application fixtures.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 glass-card rounded-3xl p-6">
+            <h3 class="text-lg font-bold text-slate-900 mb-4">24-Week Implementation Roadmap</h3>
+            <div class="space-y-3">
+              
+              <div class="p-4 rounded-2xl bg-white/80 border border-slate-200/70">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1"><span class="text-sm font-bold text-slate-900">Stage 1 · Study &amp; Quote</span><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-brand-orange border border-orange-200">Weeks 1–4</span></div>
+                <p class="text-xs text-slate-600 mb-1">Verify specs, collect 3 local CNC quotes + 2 drive-kit quotes, confirm HSN/BIS rules.</p>
+                <p class="text-[11px] font-semibold text-brand-green">Exit gate: Quoted BOM replaces indicative ranges.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/80 border border-slate-200/70">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1"><span class="text-sm font-bold text-slate-900">Stage 2 · CAD &amp; Safety Freeze</span><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-brand-orange border border-orange-200">Weeks 5–8</span></div>
+                <p class="text-xs text-slate-600 mb-1">Complete mechanical CAD, torque calculations, wiring schematic, and E-stop risk review.</p>
+                <p class="text-[11px] font-semibold text-brand-green">Exit gate: Peer/engineer design sign-off.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/80 border border-slate-200/70">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1"><span class="text-sm font-bold text-slate-900">Stage 3 · Prototype Build</span><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-brand-orange border border-orange-200">Weeks 9–14</span></div>
+                <p class="text-xs text-slate-600 mb-1">Machine 1 arm, assemble Zones 01–04, calibrate J1–J6, run 48 hr burn-in test.</p>
+                <p class="text-[11px] font-semibold text-brand-green">Exit gate: Measured repeatability &amp; payload report.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/80 border border-slate-200/70">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1"><span class="text-sm font-bold text-slate-900">Stage 4 · Pilot Validation</span><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-brand-orange border border-orange-200">Weeks 15–24</span></div>
+                <p class="text-xs text-slate-600 mb-1">Test with 2–5 early labs or workshops; refine manuals, spares, and safety enclosures.</p>
+                <p class="text-[11px] font-semibold text-brand-green">Exit gate: Documented reliability &amp; customer feedback.</p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 glass-card rounded-3xl p-6">
+            <h3 class="text-lg font-bold text-slate-900 mb-4">Education &amp; Training Track</h3>
+            <ul class="space-y-3 text-sm text-slate-700">
+              <li class="p-3.5 rounded-2xl bg-green-50/60 border border-green-200/70">Module 1: 6-Axis Coordinate Frames, Forward &amp; Inverse Kinematics (DH basics)</li><li class="p-3.5 rounded-2xl bg-green-50/60 border border-green-200/70">Module 2: Safe Workshop Assembly — Bearing Fits, Torque, Earthing &amp; E-Stop Wiring</li><li class="p-3.5 rounded-2xl bg-green-50/60 border border-green-200/70">Module 3: Homing Calibration, TCP Offsets &amp; Repeatability Measurement (Dial Indicator)</li><li class="p-3.5 rounded-2xl bg-green-50/60 border border-green-200/70">Module 4: Python / ROS2 Motion Scripting &amp; Quick-Change Tool Interlock Workflows</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 Regulatory, Standards & Govt Schemes -->
+    <section id="regulatory" class="py-14 sm:py-20 bg-white/55 border-y border-slate-200/70 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="inline-flex items-center gap-2.5 mb-3">
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-green-50 text-brand-green border border-green-200/70">09</span>
+          <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Compliance &amp; Official Portals</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-8">Standards, Customs &amp; Government Schemes</h2>
+
+        <h3 class="text-base font-bold text-slate-900 mb-3">Safety Standards &amp; Import Classification</h3>
+        <div class="glass-card rounded-3xl overflow-hidden mb-8">
+          <div class="ss-table-wrap">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200/80 bg-white/70">
+                  <th class="py-3 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Standard / Rule</th>
+                  <th class="py-3 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Body</th>
+                  <th class="py-3 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Applicability</th>
+                  <th class="py-3 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Status</th>
+                  <th class="py-3 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Link</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200/60">
+                
+                <tr class="hover:bg-white/70">
+                  <td class="py-3 px-4 font-semibold text-slate-900">ISO 10218-1:2025 (Industrial Robots)</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-slate-600">ISO / TC 299</td>
+                  <td class="py-3 px-4 text-slate-600">Safety requirements for industrial robot design &amp; protective measures.</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-published-std">Published Standard</span></td>
+                  <td class="py-3 px-4 whitespace-nowrap"><a href="https://www.iso.org/committee/5914652.html" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-green hover:underline">Portal ↗</a></td>
+                </tr>
+                <tr class="hover:bg-white/70">
+                  <td class="py-3 px-4 font-semibold text-slate-900">ISO 10218-2:2025 / IS/ISO 10218-2:2025</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-slate-600">ISO / BIS (PGD 18)</td>
+                  <td class="py-3 px-4 text-slate-600">Safety requirements for robot applications, integration &amp; complete cells.</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-published-std">Published Standard</span></td>
+                  <td class="py-3 px-4 whitespace-nowrap"><a href="https://www.bis.gov.in/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-green hover:underline">Portal ↗</a></td>
+                </tr>
+                <tr class="hover:bg-white/70">
+                  <td class="py-3 px-4 font-semibold text-slate-900">IEC 60825-1 (Laser Safety)</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-slate-600">IEC / NABL Labs</td>
+                  <td class="py-3 px-4 text-slate-600">Mandatory classification, interlocked enclosures &amp; eyewear for laser heads.</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-published-std">Published Standard</span></td>
+                  <td class="py-3 px-4 whitespace-nowrap"><a href="https://www.bis.gov.in/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-green hover:underline">Portal ↗</a></td>
+                </tr>
+                <tr class="hover:bg-white/70">
+                  <td class="py-3 px-4 font-semibold text-slate-900">HSN 84795000 (Industrial Robots) &amp; 8501 (Motors)</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-slate-600">DGFT / CBIC Customs</td>
+                  <td class="py-3 px-4 text-slate-600">Complete robots vs. separately imported stepper/servo motors; confirm current BCD/IGST &amp; SCOMET.</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-to-verify">Verify Before Buying</span></td>
+                  <td class="py-3 px-4 whitespace-nowrap"><a href="https://www.dgft.gov.in/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-green hover:underline">Portal ↗</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-900 mb-3">Government Registration &amp; Credit Schemes (Reference Only)</h3>
+        <div class="glass-card rounded-3xl overflow-hidden">
+          <div class="ss-table-wrap">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200/80 bg-white/70">
+                  <th class="py-3 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Scheme</th>
+                  <th class="py-3 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Governing Body</th>
+                  <th class="py-3 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Applicability</th>
+                  <th class="py-3 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Checked</th>
+                  <th class="py-3 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Status</th>
+                  <th class="py-3 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Link</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200/60">
+                
+                <tr class="hover:bg-white/70">
+                  <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">Udyam Registration (MSME)</td>
+                  <td class="py-3 px-4 text-slate-600 whitespace-nowrap">Ministry of MSME, Govt. of India</td>
+                  <td class="py-3 px-4 text-slate-600">Free foundational registration for small manufacturing workshops.</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-500">2026-12-31</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-verified-portal">Verified Portal</span></td>
+                  <td class="py-3 px-4 whitespace-nowrap"><a href="https://udyamregistration.gov.in/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-orange hover:underline">Official ↗</a></td>
+                </tr>
+                <tr class="hover:bg-white/70">
+                  <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">Startup India (DPIIT)</td>
+                  <td class="py-3 px-4 text-slate-600 whitespace-nowrap">DPIIT, Govt. of India</td>
+                  <td class="py-3 px-4 text-slate-600">Recognition portal if building proprietary robotics IP or automation software.</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-500">2026-12-31</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-verified-portal">Verified Portal</span></td>
+                  <td class="py-3 px-4 whitespace-nowrap"><a href="https://www.startupindia.gov.in/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-orange hover:underline">Official ↗</a></td>
+                </tr>
+                <tr class="hover:bg-white/70">
+                  <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">DGFT / Importer Exporter Code (IEC)</td>
+                  <td class="py-3 px-4 text-slate-600 whitespace-nowrap">DGFT, Ministry of Commerce</td>
+                  <td class="py-3 px-4 text-slate-600">Required for direct prototype/component imports and HSN tariff verification.</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-500">2026-12-31</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-verified-portal">Verified Portal</span></td>
+                  <td class="py-3 px-4 whitespace-nowrap"><a href="https://www.dgft.gov.in/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-orange hover:underline">Official ↗</a></td>
+                </tr>
+                <tr class="hover:bg-white/70">
+                  <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">PMEGP (KVIC)</td>
+                  <td class="py-3 px-4 text-slate-600 whitespace-nowrap">Khadi &amp; Village Industries Commission</td>
+                  <td class="py-3 px-4 text-slate-600">Credit-linked subsidy program for new micro-enterprises (subject to approval).</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-500">2026-12-31</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-verified-portal">Verified Portal</span></td>
+                  <td class="py-3 px-4 whitespace-nowrap"><a href="https://www.kviconline.gov.in/pmegpeportal/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-orange hover:underline">Official ↗</a></td>
+                </tr>
+                <tr class="hover:bg-white/70">
+                  <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">MUDRA (PMMY)</td>
+                  <td class="py-3 px-4 text-slate-600 whitespace-nowrap">Dept. of Financial Services</td>
+                  <td class="py-3 px-4 text-slate-600">Small-business loan categories via participating banks/NBFCs (no guarantee).</td>
+                  <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-500">2026-12-31</td>
+                  <td class="py-3 px-4 whitespace-nowrap"><span class="ss-badge ss-badge-verified-portal">Verified Portal</span></td>
+                  <td class="py-3 px-4 whitespace-nowrap"><a href="https://www.mudra.org.in/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-orange hover:underline">Official ↗</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 Downloads, Citations, Gaps Register & Pending Inquiry Slot -->
+    <section id="downloads" class="py-14 sm:py-20 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="inline-flex items-center gap-2.5 mb-3">
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-50 text-brand-orange border border-orange-200/70">10</span>
+          <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Customer Resources &amp; Due Diligence</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-8">Downloads, Citations &amp; Gaps Register</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+          <a href="../downloads/s01-01-robotic-arm/01_executive_research_and_market.md" download class="glass-card rounded-2xl p-5 flex flex-col justify-between group border-t-4 border-t-brand-orange">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-brand-orange mb-1.5">Research · MD</div>
+                <h3 class="text-base font-bold text-slate-900 mb-1.5">Executive Research &amp; Market Pack</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Global/India IFR benchmarks, competitor analysis, scope &amp; full citation log.</p>
+              </div>
+              <div class="mt-4 text-xs font-bold text-brand-orange group-hover:underline">Download 01_executive_research_and_market.md ↓</div>
+            </a><a href="../downloads/s01-01-robotic-arm/02_bom_master.csv" download class="glass-card rounded-2xl p-5 flex flex-col justify-between group border-t-4 border-t-brand-green">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-brand-green mb-1.5">Spreadsheet · CSV</div>
+                <h3 class="text-base font-bold text-slate-900 mb-1.5">Component-Level Master BOM</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">18 component rows with quantities, Local/Import routes, INR ranges &amp; HSN notes.</p>
+              </div>
+              <div class="mt-4 text-xs font-bold text-brand-green group-hover:underline">Download 02_bom_master.csv ↓</div>
+            </a><a href="../downloads/s01-01-robotic-arm/03_unit_economics_model.csv" download class="glass-card rounded-2xl p-5 flex flex-col justify-between group border-t-4 border-t-brand-orange">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-brand-orange mb-1.5">Spreadsheet · CSV</div>
+                <h3 class="text-base font-bold text-slate-900 mb-1.5">Indicative Unit Economics Model</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Prototype (1), Pilot (5), and Small Batch (25) CAPEX &amp; direct cost breakdown.</p>
+              </div>
+              <div class="mt-4 text-xs font-bold text-brand-orange group-hover:underline">Download 03_unit_economics_model.csv ↓</div>
+            </a><a href="../downloads/s01-01-robotic-arm/04_workshop_and_safety.md" download class="glass-card rounded-2xl p-5 flex flex-col justify-between group border-t-4 border-t-brand-green">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-brand-green mb-1.5">Checklist · MD</div>
+                <h3 class="text-base font-bold text-slate-900 mb-1.5">Workshop, QC &amp; Safety Checklist</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">4-zone lean workshop setup, PPE, earthing, laser &amp; E-stop verification gates.</p>
+              </div>
+              <div class="mt-4 text-xs font-bold text-brand-green group-hover:underline">Download 04_workshop_and_safety.md ↓</div>
+            </a><a href="../downloads/s01-01-robotic-arm/05_regulatory_and_schemes.md" download class="glass-card rounded-2xl p-5 flex flex-col justify-between group border-t-4 border-t-slate-400">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">Compliance · MD</div>
+                <h3 class="text-base font-bold text-slate-900 mb-1.5">Regulatory, HSN &amp; Govt Schemes</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">ISO 10218-1/-2:2025, BIS, IEC 60825-1, DGFT HSN notes &amp; govt portal references.</p>
+              </div>
+              <div class="mt-4 text-xs font-bold text-slate-700 group-hover:underline">Download 05_regulatory_and_schemes.md ↓</div>
+            </a><a href="../downloads/s01-01-robotic-arm/06_launch_content_package.md" download class="glass-card rounded-2xl p-5 flex flex-col justify-between group border-t-4 border-t-slate-400">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">Launch Pack · MD</div>
+                <h3 class="text-base font-bold text-slate-900 mb-1.5">Content Scripts &amp; Captions</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Instagram Reels script, YouTube outline, captions &amp; verified disclaimer text.</p>
+              </div>
+              <div class="mt-4 text-xs font-bold text-slate-700 group-hover:underline">Download 06_launch_content_package.md ↓</div>
+            </a><a href="../downloads/s01-01-robotic-arm/07_quick_spec_and_interface_sheet.md" download class="glass-card rounded-2xl p-5 flex flex-col justify-between group border-t-4 border-t-brand-orange">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-brand-orange mb-1.5">Datasheet · MD</div>
+                <h3 class="text-base font-bold text-slate-900 mb-1.5">Quick Spec &amp; Interface Sheet</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Indicative J1–J6 envelope, ISO 9409-1 flange pinout &amp; E-stop interlock diagram.</p>
+              </div>
+              <div class="mt-4 text-xs font-bold text-brand-orange group-hover:underline">Download 07_quick_spec_and_interface_sheet.md ↓</div>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+          <div class="lg:col-span-7 glass-card rounded-3xl p-6">
+            <h3 class="text-base font-bold text-slate-900 mb-4">Source Citation Log</h3>
+            <ul class="space-y-2.5 text-xs">
+              
+              <li id="cite-C1" class="p-3 rounded-xl bg-white/80 border border-slate-200/70 flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="font-extrabold text-brand-orange mr-1">[C1]</span>
+                  <strong class="text-slate-900">World Robotics 2025 — Global Industrial Robot Installations (2024: 542,000 units; 4.66M stock)</strong> — <span class="text-slate-600">International Federation of Robotics (IFR)</span>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Accessed 2026-12-31 · Verify specific press-release permalink before external PDF publication.</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0"><span class="ss-badge ss-badge-benchmark">Benchmark</span> <a href="https://ifr.org/" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-green hover:underline">Link ↗</a></div>
+              </li>
+              <li id="cite-C2" class="p-3 rounded-xl bg-white/80 border border-slate-200/70 flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="font-extrabold text-brand-orange mr-1">[C2]</span>
+                  <strong class="text-slate-900">World Robotics — Global Operational Stock Passes 5M Units (2025)</strong> — <span class="text-slate-600">IFR (via secondary reporting)</span>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Accessed 2026-12-31 · Verify final figure &amp; permalink against official IFR World Robotics press release.</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0"><span class="ss-badge ss-badge-to-verify">Verify Before Buying</span> <a href="https://ifr.org/" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-green hover:underline">Link ↗</a></div>
+              </li>
+              <li id="cite-C3" class="p-3 rounded-xl bg-white/80 border border-slate-200/70 flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="font-extrabold text-brand-orange mr-1">[C3]</span>
+                  <strong class="text-slate-900">World Robotics 2025 — India Installations (2024: 9,120 units, #6 globally, 52,570 stock)</strong> — <span class="text-slate-600">International Federation of Robotics (IFR)</span>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Accessed 2026-12-31 · Auto ~45% share; plastics/chemicals +33%, metals +30%.</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0"><span class="ss-badge ss-badge-benchmark">Benchmark</span> <a href="https://ifr.org/" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-green hover:underline">Link ↗</a></div>
+              </li>
+              <li id="cite-C4" class="p-3 rounded-xl bg-white/80 border border-slate-200/70 flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="font-extrabold text-brand-orange mr-1">[C4]</span>
+                  <strong class="text-slate-900">World Robotics — India Installations (2025: ~10,500 units, ~27% CAGR 2020–25)</strong> — <span class="text-slate-600">IFR (via secondary reporting)</span>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Accessed 2026-12-31 · Cross-check exact final figure against official IFR India press release.</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0"><span class="ss-badge ss-badge-to-verify">Verify Before Buying</span> <a href="https://ifr.org/" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-green hover:underline">Link ↗</a></div>
+              </li>
+              <li id="cite-C5" class="p-3 rounded-xl bg-white/80 border border-slate-200/70 flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="font-extrabold text-brand-orange mr-1">[C5]</span>
+                  <strong class="text-slate-900">myCobot 280 Specifications</strong> — <span class="text-slate-600">Elephant Robotics</span>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Accessed 2026-12-31 · 6-axis, 250g, 280mm, ±0.5mm, DC 12V 5A.</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0"><span class="ss-badge ss-badge-benchmark">Benchmark</span> <a href="https://www.elephantrobotics.com/" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-green hover:underline">Link ↗</a></div>
+              </li>
+              <li id="cite-C6" class="p-3 rounded-xl bg-white/80 border border-slate-200/70 flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="font-extrabold text-brand-orange mr-1">[C6]</span>
+                  <strong class="text-slate-900">AR4 Open-Source 6-Axis Robot Specifications</strong> — <span class="text-slate-600">Annin Robotics</span>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Accessed 2026-12-31 · MK3–MK5 variants; uncertified, requires guarding.</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0"><span class="ss-badge ss-badge-benchmark">Benchmark</span> <a href="https://www.anninrobotics.com/" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-green hover:underline">Link ↗</a></div>
+              </li>
+              <li id="cite-C7" class="p-3 rounded-xl bg-white/80 border border-slate-200/70 flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="font-extrabold text-brand-orange mr-1">[C7]</span>
+                  <strong class="text-slate-900">Dobot MG400 Specifications (4-Axis Desktop SCARA)</strong> — <span class="text-slate-600">Dobot / RobotLAB</span>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Accessed 2026-12-31 · 4-axis reference only.</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0"><span class="ss-badge ss-badge-benchmark">Benchmark</span> <a href="https://www.robotlab.com/" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-green hover:underline">Link ↗</a></div>
+              </li>
+              <li id="cite-C8" class="p-3 rounded-xl bg-white/80 border border-slate-200/70 flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="font-extrabold text-brand-orange mr-1">[C8]</span>
+                  <strong class="text-slate-900">uFactory Lite 6 Specifications</strong> — <span class="text-slate-600">UFACTORY</span>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Accessed 2026-12-31 · 6-axis, 600g, 440mm, ISO 9409-1-50, harmonic drive, official ±0.5mm (resellers cite ±0.2mm).</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0"><span class="ss-badge ss-badge-benchmark">Benchmark</span> <a href="https://www.ufactory.cc/" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-green hover:underline">Link ↗</a></div>
+              </li>
+              <li id="cite-C9" class="p-3 rounded-xl bg-white/80 border border-slate-200/70 flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="font-extrabold text-brand-orange mr-1">[C9]</span>
+                  <strong class="text-slate-900">Universal Robots UR3e Technical Specifications</strong> — <span class="text-slate-600">Universal Robots</span>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Accessed 2026-12-31 · 6-axis cobot, 3kg, 500mm, ±0.03mm (ISO 9283), EN ISO 9409-1-50-4-M6.</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0"><span class="ss-badge ss-badge-benchmark">Benchmark</span> <a href="https://www.universal-robots.com/" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-green hover:underline">Link ↗</a></div>
+              </li>
+              <li id="cite-C10" class="p-3 rounded-xl bg-white/80 border border-slate-200/70 flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="font-extrabold text-brand-orange mr-1">[C10]</span>
+                  <strong class="text-slate-900">ISO/TC 299 Robotics — ISO 10218-1:2025 &amp; ISO 10218-2:2025</strong> — <span class="text-slate-600">ISO</span>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Accessed 2026-12-31 · 2025 editions supersede 2011 editions.</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0"><span class="ss-badge ss-badge-published-std">Published Standard</span> <a href="https://www.iso.org/committee/5914652.html" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-green hover:underline">Link ↗</a></div>
+              </li>
+              <li id="cite-C11" class="p-3 rounded-xl bg-white/80 border border-slate-200/70 flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="font-extrabold text-brand-orange mr-1">[C11]</span>
+                  <strong class="text-slate-900">HSN 84795000 &amp; Heading 8501 Import Classification Notes</strong> — <span class="text-slate-600">DGFT Official Portal</span>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Accessed 2026-12-31 · Indicative only — confirm live BCD, IGST, SCOMET &amp; BIS QCO with licensed customs broker.</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0"><span class="ss-badge ss-badge-to-verify">Verify Before Buying</span> <a href="https://www.dgft.gov.in/" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-green hover:underline">Link ↗</a></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-5 space-y-6">
+            <div class="glass-card rounded-3xl p-6">
+              <h3 class="text-base font-bold text-slate-900 mb-4">Known Gaps Register (Open Validation)</h3>
+              <ul class="space-y-2.5 text-xs">
+                
+                <li class="p-3 rounded-xl bg-white/80 border border-slate-200/70">
+                  <div class="flex items-center justify-between gap-2 mb-1"><strong class="text-slate-900">Mechanical CAD &amp; FEA</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-brand-orange border border-orange-200">High</span></div>
+                  <p class="text-slate-600">Detailed STEP drawings, bearing fits, and deflection/torque calculations are not yet authored.</p>
+                  <div class="text-[11px] text-slate-400 mt-1">Owner: Mechanical Engineer</div>
+                </li>
+                <li class="p-3 rounded-xl bg-white/80 border border-slate-200/70">
+                  <div class="flex items-center justify-between gap-2 mb-1"><strong class="text-slate-900">Live Vendor RFQs</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-brand-orange border border-orange-200">High</span></div>
+                  <p class="text-slate-600">Indicative INR BOM ranges must be replaced with 3+ local CNC quotes and 2+ drive-kit supplier quotes.</p>
+                  <div class="text-[11px] text-slate-400 mt-1">Owner: Sourcing / Founder</div>
+                </li>
+                <li class="p-3 rounded-xl bg-white/80 border border-slate-200/70">
+                  <div class="flex items-center justify-between gap-2 mb-1"><strong class="text-slate-900">Safety &amp; BIS Testing</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-brand-orange border border-orange-200">High</span></div>
+                  <p class="text-slate-600">Independent risk assessment (ISO 10218-2:2025) and BIS/NABL applicability check pending physical prototype.</p>
+                  <div class="text-[11px] text-slate-400 mt-1">Owner: Compliance Advisor / Test Lab</div>
+                </li>
+                <li class="p-3 rounded-xl bg-white/80 border border-slate-200/70">
+                  <div class="flex items-center justify-between gap-2 mb-1"><strong class="text-slate-900">Customs &amp; Exact HSN</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">Medium</span></div>
+                  <p class="text-slate-600">Final 8-digit HSN codes for reducers, encoders, and laser diodes must be confirmed with a customs broker.</p>
+                  <div class="text-[11px] text-slate-400 mt-1">Owner: Logistics / CHA</div>
+                </li>
+                <li class="p-3 rounded-xl bg-white/80 border border-slate-200/70">
+                  <div class="flex items-center justify-between gap-2 mb-1"><strong class="text-slate-900">Contact / Inquiry Channel</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">Medium</span></div>
+                  <p class="text-slate-600">Inquiry CTA architecture is documented; live email/form integration awaits founder approval.</p>
+                  <div class="text-[11px] text-slate-400 mt-1">Owner: Founder</div>
+                </li>
+                <li class="p-3 rounded-xl bg-white/80 border border-slate-200/70">
+                  <div class="flex items-center justify-between gap-2 mb-1"><strong class="text-slate-900">Kannada Translation</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">Low</span></div>
+                  <p class="text-slate-600">Deferred per Phase 3 decision; data/i18n/kn.json placeholder is ready for future rollout.</p>
+                  <div class="text-[11px] text-slate-400 mt-1">Owner: Content / Translation</div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Future Inquiry CTA Slot (No invented contact details) -->
+            <div class="glass-card rounded-3xl p-6 border-t-4 border-t-slate-400">
+              <div class="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-1">Inquiry Channel · Integration Pending</div>
+              <h3 class="text-base font-bold text-slate-900 mb-2">Collaborate, Supply, or Study With Us</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Planned inquiry routing covers Founders, Entrepreneurs, Manufacturers, Suppliers, Educational Institutions, and Partners. Live contact details and submission endpoint will be connected upon approval.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="bg-white/85 border-t border-slate-200/80 pt-14 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-4">SMart Startups · Three Core Sectors (Equal Strategic Standing)</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4"><div class="glass-card rounded-2xl p-4 border-l-4 border-l-brand-orange">
+      <div class="text-[11px] font-bold text-brand-orange mb-1">SECTOR 01</div>
+      <div class="text-sm font-semibold text-slate-900">Manufacturing, Industrial Development &amp; Technology Products</div>
+    </div>
+<div class="glass-card rounded-2xl p-4 border-l-4 border-l-slate-400">
+      <div class="text-[11px] font-bold text-slate-500 mb-1">SECTOR 02</div>
+      <div class="text-sm font-semibold text-slate-900">Energy, Mobility &amp; Infrastructure</div>
+    </div>
+<div class="glass-card rounded-2xl p-4 border-l-4 border-l-brand-green">
+      <div class="text-[11px] font-bold text-brand-green mb-1">SECTOR 03</div>
+      <div class="text-sm font-semibold text-slate-900">Agriculture, Food, Healthcare &amp; Essential Industries</div>
+    </div></div>
+      </div>
+      <div class="pt-6 border-t border-slate-200/80 space-y-3">
+        <p class="text-xs text-slate-500 leading-relaxed max-w-5xl"><strong class="text-slate-800" data-i18n="common.disclaimerTitle">Disclaimer:</strong> <span data-i18n="common.disclaimerBody">SMart Startups provides ideas, information, research, education, and structured guidance only—never guaranteed business success, revenue, funding, grants, approvals, or returns. Technical specifications, market benchmarks, and cost estimates are indicative references requiring independent validation. Customers remain responsible for their own due diligence, safety verification, regulatory compliance, and business decisions.</span></p>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400 pt-2">
+          <span data-i18n="common.copyright">© 2026 SMart Startups. All rights reserved.</span>
+          <div class="flex items-center gap-5">
+            <a href="../index.html" class="font-semibold text-slate-500 hover:text-brand-orange transition-colors">← Home</a>
+            <a href="#top" class="font-semibold text-slate-500 hover:text-brand-green transition-colors" data-i18n="common.backToTop">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script id="blueprintData" type="application/json">{"schemaVersion":"1.0.0","id":"SM-S01-I01","slug":"s01-01-robotic-arm","sector":{"number":"01","title":"Manufacturing, Industrial Development & Technology Products","accent":"orange"},"status":"reference-complete","lastVerified":"2026-12-31","meta":{"title":"SMart Startups — Modular 6-Axis Robotic Arm Blueprint (SM-S01-I01)","description":"Master reference blueprint for a Modular 6-Axis Robotic Arm: global & India market research, competitor benchmarking, J1–J6 architecture, component-level BOM, indicative INR unit economics, 5-stage SOP, standards, and govt portals.","language":"en","version":"2.0"},"hero":{"eyebrow":"Sector 01 · Idea 01 · SM-S01-I01 · Master Reference","title":"Modular 6-Axis","highlight":"Robotic Arm","subtitle":"Standardized Manufacturing Blueprint — Desktop to Light-Industrial","quickSpecs":[{"label":"Target Payload","value":"~1.0–2.5 kg","badge":"indicative","accent":"ink"},{"label":"Target Reach","value":"~500–750 mm","badge":"indicative","accent":"ink"},{"label":"Repeatability","value":"±0.1–0.2 mm","badge":"indicative","accent":"ink"},{"label":"Sourcing Model","value":"Local + Import","badge":"indicative","accent":"green"}]},"abstract":{"thesis":"One standardized 6-axis core arm paired with six quick-change business heads keeps SKUs low, fabrication local, and deployment flexible for SMEs, labs, and workshops.","summary":"This SMart Startups master reference blueprint outlines a practical 'One Core Arm, Multiple Business Attachments' approach for studying and prototyping a desktop-to-light-industrial 6-axis robotic arm in India under Sector 01. Instead of designing separate machines for every industry, one base platform with a universal quick-change tool flange supports grippers, diode lasers, syringe dispensers, paste extruders, vision inspection cameras, and college training kits. Structural aluminum links, bases, and enclosures can be machined locally via CNC and sheet-metal job shops, while precision motors, reducers, and optical/electronic cores are selectively imported.","inScope":["Global and India market context with cited IFR benchmarks","5-model competitor comparison spanning education to cobot tiers","Indicative J1–J6 architecture, universal flange concept & 18-line component BOM","Illustrative INR investment & batch unit-economics planning model","5-stage assembly workflow, 4-zone lean workshop, safety & govt portal links"],"outOfScope":["Production-ready CAD/STEP files, FEA load sign-off, or PE-stamped safety certificates","Guaranteed vendor pricing, customs duty rulings, or BIS certification outcomes","Guaranteed business success, sales volume, funding, grants, or ROI"]},"marketResearch":{"headline":"Global industrial robot deployment crossed 5 million operational units in 2025, while India ranks 6th globally in annual installations with ~27% CAGR (2020–2025).","kpis":[{"label":"Global Installs (2024)","value":"542,000","detail":"2nd-highest year on record · IFR","badge":"benchmark","sourceId":"C1"},{"label":"Global Stock (2025)","value":">5.0M","detail":"Secondary summary citing IFR; +11% installs","badge":"to-verify","sourceId":"C2"},{"label":"India Installs (2024)","value":"9,120","detail":"+7% YoY · #6 market globally · IFR","badge":"benchmark","sourceId":"C3"},{"label":"India Installs (2025)","value":"~10,500","detail":"Secondary citing IFR · ~27% CAGR (2020–25)","badge":"to-verify","sourceId":"C4"}],"globalPoints":["Global factory installations reached 542,000 units in 2024 with 4.66M operational stock (+9% YoY), per IFR World Robotics press releases [C1].","In 2025, secondary summaries citing IFR report annual global installations surpassed 600,000 units (+11% YoY), pushing total operational stock past 5 million units [C2] — confirm against official IFR release.","Asia accounts for roughly 74%–76% of annual new industrial robot deployments globally, anchoring both component supply chains and demand [C1, C4]."],"indiaPoints":["India ranked 6th globally in annual industrial robot installations in 2024 (9,120 units) and 10th in operational stock (52,570 units) [C3].","Automotive remains the largest sector (~45% share), while rubber/plastics/chemicals (+33%) and metal industries (+30%) led non-automotive expansion in 2024 [C3].","Low robot density compared with mature manufacturing economies leaves substantial white space for affordable, serviceable light-automation and training platforms [C3]."],"drivers":["PLI-backed domestic electronics, EV, and automotive component manufacturing expansion [C3].","SME workshops seeking repeatable pick-and-place, dispensing, marking, and inspection without USD 30,000+ cobot CAPEX.","Engineering colleges, polytechnics, and ITIs expanding hands-on robotics, kinematics, and automation labs."]},"competitors":{"note":"Public specifications and approximate international list/kit prices compiled for reference only. Note that Dobot MG400 is a 4-axis SCARA desktop robot, included because SMEs often cross-shop it against desktop 6-axis arms. Actual landed India pricing varies with duties, taxes, and accessories.","rows":[{"model":"Elephant Robotics myCobot 280","category":"Entry Education / Maker","dof":"6-Axis","payload":"250 g","reach":"280 mm","repeatability":"±0.5 mm","priceBand":"~USD 500–850","badge":"benchmark","positioning":"Affordable Python/ROS learning arm; very light payload limits workshop tasks.","sourceId":"C5","isReference":false},{"model":"Annin Robotics AR4 (MK3–MK5)","category":"Open-Source Desktop","dof":"6-Axis","payload":"~1.0–1.9 kg","reach":"600–675 mm","repeatability":"±0.2–0.25 mm","priceBand":"~USD 1,000–2,500 (kit/self)","badge":"benchmark","positioning":"Closest open stepper benchmark; no safety cert (requires guarding/enclosure).","sourceId":"C6","isReference":false},{"model":"Dobot MG400","category":"Desktop Industrial (SCARA)","dof":"4-Axis","payload":"500–750 g","reach":"440 mm","repeatability":"±0.05 mm","priceBand":"~USD 2,200–2,900","badge":"benchmark","positioning":"High repeatability, compact footprint; lacks 6-axis tool tilt flexibility.","sourceId":"C7","isReference":false},{"model":"uFactory Lite 6","category":"Desktop Pro / Lab","dof":"6-Axis","payload":"600 g","reach":"440 mm","repeatability":"±0.2–0.5 mm","priceBand":"~USD 2,999","badge":"benchmark","positioning":"Compact harmonic-drive arm with strong studio/ROS2 software; official spec lists ±0.5 mm (some resellers quote ±0.2 mm).","sourceId":"C8","isReference":false},{"model":"Universal Robots UR3e","category":"Industrial Cobot","dof":"6-Axis","payload":"3.0 kg","reach":"500 mm","repeatability":"±0.03 mm","priceBand":"~USD 30,000–35,000+","badge":"benchmark","positioning":"Safety-certified (ISO 10218-1 / PLd Cat. 3) industrial benchmark; high CAPEX.","sourceId":"C9","isReference":false},{"model":"SM-S01-I01 (Target Concept)","category":"Modular Workshop & Lab","dof":"6-Axis","payload":"~1.0–2.5 kg","reach":"~500–750 mm","repeatability":"±0.1–0.2 mm","priceBand":"Target BOM ₹1.12–2.37L*","badge":"indicative","positioning":"Localized CNC structure + imported drives + 6 quick-change heads. *Core arm BOM only, excludes certification/margin.","sourceId":null,"isReference":true}]},"technicalArchitecture":{"overview":"A classic 6-DOF articulated serial manipulator with a rotating base (J1), shoulder/elbow links (J2–J3), and spherical-style 3-axis wrist (J4–J6) terminating in a standardized quick-change flange. Heavy structural castings are replaced by CNC-machined 6061-T6 aluminum billet and sheet-metal covers for low-volume feasibility in India.","subsystems":[{"id":"J1","name":"Base & Turntable","role":"360°-class waist rotation; supports full arm moment","keySpec":"Cross-roller or thrust bearing + high-ratio reducer","badge":"indicative"},{"id":"J2","name":"Shoulder Pitch","role":"Primary lift torque joint carrying J3–J6 + payload","keySpec":"Highest torque stage; closed-loop stepper/servo + brake option","badge":"indicative"},{"id":"J3","name":"Elbow Pitch","role":"Controls radial extension and reach envelope","keySpec":"Matched closed-loop drive + planetary/harmonic reducer","badge":"indicative"},{"id":"J4","name":"Wrist Roll","role":"Orients forearm roll axis before pitch","keySpec":"Hollow/routed cabling allowance with belt or direct drive","badge":"indicative"},{"id":"J5","name":"Wrist Pitch","role":"Tilts end-effector perpendicular to work surface","keySpec":"Compact low-backlash belt/gear drive to minimize wrist mass","badge":"indicative"},{"id":"J6","name":"Tool Flange Roll","role":"Final rotation + quick-change business head interface","keySpec":"Standardized bolt pattern + locating dowel + guarded I/O connector","badge":"indicative"}],"flangeSpec":["Standardized repeatable bolt pattern (ISO 9409-1-50-4-M6 reference class — same mechanical class as UR3e & uFactory Lite 6; confirm CAD tolerances).","Hardened locating dowel pin to preserve tool center point (TCP) repeatability across swaps.","Dedicated quick-disconnect connector carrying 24V power, digital trigger/enable, and safety interlock loop."],"controlStack":["24V/48V DC SMPS powering 6 matched closed-loop stepper or AC/DC servo drivers with step/dir or CANopen/fieldbus interface.","Real-time motion controller PCB/MCU executing forward & inverse kinematics, trapezoidal/S-curve trajectories, and homing.","Open host interface (Python / serial / ROS2-ready gateway) kept modular so labs and integrators can write custom workflows."],"safetyInterlocks":["Hardwired dual-channel Emergency Stop (E-stop) cutting motor power independently of software.","Hall-effect homing + hard-stop limit checks preventing over-travel crashes on every joint.","Mandatory physical guarding or laser-safety enclosure (IEC 60825-1 interlock) whenever Class 3B/4 laser heads are fitted."]},"attachments":[{"badge":"Head 01","title":"Vacuum & Parallel Gripper","shortDesc":"Pick-and-place, packing & light tending","business":"Small factories, electronics assemblers, packaging workshops, and light CNC job shops.","func":"Picks and places light parts, loads trays, packs small boxes, and performs repetitive light machine tending.","revenue":"Replacement suction cups, rubber finger pads, custom 3D-printed jaws, and upgraded gripper sizes.","safetyNote":"Verify pinch-point guarding and drop-hazard containment when handling rigid parts."},{"badge":"Head 02","title":"Diode Laser Engraving Head","shortDesc":"Logos, QR codes & serial marking","business":"Gift shops, leather and wood workshops, acrylic fabricators, and hardware makers.","func":"Engraves logos, QR codes, and serial numbers on wood, leather, acrylic, and anodized metal.","revenue":"Protective lenses, fume-extractor filters, rotary attachments, and higher-wattage head upgrades.","safetyNote":"HIGH HAZARD: Requires IEC 60825-1-aligned interlocked enclosure, OD-rated eyewear, and fume extraction."},{"badge":"Head 03","title":"Precision Syringe Dispenser","shortDesc":"Adhesive, paste, resin & icing","business":"Electronics assembly shops, craft and resin studios, bakeries, and specialty cafés.","func":"Dispenses glue, thermal paste, solder paste, resin, or food-grade icing/chocolate with repeatable path accuracy.","revenue":"Disposable nozzles, syringe cartridges, sealing kits, and food-grade dispensing consumables.","safetyNote":"Use food-grade stainless/silicone contact paths and FSSAI hygiene practices for edible applications."},{"badge":"Head 04","title":"3D Printing / Paste Extruder","shortDesc":"Multi-angle prototypes & clay work","business":"Product design studios, prototyping labs, architecture teams, and ceramic artists.","func":"Converts the arm into a multi-angle desktop extruder for engineering polymers, decorative clay, or specialized paste work.","revenue":"Wear-resistant nozzles, hot-end modules, build plates, and specialty material cartridges.","safetyNote":"Hot-surface burn guards and local exhaust ventilation required for heated polymer extrusion."},{"badge":"Head 05","title":"Vision Camera Inspection Head","shortDesc":"Defect checks, orientation & sorting","business":"Small quality-control teams, plastic-moulding units, and electronics/component sorters.","func":"Scans items on a bench or tray to inspect orientation, surface defects, missing pins, or color before sorting.","revenue":"LED lighting domes, optical lens upgrades, mounting brackets, and custom inspection profiles.","safetyNote":"Low optical hazard; secure LED glare shielding and cable strain relief on wrist bend radius."},{"badge":"Head 06","title":"Education & Training Kit","shortDesc":"Colleges, ITIs & robotics labs","business":"Engineering colleges, ITIs, polytechnics, and skill-development robotics labs.","func":"Provides students with a safe, industrial-style platform to learn kinematics, automation, and motion control.","revenue":"Lab manuals, bilingual (Kannada/English) training modules, and spare sensor/gear practice kits.","safetyNote":"Run in reduced-speed training mode with supervised lab E-stop access."}],"bom":{"currencyNote":"Indicative planning ranges in INR (₹), ex-GST and ex-freight unless noted. Verify HSN codes, duties, and real component pricing via vendor RFQs before ordering.","summary":[{"group":"Base & Turntable (J1)","components":"Base plate, turntable housing, cross-roller/thrust bearings","route":"Make in India","routeCat":"india","notes":"CNC-milled 6061-T6 aluminum or mild steel plate via local machine shops."},{"group":"Structural Arm Links (J2, J3)","components":"Lower arm, upper arm, motor mounts, idler tension blocks","route":"Make in India","routeCat":"india","notes":"Billet CNC machining for early batches; consider die-casting at higher volume."},{"group":"Wrist Cluster (J4, J5, J6)","components":"Wrist housing, yoke, tool spindle, quick-change adapter flange","route":"Make in India","routeCat":"india","notes":"Precision CNC turning/milling for tight bearing bores and flat mating faces."},{"group":"Covers & Cable Guides","components":"Outer protective shells, joint covers, drag-chain brackets, cabinet","route":"Make in India","routeCat":"india","notes":"Sheet-metal bending plus industrial 3D printing (PETG/ABS) in early batches."},{"group":"Joint Drive System (6×)","components":"Closed-loop steppers/servos, drivers, planetary/harmonic gear reducers","route":"Import Phase 1","routeCat":"import","notes":"Source matched motor, driver & reducer kits; validate HSN codes and lead times."},{"group":"Sensors & Electronics","components":"Hall-effect homing sensors, limit switches, controller PCB, SMPS, E-stop","route":"Mixed","routeCat":"mixed","notes":"Import specialized MCUs/encoders; assemble harnesses & control box locally."},{"group":"Quick-Change Business Heads","components":"Grippers, laser head, dispenser, extruder, vision camera inspection head","route":"Mixed","routeCat":"mixed","notes":"Machine brackets & fingers locally; import optics, laser diodes & valves."}],"items":[{"partId":"BA-01","group":"Base & Turntable (J1)","component":"Base plate & turntable housing","spec":"6061-T6 Al or MS CNC machined","qty":1,"unit":"set","route":"Make in India","routeCat":"india","costLowINR":8000,"costHighINR":14000,"hsCode":"N/A (Local)","leadTime":"1–2 wks","badge":"indicative","notes":"Verify flatness & local alloy cert."},{"partId":"BA-02","group":"Base & Turntable (J1)","component":"J1 cross-roller / thrust bearing","spec":"Sealed precision rotary bearing","qty":1,"unit":"set","route":"Mixed","routeCat":"mixed","costLowINR":4500,"costHighINR":9000,"hsCode":"8482 (Verify)","leadTime":"1–3 wks","badge":"to-verify","notes":"Check axial/moment load rating."},{"partId":"AR-01","group":"Structural Arm Links (J2, J3)","component":"Lower arm link (J2)","spec":"6061-T6 billet CNC machined","qty":1,"unit":"pcs","route":"Make in India","routeCat":"india","costLowINR":6500,"costHighINR":11000,"hsCode":"N/A (Local)","leadTime":"1–2 wks","badge":"indicative","notes":"Confirm stiffness/deflection via FEA."},{"partId":"AR-02","group":"Structural Arm Links (J2, J3)","component":"Upper arm link (J3) & mounts","spec":"6061-T6 CNC + idler tension blocks","qty":1,"unit":"set","route":"Make in India","routeCat":"india","costLowINR":7000,"costHighINR":12000,"hsCode":"N/A (Local)","leadTime":"1–2 wks","badge":"indicative","notes":"Inspect bore concentricity on receipt."},{"partId":"WR-01","group":"Wrist Cluster (J4, J5, J6)","component":"Wrist housing, yoke & spindle","spec":"Precision CNC turning/milling","qty":1,"unit":"set","route":"Make in India","routeCat":"india","costLowINR":6000,"costHighINR":11000,"hsCode":"N/A (Local)","leadTime":"2 wks","badge":"indicative","notes":"Verify runout & bearing bore fit."},{"partId":"WR-02","group":"Wrist Cluster (J4, J5, J6)","component":"Quick-change adapter flange","spec":"ISO 9409-1 class + dowel + pogo","qty":1,"unit":"set","route":"Make in India","routeCat":"india","costLowINR":2500,"costHighINR":5000,"hsCode":"N/A (Local)","leadTime":"1–2 wks","badge":"indicative","notes":"Lock CAD tolerance before batching."},{"partId":"BG-01","group":"Wrist Cluster (J4, J5, J6)","component":"J2–J6 ball & angular bearings","spec":"Matched sealed bearing set","qty":1,"unit":"set","route":"Mixed","routeCat":"mixed","costLowINR":3500,"costHighINR":7500,"hsCode":"8482 (Verify)","leadTime":"1–2 wks","badge":"indicative","notes":"Source from authorized distributors."},{"partId":"CV-01","group":"Covers & Cable Guides","component":"Control cabinet & sheet covers","spec":"CRCA/powder-coated sheet metal","qty":1,"unit":"set","route":"Make in India","routeCat":"india","costLowINR":4500,"costHighINR":8500,"hsCode":"N/A (Local)","leadTime":"1–2 wks","badge":"indicative","notes":"Include earthing stud & fan grille."},{"partId":"CV-02","group":"Covers & Cable Guides","component":"3D-printed shrouds & guides","spec":"PETG/ABS industrial FDM","qty":1,"unit":"set","route":"Make in India","routeCat":"india","costLowINR":1500,"costHighINR":3000,"hsCode":"N/A (Local)","leadTime":"3–5 days","badge":"indicative","notes":"Check flame-retardant grade near PCB."},{"partId":"DR-01","group":"Joint Drive System (6×)","component":"Closed-loop motors & drivers","spec":"NEMA 17/23/24 class or servo (6×)","qty":6,"unit":"sets","route":"Import Phase 1","routeCat":"import","costLowINR":24000,"costHighINR":48000,"hsCode":"8501 (Verify)","leadTime":"3–6 wks","badge":"to-verify","notes":"Indicative BCD ~7.5–15% + 18% IGST [C11]."},{"partId":"DR-02","group":"Joint Drive System (6×)","component":"Planetary / harmonic reducers","spec":"Low-backlash ratios per joint (6×)","qty":6,"unit":"pcs","route":"Import Phase 1","routeCat":"import","costLowINR":28000,"costHighINR":75000,"hsCode":"8483 (Verify)","leadTime":"4–8 wks","badge":"to-verify","notes":"Biggest driver of precision & cost swing."},{"partId":"EL-01","group":"Sensors & Electronics","component":"Controller PCB / MCU & encoders","spec":"Motion MCU, opto-isolated I/O","qty":1,"unit":"set","route":"Mixed","routeCat":"mixed","costLowINR":5000,"costHighINR":11000,"hsCode":"8542 / 8537 (Verify)","leadTime":"2–4 wks","badge":"indicative","notes":"Local harness/PCB assembly possible."},{"partId":"EL-02","group":"Sensors & Electronics","component":"Homing & limit sensors","spec":"Hall-effect / inductive NPN/PNP","qty":6,"unit":"sets","route":"Mixed","routeCat":"mixed","costLowINR":1200,"costHighINR":2800,"hsCode":"8536 (Verify)","leadTime":"1–2 wks","badge":"indicative","notes":"Verify EMI shielding & repeatability."},{"partId":"EL-03","group":"Sensors & Electronics","component":"SMPS, E-stop relay & switchgear","spec":"24V/48V PSU, dual-ch E-stop, MCB","qty":1,"unit":"set","route":"Mixed","routeCat":"mixed","costLowINR":4500,"costHighINR":9000,"hsCode":"8504 / 8536 (Verify)","leadTime":"1 wk","badge":"to-verify","notes":"Check BIS applicability for SMPS."},{"partId":"EL-04","group":"Sensors & Electronics","component":"High-flex cable harness & chain","spec":"Shielded multi-core + drag chain","qty":1,"unit":"set","route":"Make in India","routeCat":"india","costLowINR":3000,"costHighINR":6500,"hsCode":"N/A (Local)","leadTime":"1 wk","badge":"indicative","notes":"Rate for continuous flex cycle life."},{"partId":"FN-01","group":"Base & Turntable (J1)","component":"Fasteners, pins, grease & labels","spec":"SS/HT bolts, dowels, thread-locker","qty":1,"unit":"lot","route":"Make in India","routeCat":"india","costLowINR":1800,"costHighINR":3700,"hsCode":"N/A (Local)","leadTime":"3 days","badge":"indicative","notes":"Use grade-8.8/10.9 on load joints."},{"partId":"HD-01","group":"Quick-Change Business Heads","component":"Starter head: Gripper kit","spec":"Parallel/vacuum + local jaws","qty":1,"unit":"kit","route":"Mixed","routeCat":"mixed","costLowINR":5500,"costHighINR":12000,"hsCode":"8479 (Verify)","leadTime":"1–3 wks","badge":"indicative","notes":"Included in bundled starter scenario."},{"partId":"HD-02","group":"Quick-Change Business Heads","component":"Optional head mount allowance","spec":"Adapter bracket (diode/optics extra)","qty":1,"unit":"kit","route":"Mixed","routeCat":"mixed","costLowINR":4000,"costHighINR":10000,"hsCode":"8479 / 9013 (Verify)","leadTime":"2–4 wks","badge":"indicative","notes":"Add optics/laser & enclosure separately."}]},"manufacturing":{"footprint":"~800–1,200 sq. ft. (lean assembly, calibration & test — CNC outsourced)","stages":[{"step":"1","title":"Design Release & BOM Freeze","description":"Finalize CAD drawings, bearing bore tolerances, reducer interfaces, and lock the universal quick-change flange.","qcGate":"Tolerance stack-up check & signed BOM rev."},{"step":"2","title":"Part Fabrication & Incoming QC","description":"Outsource CNC machining and sheet metal locally; receive imported drive kits and inspect critical bores and faces.","qcGate":"Vernier, micrometer & bore-gauge log."},{"step":"3","title":"Sub-Assembly & Wiring Harness","description":"Build base cabinet, press-fit bearings, assemble J1–J6, crimp connectors, and route high-flex cabling with strain relief.","qcGate":"Torque mark check & continuity/insulation test."},{"step":"4","title":"Joint Zeroing & Calibration","description":"Install homing sensors, flash motion firmware, calibrate zero-offsets, and measure Cartesian repeatability.","qcGate":"Dial-indicator repeatability test log."},{"step":"5","title":"Final Testing & Burn-In","description":"Run continuous 24–48 hr cycle tests under rated payload and verify quick-change lock, E-stop, and thermal rise.","qcGate":"E-stop cut-off test & burn-in sign-off sheet."}],"zones":[{"zone":"Zone 01","title":"Mechanical Bench","equipment":"Torque wrenches, arbor press, digital vernier calipers, micrometer, dial indicator + mag base, thread-locking compounds.","safety":"Secure heavy base plates; guard rotating/pinch zones."},{"zone":"Zone 02","title":"Electronics & Wiring Bench","equipment":"Soldering/rework station, hydraulic wire crimper, multimeter, benchtop DC supply, heat-shrink gun, optional oscilloscope.","safety":"Proper earthing, insulated tools, fuse protection, dry bench."},{"zone":"Zone 03","title":"Prototyping","equipment":"1–2 industrial FDM 3D printers for protective covers, cable guides, alignment jigs, and gripper fingers.","safety":"Ventilation for PETG/ABS fumes; shielded hot ends."},{"zone":"Zone 04","title":"Safety & Testing","equipment":"Laser-safety enclosure & OD eyewear (for laser testing), ESD mats, earthing bus, and E-stop test rig.","safety":"Test E-stop circuit before every powered motion cycle."}]},"unitEconomics":{"currency":"INR","disclaimer":"All figures below are illustrative planning ranges in INR (₹), ex-GST/freight, compiled to structure feasibility study—NOT vendor quotes, financial advice, or profit guarantees. Replace every line item with real local quotes before committing capital.","fxNote":"Imported drive kits (DR-01, DR-02) fluctuate with USD/CNY exchange rates, BCD, and freight; check current rates on DGFT/ICEGATE before budgeting.","scenarios":[{"id":"prototype","label":"Prototype (1 Unit)","batchSize":"1 validation arm","capexItems":[{"item":"Mechanical tools, gauges & arbor press","lowINR":65000,"highINR":120000,"note":"Zone 01 starter kit"},{"item":"Electronics bench (PSU, crimper, soldering, meter)","lowINR":45000,"highINR":95000,"note":"Zone 02 starter kit"},{"item":"1 industrial FDM 3D printer & consumables","lowINR":50000,"highINR":110000,"note":"Zone 03 covers/jigs"},{"item":"ESD mats, E-stop rig & basic safety enclosure","lowINR":35000,"highINR":80000,"note":"Zone 04 baseline"},{"item":"Fixtures & one-time CNC CAM setup","lowINR":30000,"highINR":65000,"note":"Non-recurring"}],"unitCostItems":[{"item":"Core arm BOM (incl. fasteners, excluding heads)","lowINR":111500,"highINR":237000,"note":"Matches 16 core items in BOM"},{"item":"Starter gripper head (HD-01)","lowINR":5500,"highINR":12000,"note":"Optional second head extra"},{"item":"Import freight, clearing & contingency (~10%)","lowINR":11000,"highINR":25000,"note":"Verify duties/HSN"},{"item":"Assembly, wiring & calibration labor","lowINR":12000,"highINR":24000,"note":"First-unit learning curve"}],"referenceSellingBand":"Not for sale (internal R&D & demo unit)","notes":"Focus on validating accuracy, deflection, thermal rise, and assembly time before taking customer orders."},{"id":"pilot","label":"Pilot Batch (5 Units)","batchSize":"5 units","capexItems":[{"item":"Core workshop tools (Zones 01–04)","lowINR":195000,"highINR":405000,"note":"Reused from prototype"},{"item":"Dedicated calibration jig & test stand","lowINR":45000,"highINR":95000,"note":"Improves repeatability QC"},{"item":"Small-batch spare buffer & packaging tooling","lowINR":25000,"highINR":55000,"note":"Wooden crates / foam"}],"unitCostItems":[{"item":"Core arm BOM (5-unit batch pricing ~5–8% lower)","lowINR":103000,"highINR":218000,"note":"Indicative volume relief"},{"item":"Starter gripper head (HD-01)","lowINR":5000,"highINR":11000,"note":"Standardized jaws"},{"item":"Import freight, clearing & packaging","lowINR":9500,"highINR":21000,"note":"Consolidated shipment"},{"item":"Assembly, burn-in & QA labor","lowINR":9500,"highINR":18000,"note":"Repeatable SOP"}],"referenceSellingBand":"Indicative study band: ₹2.2L–₹4.2L (validate demand)","notes":"Excludes GST, site installation, certified laser enclosures, and warranty reserve. Benchmark against AR4/Lite 6 landed prices."},{"id":"small-batch","label":"Small Batch (25 Units)","batchSize":"25 units","capexItems":[{"item":"Expanded 2-bench workshop + 2 FDM printers","lowINR":320000,"highINR":650000,"note":"~1,000–1,200 sq. ft."},{"item":"Production jigs, wire harness boards & burn-in rack","lowINR":90000,"highINR":180000,"note":"Parallel testing"},{"item":"Compliance / third-party safety testing reserve","lowINR":150000,"highINR":450000,"note":"BIS/NABL quote required"}],"unitCostItems":[{"item":"Core arm BOM (25-unit volume negotiation ~15–17% lower)","lowINR":94500,"highINR":198000,"note":"Direct factory MOQ (vs. ₹1.12L–₹2.37L core)"},{"item":"Starter gripper head (HD-01)","lowINR":4500,"highINR":10000,"note":"Batch machined fingers"},{"item":"Sea/consolidated freight & crate packaging","lowINR":7500,"highINR":16500,"note":"Lower per-unit freight"},{"item":"Assembly, calibration & burn-in labor","lowINR":7000,"highINR":13500,"note":"Trained technicians"}],"referenceSellingBand":"Indicative study band: ₹2.0L–₹3.8L (validate demand)","notes":"Working capital, warranty spares, sales commissions, and rent/utilities are NOT included inside per-unit direct cost."}]},"businessModel":{"segments":[{"segment":"Engineering Colleges, ITIs & Labs","buyer":"HOD / Lab Coordinator / Management","need":"Affordable industrial-style 6-axis platform for kinematics & automation training","entryOffer":"Core Arm + Education Kit (Head 06) + Manuals"},{"segment":"SME Packaging & Electronics Units","buyer":"Owner / Production Head","need":"Simple repetitive pick-and-place, tray loading, or light assembly","entryOffer":"Core Arm + Vacuum/Parallel Gripper (Head 01)"},{"segment":"Craft, Gift, Acrylic & Resin Studios","buyer":"Founder / Workshop Operator","need":"Flexible marking or dispensing without buying 3 separate machines","entryOffer":"Core Arm + Enclosed Laser (Head 02) or Dispenser (Head 03)"},{"segment":"Prototyping & QC Teams","buyer":"R&D Lead / Quality Engineer","need":"Multi-angle paste extrusion or automated visual part orientation check","entryOffer":"Core Arm + Extruder (Head 04) or Vision Head (Head 05)"}],"revenueStreams":[{"model":"Core Arm Hardware","description":"Standardized 6-axis base unit + controller box + quick-change flange.","horizon":"Launch"},{"model":"Quick-Change Heads","description":"Modular add-on tools sold separately as customer needs expand.","horizon":"Launch"},{"model":"Consumables & Spares","description":"Suction cups, custom jaws, nozzles, syringes, lenses, filters, spare sensors.","horizon":"Repeat"},{"model":"Training & Lab Manuals","description":"Curriculum packs (EN + future KN), faculty workshops, calibration guides.","horizon":"Repeat"},{"model":"AMC & Custom Jigs","description":"Annual preventive calibration, harness replacement, and application fixtures.","horizon":"Scale"}],"roadmap":[{"phase":"Stage 1 · Study & Quote","timeline":"Weeks 1–4","focus":"Verify specs, collect 3 local CNC quotes + 2 drive-kit quotes, confirm HSN/BIS rules.","exitCriteria":"Quoted BOM replaces indicative ranges."},{"phase":"Stage 2 · CAD & Safety Freeze","timeline":"Weeks 5–8","focus":"Complete mechanical CAD, torque calculations, wiring schematic, and E-stop risk review.","exitCriteria":"Peer/engineer design sign-off."},{"phase":"Stage 3 · Prototype Build","timeline":"Weeks 9–14","focus":"Machine 1 arm, assemble Zones 01–04, calibrate J1–J6, run 48 hr burn-in test.","exitCriteria":"Measured repeatability & payload report."},{"phase":"Stage 4 · Pilot Validation","timeline":"Weeks 15–24","focus":"Test with 2–5 early labs or workshops; refine manuals, spares, and safety enclosures.","exitCriteria":"Documented reliability & customer feedback."}],"trainingTrack":["Module 1: 6-Axis Coordinate Frames, Forward & Inverse Kinematics (DH basics)","Module 2: Safe Workshop Assembly — Bearing Fits, Torque, Earthing & E-Stop Wiring","Module 3: Homing Calibration, TCP Offsets & Repeatability Measurement (Dial Indicator)","Module 4: Python / ROS2 Motion Scripting & Quick-Change Tool Interlock Workflows"]},"regulatoryAndSchemes":{"standards":[{"name":"ISO 10218-1:2025 (Industrial Robots)","body":"ISO / TC 299","applicability":"Safety requirements for industrial robot design & protective measures.","url":"https://www.iso.org/committee/5914652.html","lastChecked":"2026-12-31","badge":"published-std"},{"name":"ISO 10218-2:2025 / IS/ISO 10218-2:2025","body":"ISO / BIS (PGD 18)","applicability":"Safety requirements for robot applications, integration & complete cells.","url":"https://www.bis.gov.in/","lastChecked":"2026-12-31","badge":"published-std"},{"name":"IEC 60825-1 (Laser Safety)","body":"IEC / NABL Labs","applicability":"Mandatory classification, interlocked enclosures & eyewear for laser heads.","url":"https://www.bis.gov.in/","lastChecked":"2026-12-31","badge":"published-std"},{"name":"HSN 84795000 (Industrial Robots) & 8501 (Motors)","body":"DGFT / CBIC Customs","applicability":"Complete robots vs. separately imported stepper/servo motors; confirm current BCD/IGST & SCOMET.","url":"https://www.dgft.gov.in/","lastChecked":"2026-12-31","badge":"to-verify"}],"schemes":[{"name":"Udyam Registration (MSME)","body":"Ministry of MSME, Govt. of India","applicability":"Free foundational registration for small manufacturing workshops.","url":"https://udyamregistration.gov.in/","lastChecked":"2026-12-31","badge":"verified-portal"},{"name":"Startup India (DPIIT)","body":"DPIIT, Govt. of India","applicability":"Recognition portal if building proprietary robotics IP or automation software.","url":"https://www.startupindia.gov.in/","lastChecked":"2026-12-31","badge":"verified-portal"},{"name":"DGFT / Importer Exporter Code (IEC)","body":"DGFT, Ministry of Commerce","applicability":"Required for direct prototype/component imports and HSN tariff verification.","url":"https://www.dgft.gov.in/","lastChecked":"2026-12-31","badge":"verified-portal"},{"name":"PMEGP (KVIC)","body":"Khadi & Village Industries Commission","applicability":"Credit-linked subsidy program for new micro-enterprises (subject to approval).","url":"https://www.kviconline.gov.in/pmegpeportal/","lastChecked":"2026-12-31","badge":"verified-portal"},{"name":"MUDRA (PMMY)","body":"Dept. of Financial Services","applicability":"Small-business loan categories via participating banks/NBFCs (no guarantee).","url":"https://www.mudra.org.in/","lastChecked":"2026-12-31","badge":"verified-portal"}]},"downloads":[{"type":"Research · MD","title":"Executive Research & Market Pack","description":"Global/India IFR benchmarks, competitor analysis, scope & full citation log.","filename":"01_executive_research_and_market.md","path":"../downloads/s01-01-robotic-arm/01_executive_research_and_market.md","accent":"orange"},{"type":"Spreadsheet · CSV","title":"Component-Level Master BOM","description":"18 component rows with quantities, Local/Import routes, INR ranges & HSN notes.","filename":"02_bom_master.csv","path":"../downloads/s01-01-robotic-arm/02_bom_master.csv","accent":"green"},{"type":"Spreadsheet · CSV","title":"Indicative Unit Economics Model","description":"Prototype (1), Pilot (5), and Small Batch (25) CAPEX & direct cost breakdown.","filename":"03_unit_economics_model.csv","path":"../downloads/s01-01-robotic-arm/03_unit_economics_model.csv","accent":"orange"},{"type":"Checklist · MD","title":"Workshop, QC & Safety Checklist","description":"4-zone lean workshop setup, PPE, earthing, laser & E-stop verification gates.","filename":"04_workshop_and_safety.md","path":"../downloads/s01-01-robotic-arm/04_workshop_and_safety.md","accent":"green"},{"type":"Compliance · MD","title":"Regulatory, HSN & Govt Schemes","description":"ISO 10218-1/-2:2025, BIS, IEC 60825-1, DGFT HSN notes & govt portal references.","filename":"05_regulatory_and_schemes.md","path":"../downloads/s01-01-robotic-arm/05_regulatory_and_schemes.md","accent":"slate"},{"type":"Launch Pack · MD","title":"Content Scripts & Captions","description":"Instagram Reels script, YouTube outline, captions & verified disclaimer text.","filename":"06_launch_content_package.md","path":"../downloads/s01-01-robotic-arm/06_launch_content_package.md","accent":"slate"},{"type":"Datasheet · MD","title":"Quick Spec & Interface Sheet","description":"Indicative J1–J6 envelope, ISO 9409-1 flange pinout & E-stop interlock diagram.","filename":"07_quick_spec_and_interface_sheet.md","path":"../downloads/s01-01-robotic-arm/07_quick_spec_and_interface_sheet.md","accent":"orange"}],"citations":[{"id":"C1","title":"World Robotics 2025 — Global Industrial Robot Installations (2024: 542,000 units; 4.66M stock)","publisher":"International Federation of Robotics (IFR)","url":"https://ifr.org/","accessDate":"2026-12-31","badge":"benchmark","notes":"Verify specific press-release permalink before external PDF publication."},{"id":"C2","title":"World Robotics — Global Operational Stock Passes 5M Units (2025)","publisher":"IFR (via secondary reporting)","url":"https://ifr.org/","accessDate":"2026-12-31","badge":"to-verify","notes":"Verify final figure & permalink against official IFR World Robotics press release."},{"id":"C3","title":"World Robotics 2025 — India Installations (2024: 9,120 units, #6 globally, 52,570 stock)","publisher":"International Federation of Robotics (IFR)","url":"https://ifr.org/","accessDate":"2026-12-31","badge":"benchmark","notes":"Auto ~45% share; plastics/chemicals +33%, metals +30%."},{"id":"C4","title":"World Robotics — India Installations (2025: ~10,500 units, ~27% CAGR 2020–25)","publisher":"IFR (via secondary reporting)","url":"https://ifr.org/","accessDate":"2026-12-31","badge":"to-verify","notes":"Cross-check exact final figure against official IFR India press release."},{"id":"C5","title":"myCobot 280 Specifications","publisher":"Elephant Robotics","url":"https://www.elephantrobotics.com/","accessDate":"2026-12-31","badge":"benchmark","notes":"6-axis, 250g, 280mm, ±0.5mm, DC 12V 5A."},{"id":"C6","title":"AR4 Open-Source 6-Axis Robot Specifications","publisher":"Annin Robotics","url":"https://www.anninrobotics.com/","accessDate":"2026-12-31","badge":"benchmark","notes":"MK3–MK5 variants; uncertified, requires guarding."},{"id":"C7","title":"Dobot MG400 Specifications (4-Axis Desktop SCARA)","publisher":"Dobot / RobotLAB","url":"https://www.robotlab.com/","accessDate":"2026-12-31","badge":"benchmark","notes":"4-axis reference only."},{"id":"C8","title":"uFactory Lite 6 Specifications","publisher":"UFACTORY","url":"https://www.ufactory.cc/","accessDate":"2026-12-31","badge":"benchmark","notes":"6-axis, 600g, 440mm, ISO 9409-1-50, harmonic drive, official ±0.5mm (resellers cite ±0.2mm)."},{"id":"C9","title":"Universal Robots UR3e Technical Specifications","publisher":"Universal Robots","url":"https://www.universal-robots.com/","accessDate":"2026-12-31","badge":"benchmark","notes":"6-axis cobot, 3kg, 500mm, ±0.03mm (ISO 9283), EN ISO 9409-1-50-4-M6."},{"id":"C10","title":"ISO/TC 299 Robotics — ISO 10218-1:2025 & ISO 10218-2:2025","publisher":"ISO","url":"https://www.iso.org/committee/5914652.html","accessDate":"2026-12-31","badge":"published-std","notes":"2025 editions supersede 2011 editions."},{"id":"C11","title":"HSN 84795000 & Heading 8501 Import Classification Notes","publisher":"DGFT Official Portal","url":"https://www.dgft.gov.in/","accessDate":"2026-12-31","badge":"to-verify","notes":"Indicative only — confirm live BCD, IGST, SCOMET & BIS QCO with licensed customs broker."}],"gapsRegister":[{"area":"Mechanical CAD & FEA","gap":"Detailed STEP drawings, bearing fits, and deflection/torque calculations are not yet authored.","owner":"Mechanical Engineer","priority":"High"},{"area":"Live Vendor RFQs","gap":"Indicative INR BOM ranges must be replaced with 3+ local CNC quotes and 2+ drive-kit supplier quotes.","owner":"Sourcing / Founder","priority":"High"},{"area":"Safety & BIS Testing","gap":"Independent risk assessment (ISO 10218-2:2025) and BIS/NABL applicability check pending physical prototype.","owner":"Compliance Advisor / Test Lab","priority":"High"},{"area":"Customs & Exact HSN","gap":"Final 8-digit HSN codes for reducers, encoders, and laser diodes must be confirmed with a customs broker.","owner":"Logistics / CHA","priority":"Medium"},{"area":"Contact / Inquiry Channel","gap":"Inquiry CTA architecture is documented; live email/form integration awaits founder approval.","owner":"Founder","priority":"Medium"},{"area":"Kannada Translation","gap":"Deferred per Phase 3 decision; data/i18n/kn.json placeholder is ready for future rollout.","owner":"Content / Translation","priority":"Low"}]}</script>
+  <script src="../assets/js/site-shell.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/blueprint-interactions.js"></script>
+</body>
+</html>

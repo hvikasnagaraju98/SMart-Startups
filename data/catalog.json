@@ -1,0 +1,62 @@
+{
+  "platform": "SMart Startups",
+  "schemaVersion": "1.0.0",
+  "lastUpdated": "2026-12-31",
+  "language": "en",
+  "supportedLanguagesFuture": ["en", "kn"],
+  "masterReferenceId": "SM-S01-I01",
+  "sectors": [
+    {
+      "number": "01",
+      "accent": "orange",
+      "status": "Active",
+      "title": "Manufacturing, Industrial Development & Technology Products",
+      "summary": "Modular machinery, precision assembly workflows, and practical hardware products designed for workshops, labs, and small factories.",
+      "ideas": [
+        {
+          "id": "SM-S01-I01",
+          "slug": "s01-01-robotic-arm",
+          "title": "1. Modular 6-Axis Robotic Arm",
+          "statusLabel": "Master Reference",
+          "summary": "One standardized core arm with 6 quick-change business heads.",
+          "url": "blueprints/s01-01-robotic-arm.html",
+          "active": true
+        }
+      ]
+    },
+    {
+      "number": "02",
+      "accent": "slate",
+      "status": "Blueprints Coming Soon",
+      "title": "Energy, Mobility & Infrastructure",
+      "summary": "Clean energy systems, power electronics, electric mobility components, storage, and resilient everyday infrastructure.",
+      "ideas": [
+        {
+          "id": "SM-S02-I01",
+          "title": "1. Modular EV Battery Pack & BMS",
+          "statusLabel": "On Hold — Focus on S01-I01",
+          "summary": "Serviceable swappable battery pack assembly for light electric vehicles.",
+          "url": null,
+          "active": false
+        }
+      ]
+    },
+    {
+      "number": "03",
+      "accent": "green",
+      "status": "Blueprints Coming Soon",
+      "title": "Agriculture, Food, Healthcare & Essential Industries",
+      "summary": "Reliable equipment and processing systems supporting growers, food makers, healthcare essentials, and local supply chains.",
+      "ideas": [
+        {
+          "id": "SM-S03-I01",
+          "title": "1. Solar Hybrid Food Dehydrator",
+          "statusLabel": "On Hold — Focus on S01-I01",
+          "summary": "Low-maintenance drying unit for fruits, vegetables, spices, and herbs.",
+          "url": null,
+          "active": false
+        }
+      ]
+    }
+  ]
+}
