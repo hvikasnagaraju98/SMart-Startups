@@ -47,13 +47,13 @@
     "headline": "Global industrial robot deployment crossed 5 million operational units in 2025, while India ranks 6th globally in annual installations with ~27% CAGR (2020–2025).",
     "kpis": [
       { "label": "Global Installs (2024)", "value": "542,000", "detail": "2nd-highest year on record · IFR", "badge": "benchmark", "sourceId": "C1" },
-      { "label": "Global Stock (2025)", "value": ">5.0M", "detail": "Crossed 5M units; >600k installs (+11%)", "badge": "benchmark", "sourceId": "C2" },
+      { "label": "Global Stock (2025)", "value": ">5.0M", "detail": "Secondary summary citing IFR; +11% installs", "badge": "to-verify", "sourceId": "C2" },
       { "label": "India Installs (2024)", "value": "9,120", "detail": "+7% YoY · #6 market globally · IFR", "badge": "benchmark", "sourceId": "C3" },
-      { "label": "India Installs (2025)", "value": "~10,500", "detail": "+15% YoY · ~27% CAGR (2020–25)", "badge": "benchmark", "sourceId": "C4" }
+      { "label": "India Installs (2025)", "value": "~10,500", "detail": "Secondary citing IFR · ~27% CAGR (2020–25)", "badge": "to-verify", "sourceId": "C4" }
     ],
     "globalPoints": [
       "Global factory installations reached 542,000 units in 2024 with 4.66M operational stock (+9% YoY), per IFR World Robotics press releases [C1].",
-      "In 2025, annual global installations surpassed 600,000 units (+11% YoY), pushing total operational stock past 5 million units worldwide [C2].",
+      "In 2025, secondary summaries citing IFR report annual global installations surpassed 600,000 units (+11% YoY), pushing total operational stock past 5 million units [C2] — confirm against official IFR release.",
       "Asia accounts for roughly 74%–76% of annual new industrial robot deployments globally, anchoring both component supply chains and demand [C1, C4]."
     ],
     "indiaPoints": [
@@ -255,13 +255,13 @@
       { "partId": "CV-02", "group": "Covers & Cable Guides", "component": "3D-printed shrouds & guides", "spec": "PETG/ABS industrial FDM", "qty": 1, "unit": "set", "route": "Make in India", "routeCat": "india", "costLowINR": 1500, "costHighINR": 3000, "hsCode": "N/A (Local)", "leadTime": "3–5 days", "badge": "indicative", "notes": "Check flame-retardant grade near PCB." },
       { "partId": "DR-01", "group": "Joint Drive System (6×)", "component": "Closed-loop motors & drivers", "spec": "NEMA 17/23/24 class or servo (6×)", "qty": 6, "unit": "sets", "route": "Import Phase 1", "routeCat": "import", "costLowINR": 24000, "costHighINR": 48000, "hsCode": "8501 (Verify)", "leadTime": "3–6 wks", "badge": "to-verify", "notes": "Indicative BCD ~7.5–15% + 18% IGST [C11]." },
       { "partId": "DR-02", "group": "Joint Drive System (6×)", "component": "Planetary / harmonic reducers", "spec": "Low-backlash ratios per joint (6×)", "qty": 6, "unit": "pcs", "route": "Import Phase 1", "routeCat": "import", "costLowINR": 28000, "costHighINR": 75000, "hsCode": "8483 (Verify)", "leadTime": "4–8 wks", "badge": "to-verify", "notes": "Biggest driver of precision & cost swing." },
-      { "partId": "EL-01", "group": "Sensors & Electronics", "component": "Controller PCB / MCU & encoders", "spec": "Motion MCU, opto-isolated I/O", "qty": 1, "unit": "set", "route": "Mixed", "routeCat": "mixed", "costLowINR": 5000, "costHighINR": 11000, "hsCode": "8542 / 8537", "leadTime": "2–4 wks", "badge": "indicative", "notes": "Local harness/PCB assembly possible." },
+      { "partId": "EL-01", "group": "Sensors & Electronics", "component": "Controller PCB / MCU & encoders", "spec": "Motion MCU, opto-isolated I/O", "qty": 1, "unit": "set", "route": "Mixed", "routeCat": "mixed", "costLowINR": 5000, "costHighINR": 11000, "hsCode": "8542 / 8537 (Verify)", "leadTime": "2–4 wks", "badge": "indicative", "notes": "Local harness/PCB assembly possible." },
       { "partId": "EL-02", "group": "Sensors & Electronics", "component": "Homing & limit sensors", "spec": "Hall-effect / inductive NPN/PNP", "qty": 6, "unit": "sets", "route": "Mixed", "routeCat": "mixed", "costLowINR": 1200, "costHighINR": 2800, "hsCode": "8536 (Verify)", "leadTime": "1–2 wks", "badge": "indicative", "notes": "Verify EMI shielding & repeatability." },
-      { "partId": "EL-03", "group": "Sensors & Electronics", "component": "SMPS, E-stop relay & switchgear", "spec": "24V/48V PSU, dual-ch E-stop, MCB", "qty": 1, "unit": "set", "route": "Mixed", "routeCat": "mixed", "costLowINR": 4500, "costHighINR": 9000, "hsCode": "8504 / 8536", "leadTime": "1 wk", "badge": "to-verify", "notes": "Check BIS applicability for SMPS." },
+      { "partId": "EL-03", "group": "Sensors & Electronics", "component": "SMPS, E-stop relay & switchgear", "spec": "24V/48V PSU, dual-ch E-stop, MCB", "qty": 1, "unit": "set", "route": "Mixed", "routeCat": "mixed", "costLowINR": 4500, "costHighINR": 9000, "hsCode": "8504 / 8536 (Verify)", "leadTime": "1 wk", "badge": "to-verify", "notes": "Check BIS applicability for SMPS." },
       { "partId": "EL-04", "group": "Sensors & Electronics", "component": "High-flex cable harness & chain", "spec": "Shielded multi-core + drag chain", "qty": 1, "unit": "set", "route": "Make in India", "routeCat": "india", "costLowINR": 3000, "costHighINR": 6500, "hsCode": "N/A (Local)", "leadTime": "1 wk", "badge": "indicative", "notes": "Rate for continuous flex cycle life." },
       { "partId": "FN-01", "group": "Base & Turntable (J1)", "component": "Fasteners, pins, grease & labels", "spec": "SS/HT bolts, dowels, thread-locker", "qty": 1, "unit": "lot", "route": "Make in India", "routeCat": "india", "costLowINR": 1800, "costHighINR": 3700, "hsCode": "N/A (Local)", "leadTime": "3 days", "badge": "indicative", "notes": "Use grade-8.8/10.9 on load joints." },
       { "partId": "HD-01", "group": "Quick-Change Business Heads", "component": "Starter head: Gripper kit", "spec": "Parallel/vacuum + local jaws", "qty": 1, "unit": "kit", "route": "Mixed", "routeCat": "mixed", "costLowINR": 5500, "costHighINR": 12000, "hsCode": "8479 (Verify)", "leadTime": "1–3 wks", "badge": "indicative", "notes": "Included in bundled starter scenario." },
-      { "partId": "HD-02", "group": "Quick-Change Business Heads", "component": "Optional head mount allowance", "spec": "Adapter bracket (diode/optics extra)", "qty": 1, "unit": "kit", "route": "Mixed", "routeCat": "mixed", "costLowINR": 4000, "costHighINR": 10000, "hsCode": "8479 / 9013", "leadTime": "2–4 wks", "badge": "indicative", "notes": "Add optics/laser & enclosure separately." }
+      { "partId": "HD-02", "group": "Quick-Change Business Heads", "component": "Optional head mount allowance", "spec": "Adapter bracket (diode/optics extra)", "qty": 1, "unit": "kit", "route": "Mixed", "routeCat": "mixed", "costLowINR": 4000, "costHighINR": 10000, "hsCode": "8479 / 9013 (Verify)", "leadTime": "2–4 wks", "badge": "indicative", "notes": "Add optics/laser & enclosure separately." }
     ]
   },
   "manufacturing": {
@@ -333,7 +333,7 @@
           { "item": "Compliance / third-party safety testing reserve", "lowINR": 150000, "highINR": 450000, "note": "BIS/NABL quote required" }
         ],
         "unitCostItems": [
-          { "item": "Core arm BOM (25-unit volume negotiation ~12–15%)", "lowINR": 94500, "highINR": 198000, "note": "Direct factory MOQ" },
+          { "item": "Core arm BOM (25-unit volume negotiation ~15–17% lower)", "lowINR": 94500, "highINR": 198000, "note": "Direct factory MOQ (vs. ₹1.12L–₹2.37L core)" },
           { "item": "Starter gripper head (HD-01)", "lowINR": 4500, "highINR": 10000, "note": "Batch machined fingers" },
           { "item": "Sea/consolidated freight & crate packaging", "lowINR": 7500, "highINR": 16500, "note": "Lower per-unit freight" },
           { "item": "Assembly, calibration & burn-in labor", "lowINR": 7000, "highINR": 13500, "note": "Trained technicians" }
@@ -396,16 +396,16 @@
   ],
   "citations": [
     { "id": "C1", "title": "World Robotics 2025 — Global Industrial Robot Installations (2024: 542,000 units; 4.66M stock)", "publisher": "International Federation of Robotics (IFR)", "url": "https://ifr.org/", "accessDate": "2026-12-31", "badge": "benchmark", "notes": "Verify specific press-release permalink before external PDF publication." },
-    { "id": "C2", "title": "World Robotics — Global Operational Stock Passes 5M Units (2025)", "publisher": "IFR / Industrial Automation India summary", "url": "https://ifr.org/", "accessDate": "2026-12-31", "badge": "benchmark", "notes": "2025 installations surpassed 600,000 units (+11% YoY)." },
+    { "id": "C2", "title": "World Robotics — Global Operational Stock Passes 5M Units (2025)", "publisher": "IFR (via secondary reporting)", "url": "https://ifr.org/", "accessDate": "2026-12-31", "badge": "to-verify", "notes": "Verify final figure & permalink against official IFR World Robotics press release." },
     { "id": "C3", "title": "World Robotics 2025 — India Installations (2024: 9,120 units, #6 globally, 52,570 stock)", "publisher": "International Federation of Robotics (IFR)", "url": "https://ifr.org/", "accessDate": "2026-12-31", "badge": "benchmark", "notes": "Auto ~45% share; plastics/chemicals +33%, metals +30%." },
-    { "id": "C4", "title": "World Robotics — India Installations (2025: ~10,500 units, ~27% CAGR 2020–25)", "publisher": "IFR (via secondary reporting)", "url": "https://ifr.org/", "accessDate": "2026-12-31", "badge": "benchmark", "notes": "Cross-check exact final figure against official IFR India press release." },
+    { "id": "C4", "title": "World Robotics — India Installations (2025: ~10,500 units, ~27% CAGR 2020–25)", "publisher": "IFR (via secondary reporting)", "url": "https://ifr.org/", "accessDate": "2026-12-31", "badge": "to-verify", "notes": "Cross-check exact final figure against official IFR India press release." },
     { "id": "C5", "title": "myCobot 280 Specifications", "publisher": "Elephant Robotics", "url": "https://www.elephantrobotics.com/", "accessDate": "2026-12-31", "badge": "benchmark", "notes": "6-axis, 250g, 280mm, ±0.5mm, DC 12V 5A." },
     { "id": "C6", "title": "AR4 Open-Source 6-Axis Robot Specifications", "publisher": "Annin Robotics", "url": "https://www.anninrobotics.com/", "accessDate": "2026-12-31", "badge": "benchmark", "notes": "MK3–MK5 variants; uncertified, requires guarding." },
     { "id": "C7", "title": "Dobot MG400 Specifications (4-Axis Desktop SCARA)", "publisher": "Dobot / RobotLAB", "url": "https://www.robotlab.com/", "accessDate": "2026-12-31", "badge": "benchmark", "notes": "4-axis reference only." },
     { "id": "C8", "title": "uFactory Lite 6 Specifications", "publisher": "UFACTORY", "url": "https://www.ufactory.cc/", "accessDate": "2026-12-31", "badge": "benchmark", "notes": "6-axis, 600g, 440mm, ISO 9409-1-50, harmonic drive, official ±0.5mm (resellers cite ±0.2mm)." },
     { "id": "C9", "title": "Universal Robots UR3e Technical Specifications", "publisher": "Universal Robots", "url": "https://www.universal-robots.com/", "accessDate": "2026-12-31", "badge": "benchmark", "notes": "6-axis cobot, 3kg, 500mm, ±0.03mm (ISO 9283), EN ISO 9409-1-50-4-M6." },
     { "id": "C10", "title": "ISO/TC 299 Robotics — ISO 10218-1:2025 & ISO 10218-2:2025", "publisher": "ISO", "url": "https://www.iso.org/committee/5914652.html", "accessDate": "2026-12-31", "badge": "published-std", "notes": "2025 editions supersede 2011 editions." },
-    { "id": "C11", "title": "HSN 84795000 & Heading 8501 Import Classification Notes", "publisher": "DGFT Official Portal", "url": "https://www.dgft.gov.in/", "accessDate": "2026-12-31", "badge": "to-verify", "notes": "Confirm active BCD, IGST & BIS QCO with licensed customs broker." }
+    { "id": "C11", "title": "HSN 84795000 & Heading 8501 Import Classification Notes", "publisher": "DGFT Official Portal", "url": "https://www.dgft.gov.in/", "accessDate": "2026-12-31", "badge": "to-verify", "notes": "Indicative only — confirm live BCD, IGST, SCOMET & BIS QCO with licensed customs broker." }
   ],
   "gapsRegister": [
     { "area": "Mechanical CAD & FEA", "gap": "Detailed STEP drawings, bearing fits, and deflection/torque calculations are not yet authored.", "owner": "Mechanical Engineer", "priority": "High" },

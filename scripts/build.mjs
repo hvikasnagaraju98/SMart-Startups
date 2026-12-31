@@ -356,7 +356,7 @@ function renderBlueprintPage(bp, catalog, enDict) {
             </div>
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs text-slate-500">
               ${badgeHtml('indicative')}
-              <span>Schema v${esc(bp.schemaVersion)} · Last verified ${esc(bp.lastVerified)} · English (bilingual-ready)</span>
+              <span>Concept Reference Blueprint — Not production-ready, commercially validated, or certified · Last verified ${esc(bp.lastVerified)}</span>
             </div>
           </div>
 

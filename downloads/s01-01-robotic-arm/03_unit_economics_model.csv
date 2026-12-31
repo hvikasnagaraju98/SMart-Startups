@@ -23,7 +23,7 @@ Small Batch (25 Units),25 units,CAPEX,Expanded 2-bench workshop + 2 FDM printers
 Small Batch (25 Units),25 units,CAPEX,"Production jigs, wire harness boards & burn-in rack",90000,180000,INDICATIVE,Parallel testing
 Small Batch (25 Units),25 units,CAPEX,Compliance / third-party safety testing reserve,150000,450000,INDICATIVE,BIS/NABL quote required
 Small Batch (25 Units),25 units,CAPEX Subtotal,Total Indicative Workshop / Setup CAPEX,560000,1280000,INDICATIVE,Reconciled sum
-Small Batch (25 Units),25 units,Unit Cost,Core arm BOM (25-unit volume negotiation ~12–15%),94500,198000,INDICATIVE,Direct factory MOQ
+Small Batch (25 Units),25 units,Unit Cost,Core arm BOM (25-unit volume negotiation ~15–17% lower),94500,198000,INDICATIVE,Direct factory MOQ (vs. ₹1.12L–₹2.37L core)
 Small Batch (25 Units),25 units,Unit Cost,Starter gripper head (HD-01),4500,10000,INDICATIVE,Batch machined fingers
 Small Batch (25 Units),25 units,Unit Cost,Sea/consolidated freight & crate packaging,7500,16500,INDICATIVE,Lower per-unit freight
 Small Batch (25 Units),25 units,Unit Cost,"Assembly, calibration & burn-in labor",7000,13500,INDICATIVE,Trained technicians

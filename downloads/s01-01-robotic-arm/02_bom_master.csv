@@ -10,12 +10,12 @@ CV-01,Covers & Cable Guides,Control cabinet & sheet covers,CRCA/powder-coated sh
 CV-02,Covers & Cable Guides,3D-printed shrouds & guides,PETG/ABS industrial FDM,1,set,Make in India,1500,3000,N/A (Local),3–5 days,INDICATIVE,Check flame-retardant grade near PCB.
 DR-01,Joint Drive System (6×),Closed-loop motors & drivers,NEMA 17/23/24 class or servo (6×),6,sets,Import Phase 1,24000,48000,8501 (Verify),3–6 wks,TO-VERIFY,Indicative BCD ~7.5–15% + 18% IGST [C11].
 DR-02,Joint Drive System (6×),Planetary / harmonic reducers,Low-backlash ratios per joint (6×),6,pcs,Import Phase 1,28000,75000,8483 (Verify),4–8 wks,TO-VERIFY,Biggest driver of precision & cost swing.
-EL-01,Sensors & Electronics,Controller PCB / MCU & encoders,"Motion MCU, opto-isolated I/O",1,set,Mixed,5000,11000,8542 / 8537,2–4 wks,INDICATIVE,Local harness/PCB assembly possible.
+EL-01,Sensors & Electronics,Controller PCB / MCU & encoders,"Motion MCU, opto-isolated I/O",1,set,Mixed,5000,11000,8542 / 8537 (Verify),2–4 wks,INDICATIVE,Local harness/PCB assembly possible.
 EL-02,Sensors & Electronics,Homing & limit sensors,Hall-effect / inductive NPN/PNP,6,sets,Mixed,1200,2800,8536 (Verify),1–2 wks,INDICATIVE,Verify EMI shielding & repeatability.
-EL-03,Sensors & Electronics,"SMPS, E-stop relay & switchgear","24V/48V PSU, dual-ch E-stop, MCB",1,set,Mixed,4500,9000,8504 / 8536,1 wk,TO-VERIFY,Check BIS applicability for SMPS.
+EL-03,Sensors & Electronics,"SMPS, E-stop relay & switchgear","24V/48V PSU, dual-ch E-stop, MCB",1,set,Mixed,4500,9000,8504 / 8536 (Verify),1 wk,TO-VERIFY,Check BIS applicability for SMPS.
 EL-04,Sensors & Electronics,High-flex cable harness & chain,Shielded multi-core + drag chain,1,set,Make in India,3000,6500,N/A (Local),1 wk,INDICATIVE,Rate for continuous flex cycle life.
 FN-01,Base & Turntable (J1),"Fasteners, pins, grease & labels","SS/HT bolts, dowels, thread-locker",1,lot,Make in India,1800,3700,N/A (Local),3 days,INDICATIVE,Use grade-8.8/10.9 on load joints.
 HD-01,Quick-Change Business Heads,Starter head: Gripper kit,Parallel/vacuum + local jaws,1,kit,Mixed,5500,12000,8479 (Verify),1–3 wks,INDICATIVE,Included in bundled starter scenario.
-HD-02,Quick-Change Business Heads,Optional head mount allowance,Adapter bracket (diode/optics extra),1,kit,Mixed,4000,10000,8479 / 9013,2–4 wks,INDICATIVE,Add optics/laser & enclosure separately.
+HD-02,Quick-Change Business Heads,Optional head mount allowance,Adapter bracket (diode/optics extra),1,kit,Mixed,4000,10000,8479 / 9013 (Verify),2–4 wks,INDICATIVE,Add optics/laser & enclosure separately.
 
 Disclaimer,,,,,,,,,,,,"SMart Startups only provides ideas, informational blueprints, and facilitation guidance. Customers are responsible for independently verifying all facts, specifications, HSN codes, duties, quotes, safety requirements, and business decisions. Zero guarantee of outcomes."

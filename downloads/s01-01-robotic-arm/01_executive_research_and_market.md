@@ -16,12 +16,12 @@
 
 ### Global Highlights (`BENCHMARK`)
 - Global factory installations reached **542,000 units** in 2024 with **4.66 million** operational stock (+9% YoY) — International Federation of Robotics (IFR) `[C1]`.
-- In 2025, annual global installations surpassed **600,000 units** (+11% YoY), pushing worldwide operational stock past **5 million units** `[C2]`.
+- In 2025, secondary summaries citing IFR report annual global installations surpassed **600,000 units** (+11% YoY), pushing stock past **5 million units** `[C2]` *(confirm against official IFR press release)*.
 - Asia accounts for roughly **74%–76%** of annual new industrial robot deployments globally `[C1, C4]`.
 
-### India Highlights (`BENCHMARK`)
+### India Highlights (`BENCHMARK` / `TO-VERIFY`)
 - India ranked **6th globally** in annual industrial robot installations in 2024 (**9,120 units**, +7% YoY) and **10th** in operational stock (**52,570 units**) `[C3]`.
-- India's 2025 installations climbed to **almost 10,500 units** (+15% YoY), reflecting a **~27% CAGR (2020–2025)** `[C4]`.
+- Secondary reporting citing IFR places India's 2025 installations at **almost 10,500 units** (+15% YoY, **~27% CAGR 2020–2025**) `[C4]` *(confirm exact figure against official IFR India press release)*.
 - Automotive accounts for **~45%** of market share, while **rubber/plastics/chemicals (+33%)** and **metals (+30%)** led non-automotive growth in 2024 `[C3]`.
 
 ### Key Adoption Drivers

@@ -22,7 +22,7 @@
 | Stepper Motors (≤37.5W class) | `8501 10 12` | Free | Heading 8501 motors typically ~15% BCD + 18% IGST | `TO-VERIFY` |
 | Servo Motors / Reducers / Electronics | `8501` / `8483` / `8504` | Verify exact 8-digit HSN | Check active BIS Quality Control Orders (QCOs) & FTAs | `TO-VERIFY` |
 
-Always validate exact 8-digit HSN classification, SCOMET applicability, and duties on the [DGFT Official Portal](https://www.dgft.gov.in/) with a licensed customs broker (CHA) before importing.
+*All indicative HSN codes, duty rates (BCD/IGST), and BIS Quality Control Order (QCO) statuses change via periodic CBIC/DGFT notifications. Always validate live classification, SCOMET applicability, and duties on the [DGFT Official Portal](https://www.dgft.gov.in/) with a licensed customs broker (CHA) before importing.*
 
 ## 3. Government Schemes & Registration Portals (Reference Only)
 
