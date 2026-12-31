@@ -79,11 +79,29 @@ for (const rel of svgFiles) {
   }
 }
 
-// 3. Validate 3-sector validation packages
-const valDir = path.join(ROOT, 'validation-packages');
+// 3. Validate 3-sector internal validation fixtures (never published to customers)
+const valDir = path.join(ROOT, 'tests', 'fixtures', 'validation-packages');
 const pkgs = fs.existsSync(valDir) ? fs.readdirSync(valDir).filter((d) => fs.statSync(path.join(valDir, d)).isDirectory()) : [];
 if (pkgs.length < 3) {
-  errors.push(`Expected 3 sector validation packages in validation-packages/, found ${pkgs.length}`);
+  errors.push(`Expected 3 sector validation packages in tests/fixtures/validation-packages/, found ${pkgs.length}`);
+}
+
+// Safety guard: ensure NO customer-facing HTML links to tests/ or validation-packages/
+const publicHtmlFiles = [];
+for (const f of fs.readdirSync(ROOT)) {
+  if (f.endsWith('.html')) publicHtmlFiles.push(path.join(ROOT, f));
+}
+const bpDir = path.join(ROOT, 'blueprints');
+if (fs.existsSync(bpDir)) {
+  for (const f of fs.readdirSync(bpDir)) {
+    if (f.endsWith('.html')) publicHtmlFiles.push(path.join(bpDir, f));
+  }
+}
+for (const htmlFile of publicHtmlFiles) {
+  const html = fs.readFileSync(htmlFile, 'utf8');
+  if (/(?:href|src)="[^"]*(?:validation-packages|tests\/fixtures)/i.test(html)) {
+    errors.push(`PUBLIC LEAK: ${path.relative(ROOT, htmlFile)} links to internal test fixtures!`);
+  }
 }
 
 const schema = JSON.parse(fs.readFileSync(path.join(ROOT, 'templates/opportunity-package.schema.json'), 'utf8'));
