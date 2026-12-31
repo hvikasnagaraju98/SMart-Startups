@@ -4,16 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SMart Startups — Modular 6-Axis Robotic Arm Manufacturing Blueprint</title>
+  <meta name="description" content="Indicative manufacturing blueprint for a Modular 6-Axis Robotic Arm: 6 quick-change business attachments, Local vs. Import BOM, 5-stage assembly workflow, and lean workshop setup." />
+  <meta property="og:title" content="SMart Startups — Modular 6-Axis Robotic Arm Blueprint" />
+  <meta property="og:description" content="One Core Arm, Multiple Business Attachments — architecture, BOM, workflow, workshop checklist, and verified official portals." />
+  <meta property="og:type" content="article" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23ffffff'/%3E%3Cpath d='M7 24C5 18 9 11 15 11C19 11 21 14 23 19L30 10' stroke='%23FF7A00' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M23 19L31 9M31 9H25M31 9V15' stroke='%23009B1F' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'Noto Sans Kannada', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
           },
           colors: {
             brand: {
@@ -36,7 +41,7 @@
     }
 
     body {
-      font-family: 'Inter', 'Noto Sans Kannada', sans-serif;
+      font-family: 'Inter', sans-serif;
       background-color: #F8FAF9;
       color: #0F172A;
       font-variant-numeric: tabular-nums;
@@ -179,17 +184,6 @@
       mix-blend-mode: multiply;
       display: block;
     }
-
-    .logo-fallback {
-      font-size: 11px;
-      line-height: 1.35;
-      color: #475569;
-      text-align: center;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px dashed rgba(255, 122, 0, 0.45);
-    }
   </style>
 </head>
 <body class="min-h-screen relative selection:bg-orange-100 selection:text-slate-900">
@@ -198,17 +192,21 @@
   <header class="glass-nav sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
       <!-- Brand Logo Mark (Exact PNG) -->
-      <a href="smart_startups_home.html" class="flex items-center gap-2.5 shrink-0 group" title="Back to Home">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0 group" title="Back to Home">
         <div class="h-11 px-2.5 rounded-2xl bg-white/90 border border-slate-200/80 shadow-sm flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
           <img
             src="Smart Startups Logo with Arrow Symbol.png"
             alt="SMart Startups"
             class="nav-logo"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
-          <span class="logo-fallback hidden text-[10px] py-1 px-2">
-            Keep <strong>Smart Startups Logo with Arrow Symbol.png</strong> in this folder
-          </span>
+          <div class="hidden items-center gap-1.5" aria-hidden="true">
+            <svg viewBox="0 0 36 28" class="w-8 h-6" fill="none">
+              <path d="M5 20C3 14 7 7 13 7C17 7 19 10 21 15L29 6" stroke="#FF7A00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 15L31 5M31 5H24M31 5V12" stroke="#009B1F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-xs font-extrabold tracking-tight text-brand-green">SMart</span>
+          </div>
         </div>
         <div class="leading-tight hidden sm:block">
           <div class="text-sm font-extrabold tracking-tight text-brand-green">
@@ -222,7 +220,7 @@
 
       <!-- Navigation Links -->
       <nav class="hidden md:flex items-center gap-1 bg-white/60 border border-slate-200/70 rounded-full p-1">
-        <a href="smart_startups_home.html" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-brand-orange hover:bg-white transition-all">← Home</a>
+        <a href="index.html" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-brand-orange hover:bg-white transition-all">← Home</a>
         <a href="#abstract" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Abstract</a>
         <a href="#attachments" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Attachments</a>
         <a href="#bom" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all">BOM</a>
@@ -231,8 +229,35 @@
         <a href="#downloads" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Downloads</a>
       </nav>
 
-      <!-- Spacer for balanced header -->
-      <div class="hidden md:block w-16 shrink-0"></div>
+      <!-- Mobile Menu Toggle / Desktop Spacer -->
+      <div class="flex items-center gap-2 shrink-0 md:w-16 md:justify-end">
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/90 border border-slate-200/80 text-slate-700 shadow-sm hover:bg-white transition-all"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200/70 bg-white/95 backdrop-blur-xl px-4 py-3 space-y-1 shadow-lg">
+      <a href="index.html" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-orange hover:bg-orange-50 transition-all">← Home</a>
+      <a href="#abstract" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-green-50 hover:text-brand-green transition-all">Abstract</a>
+      <a href="#attachments" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-orange-50 hover:text-brand-orange transition-all">Attachments</a>
+      <a href="#bom" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-green-50 hover:text-brand-green transition-all">BOM</a>
+      <a href="#workflow" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-orange-50 hover:text-brand-orange transition-all">Workflow</a>
+      <a href="#workshop" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-green-50 hover:text-brand-green transition-all">Workshop</a>
+      <a href="#downloads" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-orange-50 hover:text-brand-orange transition-all">Downloads</a>
     </div>
   </header>
 
@@ -256,19 +281,11 @@
               </span>
             </div>
 
-            <h1
-              class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08] mb-5"
-              data-en="Modular 6-Axis Robotic Arm"
-              data-kn="ಮಾಡ್ಯುಲರ್ 6-ಆಕ್ಸಿಸ್ ರೋಬೋಟಿಕ್ ಆರ್ಮ್"
-            >
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08] mb-5">
               Modular 6-Axis <span class="text-brand-gradient">Robotic Arm</span>
             </h1>
 
-            <p
-              class="text-lg sm:text-xl font-medium text-slate-600 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
-              data-en="Manufacturing Blueprint — Desktop to Light-Industrial"
-              data-kn="ತಯಾರಿಕಾ ಬ್ಲೂಪ್ರಿಂಟ್ — ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಿಂದ ಲೈಟ್-ಇಂಡಸ್ಟ್ರಿಯಲ್ ವರೆಗೆ"
-            >
+            <p class="text-lg sm:text-xl font-medium text-slate-600 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
               Manufacturing Blueprint — Desktop to Light-Industrial
             </p>
 
@@ -327,10 +344,14 @@
                   src="Smart Startups Logo with Arrow Symbol.png"
                   alt="SMart Startups"
                   class="hero-logo"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
-                <div class="logo-fallback hidden">
-                  Place <strong>Smart Startups Logo with Arrow Symbol.png</strong> in the same folder as this HTML file to display your logo.
+                <div class="hidden flex-col items-center justify-center text-center" aria-hidden="true">
+                  <svg viewBox="0 0 100 70" class="w-24 h-16 mb-1" fill="none">
+                    <path d="M16 50C10 34 20 16 36 16C48 16 52 24 58 38L80 14" stroke="#FF7A00" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M58 38L86 10M86 10H68M86 10V28" stroke="#009B1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="text-sm font-extrabold text-brand-green">SMart Startups</span>
                 </div>
               </div>
             </div>
@@ -346,11 +367,7 @@
           <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
             <div class="inline-flex items-center gap-2.5">
               <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-50 text-brand-orange border border-orange-200/70">00</span>
-              <h2
-                class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
-                data-en="Abstract"
-                data-kn="ಸಾರಾಂಶ"
-              >
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                 Abstract
               </h2>
             </div>
@@ -359,11 +376,7 @@
             </span>
           </div>
 
-          <p
-            class="text-base sm:text-lg text-slate-700 leading-relaxed max-w-4xl"
-            data-en="This SMart Startups blueprint outlines a practical 'One Core Arm, Multiple Business Attachments' approach for manufacturing a standardized 6-axis desktop-to-light-industrial robotic arm in India under Sector 1 (Manufacturing, Industrial Development & Technology Products). Rather than designing separate machines for every industry, the architecture centers on a single base platform with a universal quick-change tool coupler. It combines locally fabricated CNC aluminum links, steel bases, and sheet-metal enclosures with selectively imported precision motors, gear reducers, and optical/electronic core parts—providing an indicative, asset-light reference workflow for assembly, calibration, and testing."
-            data-kn="ಈ SMart Startups ಬ್ಲೂಪ್ರಿಂಟ್, ಸೆಕ್ಟರ್ 1 (ಮ್ಯಾನುಫ್ಯಾಕ್ಚರಿಂಗ್, ಇಂಡಸ್ಟ್ರಿಯಲ್ ಡೆವಲಪ್‌ಮೆಂಟ್ & ಟೆಕ್ನಾಲಜಿ ಪ್ರಾಡಕ್ಟ್ಸ್) ಅಡಿಯಲ್ಲಿ ಭಾರತದಲ್ಲಿ 'ಒಂದು ಮೂಲ ಆರ್ಮ್, ಹಲವು ಬಿಸಿನೆಸ್ ಅಟ್ಯಾಚ್‌ಮೆಂಟ್‌ಗಳು' ಎಂಬ ಪ್ರಾಯೋಗಿಕ ವಿಧಾನದಲ್ಲಿ ಪ್ರಮಾಣೀಕೃತ 6-ಆಕ್ಸಿಸ್ ಡೆಸ್ಕ್‌ಟಾಪ್-ಟು-ಲೈಟ್-ಇಂಡಸ್ಟ್ರಿಯಲ್ ರೋಬೋಟಿಕ್ ಆರ್ಮ್ ತಯಾರಿಸುವ ಮಾರ್ಗಸೂಚಿಯನ್ನು ನೀಡುತ್ತದೆ. ಪ್ರತಿ ಉದ್ಯಮಕ್ಕೆ ಪ್ರತ್ಯೇಕ ಯಂತ್ರಗಳನ್ನು ತಯಾರಿಸುವ ಬದಲು, ಯೂನಿವರ್ಸಲ್ ಕ್ವಿಕ್-ಚೇಂಜ್ ಟೂಲ್ ಕಪ್ಲರ್ ಹೊಂದಿರುವ ಒಂದೇ ಮೂಲ ವಿನ್ಯಾಸವನ್ನು ಇದು ಬಳಸುತ್ತದೆ. ಸ್ಥಳೀಯವಾಗಿ ತಯಾರಿಸಿದ CNC ಅಲ್ಯೂಮಿನಿಯಂ ಲಿಂಕ್‌ಗಳು, ಸ್ಟೀಲ್ ಬೇಸ್ ಮತ್ತು ಶೀಟ್-ಮೆಟಲ್ ಕವರ್‌ಗಳ ಜೊತೆಗೆ ಆಮದು ಮಾಡಿಕೊಂಡ ಪ್ರೆಸಿಷನ್ ಮೋಟಾರ್‌ಗಳು, ರೆಡ್ಯೂಸರ್‌ಗಳು ಮತ್ತು ಆಪ್ಟಿಕಲ್/ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಭಾಗಗಳನ್ನು ಸಂಯೋಜಿಸುವ ಸರಳ ಅಸೆಂಬ್ಲಿ, ಕ್ಯಾಲಿಬ್ರೇಶನ್ ಮತ್ತು ಟೆಸ್ಟಿಂಗ್ ವಿಧಾನವನ್ನು ಇದು ವಿವರಿಸುತ್ತದೆ."
-          >
+          <p class="text-base sm:text-lg text-slate-700 leading-relaxed max-w-4xl">
             This SMart Startups blueprint outlines a practical <strong>'One Core Arm, Multiple Business Attachments'</strong> approach for manufacturing a standardized 6-axis desktop-to-light-industrial robotic arm in India under Sector 1 (Manufacturing, Industrial Development &amp; Technology Products). Rather than designing separate machines for every industry, the architecture centers on a single base platform with a universal quick-change tool coupler. It combines locally fabricated CNC aluminum links, steel bases, and sheet-metal enclosures with selectively imported precision motors, gear reducers, and optical/electronic core parts—providing an indicative, asset-light reference workflow for assembly, calibration, and testing.
           </p>
         </div>
@@ -730,10 +743,17 @@
       </div>
 
       <!-- Mandatory No-Guarantee Disclaimer -->
-      <div class="pt-6 border-t border-slate-200/80">
+      <div class="pt-6 border-t border-slate-200/80 space-y-3">
         <p class="text-xs text-slate-500 leading-relaxed max-w-5xl">
           <strong class="text-slate-800">Disclaimer:</strong> SMart Startups provides ideas, information, research, education, and structured guidance only—never guaranteed business success, revenue, funding, grants, approvals, or returns. Technical specifications and sourcing routes in this blueprint are indicative references requiring independent validation. Customers remain responsible for their own due diligence, safety verification, regulatory compliance, and business decisions.
         </p>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400 pt-2">
+          <span>© 2026 SMart Startups. All rights reserved.</span>
+          <div class="flex items-center gap-5">
+            <a href="index.html" class="font-semibold text-slate-500 hover:text-brand-orange transition-colors">← Home</a>
+            <a href="#top" class="font-semibold text-slate-500 hover:text-brand-green transition-colors">Back to top ↑</a>
+          </div>
+        </div>
       </div>
     </div>
   </footer>
@@ -815,15 +835,27 @@
       });
     }
 
-    // Bilingual English / Kannada Toggle
-    let currentLang = 'en';
-    function toggleLanguage() {
-      currentLang = currentLang === 'en' ? 'kn' : 'en';
-      document.querySelectorAll('[data-en]').forEach((el) => {
-        const text = el.getAttribute('data-' + currentLang);
-        if (text) el.textContent = text;
-      });
-      document.getElementById('langLabel').textContent = currentLang === 'en' ? 'English / ಕನ್ನಡ' : 'ಕನ್ನಡ / English';
+    // Mobile Navigation Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+      const isHidden = menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+      menu.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
     }
 
     // Quiet Scroll Reveal
