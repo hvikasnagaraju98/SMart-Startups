@@ -36,15 +36,15 @@
 | Elephant Robotics myCobot 280 | Entry Education / Maker | 6-Axis | 250 g | 280 mm | ±0.5 mm | ~USD 500–850 | Python/ROS learning; very light payload `[C5]` |
 | Annin Robotics AR4 (MK3–MK5) | Open-Source Desktop | 6-Axis | ~1.0–1.9 kg | 600–675 mm | ±0.2–0.25 mm | ~USD 1,000–2,500 (kit/self) | Closest open stepper arm; uncertified `[C6]` |
 | Dobot MG400 *(4-Axis SCARA)* | Desktop Industrial | 4-Axis | 500–750 g | 440 mm | ±0.05 mm | ~USD 2,200–2,900 | High precision; lacks 6-axis tilt `[C7]` |
-| uFactory Lite 6 | Desktop Pro / Lab | 6-Axis | 600 g | 440 mm | ±0.2 mm | ~USD 2,999 | Harmonic-drive; strong software; modest payload `[C8]` |
+| uFactory Lite 6 | Desktop Pro / Lab | 6-Axis | 600 g | 440 mm | ±0.2–0.5 mm | ~USD 2,999 | Harmonic-drive; ISO 9409-1-50; official spec ±0.5 mm `[C8]` |
 | Universal Robots UR3e | Industrial Cobot | 6-Axis | 3.0 kg | 500 mm | ±0.03 mm | ~USD 30,000–35,000+ | ISO 10218-1 / PLd Cat. 3 certified `[C9]` |
 | **SM-S01-I01 (Target Concept)** | **Modular Workshop & Lab** | **6-Axis** | **~1.0–2.5 kg** | **~500–750 mm** | **±0.1–0.2 mm** | **Target Core BOM ₹1.12–2.37L** | **Indicative concept; excludes cert/margin** |
 
 ## 4. Citations
 
-- `[C1]` IFR — World Robotics Global 2024 ([ifr.org](https://ifr.org/)) · Accessed 2026-12-31 · `BENCHMARK`
+- `[C1]` IFR — World Robotics 2025 Report: Global 2024 ([ifr.org](https://ifr.org/)) · Accessed 2026-12-31 · `BENCHMARK`
 - `[C2]` IFR / Industrial Automation India — Global 2025 Stock >5M ([ifr.org](https://ifr.org/)) · Accessed 2026-12-31 · `BENCHMARK`
-- `[C3]` IFR — World Robotics India 2024 ([ifr.org](https://ifr.org/)) · Accessed 2026-12-31 · `BENCHMARK`
+- `[C3]` IFR — World Robotics 2025 Report: India 2024 ([ifr.org](https://ifr.org/)) · Accessed 2026-12-31 · `BENCHMARK`
 - `[C4]` IFR — World Robotics India 2025 ([ifr.org](https://ifr.org/)) · Accessed 2026-12-31 · `BENCHMARK`
 - `[C5]` Elephant Robotics — myCobot 280 ([elephantrobotics.com](https://www.elephantrobotics.com/)) · Accessed 2026-12-31 · `BENCHMARK`
 - `[C6]` Annin Robotics — AR4 ([anninrobotics.com](https://www.anninrobotics.com/)) · Accessed 2026-12-31 · `BENCHMARK`

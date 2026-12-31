@@ -103,7 +103,7 @@ function validateBlueprint(bp, label, schema) {
   return errors;
 }
 
-function writeBOMCsv(bp, outDir) {
+function writeBOMCsv(bp, outDir, checkOnly, errors) {
   const header = [
     'Part ID',
     'Sub-Assembly',
@@ -143,10 +143,17 @@ function writeBOMCsv(bp, outDir) {
     'SMart Startups only provides ideas, informational blueprints, and facilitation guidance. Customers are responsible for independently verifying all facts, specifications, HSN codes, duties, quotes, safety requirements, and business decisions. Zero guarantee of outcomes.',
   ].map(csvCell).join(','));
 
-  fs.writeFileSync(path.join(outDir, '02_bom_master.csv'), lines.join('\n') + '\n', 'utf8');
+  const outPath = path.join(outDir, '02_bom_master.csv');
+  const content = lines.join('\n') + '\n';
+  if (checkOnly) {
+    const existing = fs.existsSync(outPath) ? fs.readFileSync(outPath, 'utf8').replace(/\r\n/g, '\n') : '';
+    if (existing !== content) errors.push(`Out of sync: ${path.relative(ROOT, outPath)} (run node scripts/build.mjs)`);
+  } else {
+    fs.writeFileSync(outPath, content, 'utf8');
+  }
 }
 
-function writeUnitEconomicsCsv(bp, outDir) {
+function writeUnitEconomicsCsv(bp, outDir, checkOnly, errors) {
   const header = [
     'Scenario',
     'Batch Size',
@@ -178,7 +185,14 @@ function writeUnitEconomicsCsv(bp, outDir) {
     bp.unitEconomics.disclaimer,
   ].map(csvCell).join(','));
 
-  fs.writeFileSync(path.join(outDir, '03_unit_economics_model.csv'), lines.join('\n') + '\n', 'utf8');
+  const outPath = path.join(outDir, '03_unit_economics_model.csv');
+  const content = lines.join('\n') + '\n';
+  if (checkOnly) {
+    const existing = fs.existsSync(outPath) ? fs.readFileSync(outPath, 'utf8').replace(/\r\n/g, '\n') : '';
+    if (existing !== content) errors.push(`Out of sync: ${path.relative(ROOT, outPath)} (run node scripts/build.mjs)`);
+  } else {
+    fs.writeFileSync(outPath, content, 'utf8');
+  }
 }
 
 function renderBlueprintPage(bp, catalog, enDict) {
@@ -983,7 +997,44 @@ function renderBlueprintPage(bp, catalog, enDict) {
 `;
 }
 
+function checkHtmlLinks(errors) {
+  const htmlFiles = [];
+  for (const f of fs.readdirSync(ROOT)) {
+    if (f.endsWith('.html')) htmlFiles.push(path.join(ROOT, f));
+  }
+  const bpHtmlDir = path.join(ROOT, 'blueprints');
+  if (fs.existsSync(bpHtmlDir)) {
+    for (const f of fs.readdirSync(bpHtmlDir)) {
+      if (f.endsWith('.html')) htmlFiles.push(path.join(bpHtmlDir, f));
+    }
+  }
+  for (const file of htmlFiles) {
+    const dir = path.dirname(file);
+    const html = fs.readFileSync(file, 'utf8');
+    if (html.includes('SM-S1-002')) {
+      errors.push(`Stale ID SM-S1-002 found in ${path.relative(ROOT, file)}`);
+    }
+    const matches = html.matchAll(/(?:href|src)="([^"#]+)"/g);
+    for (const m of matches) {
+      const target = m[1];
+      if (/^(https?:|data:|mailto:|tel:)/.test(target)) continue;
+      const resolved = path.resolve(dir, target);
+      if (!fs.existsSync(resolved)) {
+        errors.push(`Broken local link in ${path.relative(ROOT, file)} -> ${target}`);
+        continue;
+      }
+      const parent = path.dirname(resolved);
+      const leaf = path.basename(resolved);
+      if (!fs.readdirSync(parent).includes(leaf)) {
+        errors.push(`Case mismatch in ${path.relative(ROOT, file)} -> ${target}`);
+      }
+    }
+  }
+}
+
 function main() {
+  const checkOnly = process.argv.includes('--check');
+  const syncErrors = [];
   const schema = JSON.parse(fs.readFileSync(path.join(ROOT, 'templates', 'blueprint.schema.json'), 'utf8'));
   const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'catalog.json'), 'utf8'));
   const enDict = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'i18n', 'en.json'), 'utf8'));
@@ -1014,18 +1065,26 @@ function main() {
 
     const dlDir = path.join(ROOT, 'downloads', bp.slug);
     fs.mkdirSync(dlDir, { recursive: true });
-    writeBOMCsv(bp, dlDir);
-    writeUnitEconomicsCsv(bp, dlDir);
+    writeBOMCsv(bp, dlDir, checkOnly, syncErrors);
+    writeUnitEconomicsCsv(bp, dlDir, checkOnly, syncErrors);
 
     const htmlOut = path.join(ROOT, 'blueprints', `${bp.slug}.html`);
-    fs.mkdirSync(path.dirname(htmlOut), { recursive: true });
-    fs.writeFileSync(htmlOut, renderBlueprintPage(bp, catalog, enDict), 'utf8');
+    const htmlContent = renderBlueprintPage(bp, catalog, enDict);
+    if (checkOnly) {
+      const existing = fs.existsSync(htmlOut) ? fs.readFileSync(htmlOut, 'utf8').replace(/\r\n/g, '\n') : '';
+      if (existing !== htmlContent.replace(/\r\n/g, '\n')) {
+        syncErrors.push(`Out of sync: ${path.relative(ROOT, htmlOut)} (run node scripts/build.mjs)`);
+      }
+    } else {
+      fs.mkdirSync(path.dirname(htmlOut), { recursive: true });
+      fs.writeFileSync(htmlOut, htmlContent, 'utf8');
+    }
 
     const coreLow = bp.bom.items.filter((i) => !i.partId.startsWith('HD-')).reduce((a, b) => a + b.costLowINR, 0);
     const coreHigh = bp.bom.items.filter((i) => !i.partId.startsWith('HD-')).reduce((a, b) => a + b.costHighINR, 0);
     const fullLow = bp.bom.items.reduce((a, b) => a + b.costLowINR, 0);
     const fullHigh = bp.bom.items.reduce((a, b) => a + b.costHighINR, 0);
-    console.log(`BUILT ${bp.id} -> blueprints/${bp.slug}.html`);
+    console.log(`${checkOnly ? 'CHECKED' : 'BUILT'} ${bp.id} -> blueprints/${bp.slug}.html`);
     console.log(`  BOM Core (excl. heads): ${fmtINR(coreLow)} - ${fmtINR(coreHigh)}`);
     console.log(`  BOM Full (incl. heads): ${fmtINR(fullLow)} - ${fmtINR(fullHigh)}`);
     for (const sc of bp.unitEconomics.scenarios) {
@@ -1036,6 +1095,13 @@ function main() {
       console.log(`  Scenario [${sc.id}]: CAPEX ${fmtINR(capL)}-${fmtINR(capH)} | Unit ${fmtINR(uL)}-${fmtINR(uH)}`);
     }
   }
+
+  checkHtmlLinks(syncErrors);
+  if (syncErrors.length) {
+    console.error('CHECK FAILED:\n' + syncErrors.map((e) => '  - ' + e).join('\n'));
+    process.exit(1);
+  }
+  console.log('OK all link, case-sensitivity, stale-ID, and sync checks passed.');
 }
 
 main();

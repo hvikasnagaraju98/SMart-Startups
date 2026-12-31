@@ -1,0 +1,32 @@
+name: SMart Startups CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main, "improve/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate JSON schema, templates, links, CSVs & build freshness
+        run: node scripts/build.mjs --check
+
+      - name: Check JavaScript syntax
+        run: |
+          for f in assets/js/*.js scripts/*.mjs; do
+            echo "Checking $f"
+            node --check "$f"
+          done
