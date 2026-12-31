@@ -4,7 +4,7 @@
  */
 
 :root {
-  /* Brand palette */
+  /* Brand palette (Saffron, White, Green, Blue, Gold — avoid red as primary) */
   --ss-orange: #FF7A00;
   --ss-orange-deep: #F97316;
   --ss-orange-soft: #FFF7ED;
@@ -14,6 +14,24 @@
   --ss-green-deep: #0B8A1E;
   --ss-green-soft: #F0FDF4;
   --ss-green-border: rgba(0, 155, 31, 0.28);
+
+  --ss-blue: #1D4ED8;
+  --ss-blue-deep: #1E3A8A;
+  --ss-blue-soft: #EFF6FF;
+  --ss-blue-border: rgba(29, 78, 216, 0.25);
+
+  --ss-gold: #B45309;
+  --ss-gold-bright: #D97706;
+  --ss-gold-soft: #FFFBEB;
+  --ss-gold-border: rgba(217, 119, 6, 0.30);
+
+  /* Tier badge tokens (Free / Paid / Premium) */
+  --ss-tier-free-bg: #ECFDF5;
+  --ss-tier-free-fg: #047857;
+  --ss-tier-paid-bg: #EFF6FF;
+  --ss-tier-paid-fg: #1E3A8A;
+  --ss-tier-premium-bg: #FFFBEB;
+  --ss-tier-premium-fg: #92400E;
 
   /* Neutrals */
   --ss-ink: #0F172A;

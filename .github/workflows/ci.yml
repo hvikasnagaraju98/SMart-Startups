@@ -24,6 +24,9 @@ jobs:
       - name: Validate JSON schema, templates, links, CSVs & build freshness
         run: node scripts/build.mjs --check
 
+      - name: Validate Master Opportunity System v2.0 (templates, SVGs, 3-sector checks)
+        run: node scripts/validate-master-system.mjs
+
       - name: Check JavaScript syntax
         run: |
           for f in assets/js/*.js scripts/*.mjs; do

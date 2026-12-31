@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hvikasnagaraju98.github.io/SMart-Startups/schemas/opportunity-package.schema.json",
+  "title": "SMart Startups 6-File Opportunity Package Manifest",
+  "description": "Standard manifest connecting every opportunity across Sectors 1–3 to the website preview and future customer dashboard (no payment integration included).",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "opportunityId",
+    "slug",
+    "name",
+    "sector",
+    "industry",
+    "deliveryType",
+    "shortDescription",
+    "version",
+    "preparedDate",
+    "lastVerifiedDate",
+    "publicationStatus",
+    "drawingMaturityStamp",
+    "disclaimerRequired",
+    "files"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "2.0.0" },
+    "opportunityId": { "type": "string", "pattern": "^SM-S0[1-3]-I[0-9]{2}$" },
+    "slug": { "type": "string", "pattern": "^s0[1-3]-[0-9]{2}-[a-z0-9-]+$" },
+    "name": { "type": "string" },
+    "sector": {
+      "type": "object",
+      "required": ["number", "title", "technicalModule"],
+      "properties": {
+        "number": { "type": "string", "enum": ["01", "02", "03"] },
+        "title": { "type": "string" },
+        "technicalModule": { "type": "string" }
+      }
+    },
+    "industry": { "type": "string" },
+    "deliveryType": { "type": "string", "enum": ["product", "modular-system", "hybrid", "service"] },
+    "supportingTechnologies": { "type": "array", "items": { "type": "string" } },
+    "shortDescription": { "type": "string" },
+    "version": { "type": "string" },
+    "preparedDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "lastVerifiedDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "publicationStatus": {
+      "type": "string",
+      "enum": ["internal-template-test", "draft", "in-review", "approved-preview", "published"]
+    },
+    "drawingMaturityStamp": {
+      "type": "string",
+      "enum": [
+        "CONCEPTUAL DESIGN – NOT VALIDATED FOR MANUFACTURING",
+        "PRELIMINARY ENGINEERING DESIGN",
+        "VALIDATED ENGINEERING DRAWING",
+        "MANUFACTURING-READY ENGINEERING DRAWING"
+      ]
+    },
+    "disclaimerRequired": { "type": "boolean", "const": true },
+    "files": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["fileNumber", "documentCode", "title", "accessTier", "relativePath", "dashboardStorageZone"],
+        "properties": {
+          "fileNumber": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "documentCode": { "type": "string", "pattern": "^SM-S0[1-3]-I[0-9]{2}-F0[1-6]$" },
+          "title": { "type": "string" },
+          "accessTier": { "type": "string", "enum": ["free", "paid", "premium"] },
+          "relativePath": { "type": "string" },
+          "dashboardStorageZone": { "type": "string", "enum": ["public-free", "gated-paid", "gated-premium"] }
+        }
+      }
+    }
+  }
+}
