@@ -251,6 +251,9 @@ function renderBlueprintPage(bp, catalog, enDict) {
   <meta property="og:title" content="${esc(bp.meta.title)}" />
   <meta property="og:description" content="${esc(bp.meta.description)}" />
   <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://hvikasnagaraju98.github.io/SMart-Startups/blueprints/${esc(bp.slug)}.html" />
+  <meta property="og:image" content="https://hvikasnagaraju98.github.io/SMart-Startups/assets/img/smart-startups-logo.png" />
+  <link rel="canonical" href="https://hvikasnagaraju98.github.io/SMart-Startups/blueprints/${esc(bp.slug)}.html" />
   <link rel="icon" type="image/svg+xml" href="${favIcon}" />
   <script type="application/ld+json">${jsonLd}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -635,10 +638,10 @@ function renderBlueprintPage(bp, catalog, enDict) {
             <button type="button" onclick="filterBOM('import', this)" aria-pressed="false" class="bom-filter-btn filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 border border-transparent cursor-pointer">Import Phase 1</button>
             <button type="button" onclick="filterBOM('mixed', this)" aria-pressed="false" class="bom-filter-btn filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 border border-transparent cursor-pointer">Mixed</button>
           </div>
-          <div class="flex items-center gap-3">
-            <div id="bomSearchWrap">
+          <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+            <div id="bomSearchWrap" class="w-full sm:w-56">
               <label for="bomSearchInput" class="sr-only">Search BOM components</label>
-              <input id="bomSearchInput" type="search" placeholder="Search part, spec, HSN..." class="px-3.5 py-2 rounded-xl text-xs bg-white border border-slate-200 w-56" />
+              <input id="bomSearchInput" type="search" placeholder="Search part, spec, HSN..." class="px-3.5 py-2 rounded-xl text-xs bg-white border border-slate-200 w-full" />
             </div>
             <span id="bomCountLabel" class="text-xs font-semibold text-slate-500 whitespace-nowrap">Showing ${bp.bom.items.length} component rows</span>
           </div>

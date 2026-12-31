@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hvikasnagaraju98.github.io/SMart-Startups/sitemap.xml

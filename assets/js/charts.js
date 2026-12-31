@@ -1,4 +1,4 @@
-/* SMart Startups — Lightweight Accessible Inline SVG Charts
+/* SMart Startups — Lightweight Accessible Horizontal Range-Bar Charts
  * Zero third-party charting dependencies.
  */
 window.SMartCharts = {

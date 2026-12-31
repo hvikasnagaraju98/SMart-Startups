@@ -17,7 +17,7 @@ Practical research, education, and standardized manufacturing blueprints—built
 | `data/i18n/` | English primary (`en.json`) + future Kannada slot (`kn.json`, disabled) |
 | `downloads/s01-01-robotic-arm/` | Complete 7-file downloadable package (MD research, BOM CSV, unit-economics CSV, workshop/safety, regulatory, launch scripts, quick spec & interface sheet) |
 | `assets/css/` | Shared design tokens (`tokens.css`) & component styles (`components.css`) |
-| `assets/js/` | Shared shell, SVG charts, bilingual hook & blueprint interactions |
+| `assets/js/` | Shared shell, accessible range-bar charts, bilingual hook & blueprint interactions |
 | `assets/img/smart-startups-logo.png` | Optimized transparent logo (161 KB, URL-safe filename) |
 | `templates/` | JSON Schema (`blueprint.schema.json`), starter JSON & 6 doc templates |
 | `docs/standards/` | Research methodology, documentation standards, component architecture, onboarding & QC checklist |
