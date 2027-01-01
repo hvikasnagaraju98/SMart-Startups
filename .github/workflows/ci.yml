@@ -40,10 +40,7 @@ jobs:
             import path from "node:path";
 
             const root = "_site";
-            const approvedPublicPdfs = new Set([
-              "releases/SM-S01-I01_CAD_Assembly_Template_v1.pdf",
-              "releases/SM-S01-I01_Complete_Blueprint_Set_v2.pdf"
-            ]);
+            const approvedPublicPdfs = new Set(["releases/SM-S01-I01_Complete_Blueprint_Set_v2.pdf"]);
             const forbiddenExts = new Set([".pdf", ".csv", ".step", ".stp", ".dxf", ".py", ".mjs", ".md", ".xlsx"]);
             const forbiddenPaths = ["downloads", "templates", "tests", "docs", "scripts", "private-packages", "data/blueprints"];
             const forbiddenLinkRe = /(downloads\/|templates\/|tests\/|docs\/|scripts\/|private-packages\/|data\/blueprints\/|\.csv\b|\.step\b|\.dxf\b)/i;
