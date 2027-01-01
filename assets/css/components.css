@@ -274,6 +274,14 @@ select:focus-visible {
   }
 }
 
+/* Centered desktop navbar alignment across all pages */
+@media (min-width: 768px) {
+  .ss-nav-side {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+}
+
 /* Accessible expandable step accordions */
 details.step-acc > summary {
   list-style: none;
