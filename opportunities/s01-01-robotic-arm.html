@@ -144,50 +144,233 @@
         </div>
       </section>
 
-      <!-- 4. How It Is Built: Procurement → Parts → Assembly → Apps & Software -->
+      <!-- 4. How It Is Built: Expandable 5-Step Checklists -->
       <section class="glass-card rounded-3xl p-7 sm:p-8 space-y-4">
-        <div>
-          <h2 class="text-xl font-bold text-slate-900">How We Build It (Simple Step-by-Step Process)</h2>
-          <p class="text-sm text-slate-600 mt-1">From buying the first bolt to running the finished robot safely with apps and software.</p>
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">How We Build It (Simple Step-by-Step Process)</h2>
+            <p class="text-sm text-slate-600 mt-1">Click any step below to open the researched checklist of parts, tools, materials, software, and checks needed.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-50 text-brand-blue border border-blue-200">Click Each Step to Expand</span>
         </div>
 
-        <ol class="space-y-3 text-sm text-slate-700">
-          <li class="p-4 rounded-2xl bg-white/90 border border-slate-200 flex gap-3.5 items-start">
-            <span class="w-8 h-8 rounded-xl bg-orange-50 text-brand-orange border border-orange-200 font-extrabold text-xs flex items-center justify-center shrink-0">01</span>
-            <div>
-              <strong class="text-slate-900 block mb-0.5">Procurement (Buying the Parts)</strong>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Collect written quotes from at least 3 local workshops and 2 motor/gear suppliers. Confirm live import codes, lead times (often 3–8 weeks for imported gears), and inspect every part carefully when it arrives.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <!-- STEP 01: PROCUREMENT -->
+          <details class="step-acc rounded-2xl bg-white/95 border border-slate-200 overflow-hidden" open>
+            <summary class="p-4 flex items-start justify-between gap-3 hover:bg-orange-50/40 transition-colors">
+              <div class="flex gap-3.5 items-start">
+                <span class="w-8 h-8 rounded-xl bg-orange-50 text-brand-orange border border-orange-200 font-extrabold text-xs flex items-center justify-center shrink-0">01</span>
+                <div>
+                  <strong class="text-slate-900 block mb-0.5">Procurement (Buying the Parts)</strong>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">All 17 core part groups needed to build 1 robot arm + starter gripper (confirm quotes, lead times &amp; live HSN codes before ordering).</p>
+                </div>
+              </div>
+              <span class="step-chevron text-slate-400 font-bold text-sm mt-1 shrink-0" aria-hidden="true">▾</span>
+            </summary>
+            <div class="px-4 pb-5 pt-2 border-t border-slate-100 space-y-4 text-xs">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-green-50 text-green-800 border border-green-200 font-bold">9 Made in India</span>
+                <span class="px-2.5 py-1 rounded-full bg-blue-50 text-brand-blue border border-blue-200 font-bold">6 Mixed Sourcing</span>
+                <span class="px-2.5 py-1 rounded-full bg-orange-50 text-orange-800 border border-orange-200 font-bold">2 Imported (Phase 1)</span>
+                <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-bold">Verify Live HSN &amp; Specs</span>
+              </div>
+              <div class="ss-table-wrap rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-800 text-white text-[11px]">
+                      <th class="py-2 px-3">Part</th>
+                      <th class="py-2 px-3">Qty</th>
+                      <th class="py-2 px-3">What It Is For (Simple Words)</th>
+                      <th class="py-2 px-3">Source</th>
+                      <th class="py-2 px-3">HSN Note</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    <tr><td class="py-2 px-3 font-semibold">Base plate &amp; J1 turntable</td><td class="py-2 px-3">1 set</td><td class="py-2 px-3">Heavy bottom foot that keeps the robot steady (6061-T6 / MS)</td><td class="py-2 px-3 text-green-800 font-semibold">India</td><td class="py-2 px-3">Local</td></tr>
+                    <tr><td class="py-2 px-3 font-semibold">Lower arm link (J2)</td><td class="py-2 px-3">1 pc</td><td class="py-2 px-3">Main lifting arm bone (6061-T6 aluminum)</td><td class="py-2 px-3 text-green-800 font-semibold">India</td><td class="py-2 px-3">Local</td></tr>
+                    <tr><td class="py-2 px-3 font-semibold">Upper arm link (J3) &amp; mounts</td><td class="py-2 px-3">1 set</td><td class="py-2 px-3">Forearm reach link + belt/tension blocks</td><td class="py-2 px-3 text-green-800 font-semibold">India</td><td class="py-2 px-3">Local</td></tr>
+                    <tr><td class="py-2 px-3 font-semibold">Wrist housing, yoke &amp; spindle (J4–J6)</td><td class="py-2 px-3">1 set</td><td class="py-2 px-3">Compact wrist joints that tilt and turn the hand</td><td class="py-2 px-3 text-green-800 font-semibold">India</td><td class="py-2 px-3">Local</td></tr>
+                    <tr><td class="py-2 px-3 font-semibold">Quick-change tool flange + dowel</td><td class="py-2 px-3">1 set</td><td class="py-2 px-3">ISO 9409-1-50-4-M6 class plate to swap heads fast</td><td class="py-2 px-3 text-green-800 font-semibold">India</td><td class="py-2 px-3">Local</td></tr>
+                    <tr><td class="py-2 px-3 font-semibold">Control cabinet &amp; sheet covers</td><td class="py-2 px-3">1 set</td><td class="py-2 px-3">Powder-coated steel box holding power &amp; electronics</td><td class="py-2 px-3 text-green-800 font-semibold">India</td><td class="py-2 px-3">Local</td></tr>
+                    <tr><td class="py-2 px-3 font-semibold">3D-printed shrouds &amp; guides</td><td class="py-2 px-3">1 set</td><td class="py-2 px-3">Light plastic guards &amp; wire clips (PETG / ABS)</td><td class="py-2 px-3 text-green-800 font-semibold">India</td><td class="py-2 px-3">Local</td></tr>
+                    <tr><td class="py-2 px-3 font-semibold">High-flex cable harness &amp; drag chain</td><td class="py-2 px-3">1 set</td><td class="py-2 px-3">Bend-safe shielded wires that move inside the arm</td><td class="py-2 px-3 text-green-800 font-semibold">India</td><td class="py-2 px-3">Local</td></tr>
+                    <tr><td class="py-2 px-3 font-semibold">Fasteners, dowel pins, grease &amp; labels</td><td class="py-2 px-3">1 lot</td><td class="py-2 px-3">High-tensile bolts (8.8/10.9), thread-locker &amp; warnings</td><td class="py-2 px-3 text-green-800 font-semibold">India</td><td class="py-2 px-3">Local</td></tr>
+                    <tr><td class="py-2 px-3 font-semibold">J1 cross-roller / thrust bearing</td><td class="py-2 px-3">1 set</td><td class="py-2 px-3">Strong ring bearing that carries full arm weight</td><td class="py-2 px-3 text-brand-blue font-semibold">Mixed</td><td class="py-2 px-3">8482*</td></tr>
+                    <tr><td class="py-2 px-3 font-semibold">J2–J6 sealed ball / angular bearings</td><td class="py-2 px-3">1 set</td><td class="py-2 px-3">Smooth rotating bearings for remaining joints</td><td class="py-2 px-3 text-brand-blue font-semibold">Mixed</td><td class="py-2 px-3">8482*</td></tr>
+                    <tr><td class="py-2 px-3 font-semibold">Controller PCB / MCU &amp; encoders</td><td class="py-2 px-3">1 set</td><td class="py-2 px-3">Main circuit board that reads joint position &amp; sends steps</td><td class="py-2 px-3 text-brand-blue font-semibold">Mixed</td><td class="py-2 px-3">8542/8537*</td></tr>
+                    <tr><td class="py-2 px-3 font-semibold">Homing &amp; limit sensors</td><td class="py-2 px-3">6 sets</td><td class="py-2 px-3">Tells the arm where "zero" is so it never hits itself</td><td class="py-2 px-3 text-brand-blue font-semibold">Mixed</td><td class="py-2 px-3">8536*</td></tr>
+                    <tr><td class="py-2 px-3 font-semibold">Power supply (24V/48V), MCB &amp; E-Stop</td><td class="py-2 px-3">1 set</td><td class="py-2 px-3">Safe DC power + dual-channel emergency shutoff relay</td><td class="py-2 px-3 text-brand-blue font-semibold">Mixed</td><td class="py-2 px-3">8504/8536*</td></tr>
+                    <tr><td class="py-2 px-3 font-semibold">Starter parallel / vacuum gripper kit</td><td class="py-2 px-3">1 kit</td><td class="py-2 px-3">First pick-and-place hand (other 5 heads bought separately)</td><td class="py-2 px-3 text-brand-blue font-semibold">Mixed</td><td class="py-2 px-3">8479*</td></tr>
+                    <tr class="bg-orange-50/40"><td class="py-2 px-3 font-semibold">Closed-loop motors &amp; drivers (J1–J6)</td><td class="py-2 px-3">6 sets</td><td class="py-2 px-3">Muscles of the arm with feedback so steps aren't lost</td><td class="py-2 px-3 text-orange-800 font-semibold">Import Ph 1</td><td class="py-2 px-3">8501*</td></tr>
+                    <tr class="bg-orange-50/40"><td class="py-2 px-3 font-semibold">Low-backlash planetary / harmonic gears</td><td class="py-2 px-3">6 pcs</td><td class="py-2 px-3">Boosts lifting strength &amp; keeps movement accurate</td><td class="py-2 px-3 text-orange-800 font-semibold">Import Ph 1</td><td class="py-2 px-3">8483*</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-amber-950">
+                <strong>Additional safety parts to evaluate for higher-tier / ISO 10218-1:2025 compliance:</strong> Power-off holding brakes on lift joints (J2/J3 so the arm doesn't drop when power cuts), Safe Torque Off (STO) relay, 3-position enabling switch (for teach mode), hardware security chip (TPM 2.0 for 2025 cybersecurity mandate), and—if fitting a laser head—interlocked safety enclosure, OD-rated eyewear &amp; fume extractor. <em>*Confirm 8-digit HSN codes, BIS QCOs, and written quotes from 3+ local shops &amp; 2+ drive suppliers before ordering.</em>
+              </div>
             </div>
-          </li>
-          <li class="p-4 rounded-2xl bg-white/90 border border-slate-200 flex gap-3.5 items-start">
-            <span class="w-8 h-8 rounded-xl bg-green-50 text-brand-green border border-green-200 font-extrabold text-xs flex items-center justify-center shrink-0">02</span>
-            <div>
-              <strong class="text-slate-900 block mb-0.5">Manufacturing the Parts (Making the Body)</strong>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Send metal drawings to local CNC shops to cut the aluminum arm links, base plate, wrist housings, and tool mount. Bend and coat the control box locally. In-house, 3D-print light covers, wire guides, and simple alignment jigs.</p>
+          </details>
+
+          <!-- STEP 02: MANUFACTURING THE PARTS -->
+          <details class="step-acc rounded-2xl bg-white/95 border border-slate-200 overflow-hidden">
+            <summary class="p-4 flex items-start justify-between gap-3 hover:bg-green-50/40 transition-colors">
+              <div class="flex gap-3.5 items-start">
+                <span class="w-8 h-8 rounded-xl bg-green-50 text-brand-green border border-green-200 font-extrabold text-xs flex items-center justify-center shrink-0">02</span>
+                <div>
+                  <strong class="text-slate-900 block mb-0.5">Manufacturing the Parts (Making the Body)</strong>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Exact parts fabricated locally by CNC workshops, sheet-metal shops, and in-house 3D printing—with key quality checks.</p>
+                </div>
+              </div>
+              <span class="step-chevron text-slate-400 font-bold text-sm mt-1 shrink-0" aria-hidden="true">▾</span>
+            </summary>
+            <div class="px-4 pb-5 pt-2 border-t border-slate-100 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-green-50/60 border border-green-200 space-y-1.5">
+                <div class="font-extrabold text-green-800">A. Outsourced CNC Metal Parts</div>
+                <p class="text-slate-600"><strong>Material:</strong> 6061-T6 aluminum billet (or MS for base).</p>
+                <ul class="space-y-1 text-slate-700 list-disc ml-4">
+                  <li>Base mounting plate &amp; J1 turntable housing</li>
+                  <li>Lower arm link (J2) &amp; upper arm link (J3)</li>
+                  <li>Motor mounts &amp; belt-tensioner blocks</li>
+                  <li>Wrist housing, yoke &amp; tool spindle (J4–J6)</li>
+                  <li>ISO 9409-1-50-4-M6 flange + dowel-pin seat</li>
+                </ul>
+                <p class="text-[11px] text-slate-500 pt-1"><strong>Check:</strong> Flatness, bearing-bore fit &amp; hole alignment on receipt.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200 space-y-1.5">
+                <div class="font-extrabold text-brand-blue">B. Local Sheet-Metal &amp; Finishing</div>
+                <p class="text-slate-600"><strong>Material:</strong> CRCA mild steel + powder coat.</p>
+                <ul class="space-y-1 text-slate-700 list-disc ml-4">
+                  <li>Main electronics &amp; power control cabinet</li>
+                  <li>Protective joint cover panels &amp; rear access door</li>
+                  <li>Cooling fan grille &amp; earthing stud</li>
+                  <li>Optional laser-safe enclosed hood (Head 02)</li>
+                </ul>
+                <p class="text-[11px] text-slate-500 pt-1"><strong>Check:</strong> No sharp burrs, clean coat &amp; bare metal contact at earth point.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-orange-50/60 border border-orange-200 space-y-1.5">
+                <div class="font-extrabold text-orange-800">C. In-House 3D Printing &amp; Jigs</div>
+                <p class="text-slate-600"><strong>Material:</strong> PETG / ABS (check flame grade near PCB).</p>
+                <ul class="space-y-1 text-slate-700 list-disc ml-4">
+                  <li>Non-structural cosmetic arm shrouds</li>
+                  <li>Internal cable guides &amp; drag-chain brackets</li>
+                  <li>Sensor mount clips &amp; homing flags</li>
+                  <li>Custom starter gripper jaws / fingers</li>
+                  <li>Simple assembly alignment jigs</li>
+                </ul>
+                <p class="text-[11px] text-slate-500 pt-1"><strong>Check:</strong> Never use plastic parts for main load-bearing joints.</p>
+              </div>
             </div>
-          </li>
-          <li class="p-4 rounded-2xl bg-white/90 border border-slate-200 flex gap-3.5 items-start">
-            <span class="w-8 h-8 rounded-xl bg-blue-50 text-brand-blue border border-blue-200 font-extrabold text-xs flex items-center justify-center shrink-0">03</span>
-            <div>
-              <strong class="text-slate-900 block mb-0.5">Assembling (Putting It All Together)</strong>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Press-fit bearings and connect all 6 joints (J1–J6) with torque wrenches. Wire flexible shielded cables, sensors, power supply, and the hardwired Emergency Stop button. Zero-calibrate every joint, then test under load for 24–48 hours.</p>
+          </details>
+
+          <!-- STEP 03: ASSEMBLING -->
+          <details class="step-acc rounded-2xl bg-white/95 border border-slate-200 overflow-hidden">
+            <summary class="p-4 flex items-start justify-between gap-3 hover:bg-blue-50/40 transition-colors">
+              <div class="flex gap-3.5 items-start">
+                <span class="w-8 h-8 rounded-xl bg-blue-50 text-brand-blue border border-blue-200 font-extrabold text-xs flex items-center justify-center shrink-0">03</span>
+                <div>
+                  <strong class="text-slate-900 block mb-0.5">Assembling (Putting It All Together)</strong>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Required workshop tools, benches, and the 7-stage mechanical, wiring &amp; calibration sequence.</p>
+                </div>
+              </div>
+              <span class="step-chevron text-slate-400 font-bold text-sm mt-1 shrink-0" aria-hidden="true">▾</span>
+            </summary>
+            <div class="px-4 pb-5 pt-2 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <div class="font-extrabold text-slate-900">Tools &amp; Workshop Gear Needed</div>
+                <ul class="space-y-1 text-slate-700 list-disc ml-4">
+                  <li><strong>Mechanical bench:</strong> Calibrated torque wrenches, arbor press, vernier caliper, micrometer, dial indicator + mag base, bearing grease &amp; thread-locker.</li>
+                  <li><strong>Electronics bench:</strong> Soldering/rework station, hydraulic wire crimper, multimeter, benchtop DC supply, heat-shrink gun, ESD mat &amp; insulated screwdrivers.</li>
+                  <li><strong>Safety gear:</strong> Earthing bus, continuity/insulation tester, E-Stop test rig, safety glasses &amp; heavy-base clamp.</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-blue-50/50 border border-blue-200 space-y-1.5">
+                <div class="font-extrabold text-brand-blue">7-Stage Assembly &amp; Wiring Order</div>
+                <ol class="space-y-1 text-slate-700 list-decimal ml-4">
+                  <li>Mount heavy base plate &amp; press-fit J1 ring bearing + reducer.</li>
+                  <li>Attach J2 &amp; J3 links, motors, holding brakes (if fitted) &amp; bearings.</li>
+                  <li>Build J4–J6 wrist stack &amp; align the ISO 9409-1 flange + dowel pin.</li>
+                  <li>Route continuous-flex shielded wires inside drag chain with slack.</li>
+                  <li>Wire control box: MCB → Earth → SMPS → Dual-ch E-Stop → Drivers.</li>
+                  <li>Fit homing sensors, check bolt torque marks &amp; continuity.</li>
+                  <li>Power on safely, zero-calibrate all 6 joints &amp; check play with dial gauge.</li>
+                </ol>
+              </div>
             </div>
-          </li>
-          <li class="p-4 rounded-2xl bg-white/90 border border-slate-200 flex gap-3.5 items-start">
-            <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 font-extrabold text-xs flex items-center justify-center shrink-0">04</span>
-            <div>
-              <strong class="text-slate-900 block mb-0.5">Developing Apps &amp; Software (The Brain — Supporting Layer)</strong>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Build 3 simple layers: <strong>(a) Robot Firmware</strong> inside the controller so motors move smoothly and stop safely; <strong>(b) Easy User App / Screen</strong> (desktop or web) to jog joints, save positions, and switch tool heads without coding; and <strong>(c) Lab Interface</strong> (Python / ROS2) for colleges and developers. <em>Software supports the physical robot—it is not a separate product sector.</em></p>
+          </details>
+
+          <!-- STEP 04: DEVELOPING APPS & SOFTWARE -->
+          <details class="step-acc rounded-2xl bg-white/95 border border-slate-200 overflow-hidden">
+            <summary class="p-4 flex items-start justify-between gap-3 hover:bg-amber-50/40 transition-colors">
+              <div class="flex gap-3.5 items-start">
+                <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 font-extrabold text-xs flex items-center justify-center shrink-0">04</span>
+                <div>
+                  <strong class="text-slate-900 block mb-0.5">Developing Apps &amp; Software (The Brain — Supporting Layer)</strong>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Exact software layers, safety logic, computer hardware &amp; developer tools needed to control the arm smoothly.</p>
+                </div>
+              </div>
+              <span class="step-chevron text-slate-400 font-bold text-sm mt-1 shrink-0" aria-hidden="true">▾</span>
+            </summary>
+            <div class="px-4 pb-5 pt-2 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1.5">
+                <div class="font-extrabold text-amber-900">A. Software Layers to Build</div>
+                <ul class="space-y-1 text-slate-700 list-disc ml-4">
+                  <li><strong>1. Robot Firmware (inside controller):</strong> Joint stepping/servo loops, homing routine, soft travel limits, speed smoothing &amp; watchdog stop if connection drops.</li>
+                  <li><strong>2. Hardwired Safety Override:</strong> Physical E-Stop cuts motor power independently—<em>never rely on app code alone for safety.</em></li>
+                  <li><strong>3. Easy User App / Screen (no coding):</strong> Jog J1–J6 sliders, teach/save positions, play simple sequences, select active tool head &amp; view fault alerts.</li>
+                  <li><strong>4. College / Pro API:</strong> Python SDK + <strong>ROS 2</strong> (<code>ros2_control</code> + <strong>MoveIt 2</strong> for path planning &amp; collision checks).</li>
+                  <li><strong>5. Cybersecurity (ISO 10218-1:2025):</strong> Password/access control, signed firmware updates &amp; encrypted links (<code>SROS 2</code>) for networked deployments.</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                <div class="font-extrabold text-slate-900">B. Hardware &amp; Dev Tools Needed</div>
+                <ul class="space-y-1 text-slate-700 list-disc ml-4">
+                  <li><strong>Controller board / MCU:</strong> Real-time motion microcontroller + opto-isolated I/O for tool heads &amp; sensors.</li>
+                  <li><strong>Host PC / Laptop:</strong> Standard computer running Linux/Windows for ROS 2, MoveIt 2, or the desktop control app.</li>
+                  <li><strong>Communication link:</strong> Shielded USB, Ethernet, or CAN bus cable (with ferrites/EMI protection).</li>
+                  <li><strong>Simulation model:</strong> Digital 3D robot model (URDF) so students can test moves on screen <em>before</em> moving real hardware.</li>
+                  <li><strong>Version control &amp; docs:</strong> Backup repository, changelog, firmware recovery guide &amp; simple operator manual.</li>
+                </ul>
+              </div>
             </div>
-          </li>
-          <li class="p-4 rounded-2xl bg-white/90 border border-slate-200 flex gap-3.5 items-start">
-            <span class="w-8 h-8 rounded-xl bg-green-50 text-brand-green border border-green-200 font-extrabold text-xs flex items-center justify-center shrink-0">05</span>
-            <div>
-              <strong class="text-slate-900 block mb-0.5">Safety Check, Packing &amp; Support</strong>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Verify Emergency Stop cutoff, accuracy, and guarding (plus closed safety cover and eyewear for laser heads) before shipping. Pack in a padded crate with clear manuals, spare parts info, and safety instructions.</p>
+          </details>
+
+          <!-- STEP 05: SAFETY CHECK, PACKING & SUPPORT -->
+          <details class="step-acc rounded-2xl bg-white/95 border border-slate-200 overflow-hidden">
+            <summary class="p-4 flex items-start justify-between gap-3 hover:bg-green-50/40 transition-colors">
+              <div class="flex gap-3.5 items-start">
+                <span class="w-8 h-8 rounded-xl bg-green-50 text-brand-green border border-green-200 font-extrabold text-xs flex items-center justify-center shrink-0">05</span>
+                <div>
+                  <strong class="text-slate-900 block mb-0.5">Safety Check, Packing &amp; Support</strong>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Complete pre-delivery test gate, packing materials, customer documents &amp; spare-parts kit.</p>
+                </div>
+              </div>
+              <span class="step-chevron text-slate-400 font-bold text-sm mt-1 shrink-0" aria-hidden="true">▾</span>
+            </summary>
+            <div class="px-4 pb-5 pt-2 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-300 space-y-1.5">
+                <div class="font-extrabold text-amber-900">Mandatory Pre-Shipment Safety &amp; QC Gate</div>
+                <ul class="space-y-1 text-slate-800 list-disc ml-4">
+                  <li><strong>Electrical safety:</strong> Earth continuity, insulation resistance &amp; MCB trip test.</li>
+                  <li><strong>E-Stop test:</strong> Pressing button cuts motor power immediately (and holds load if brake fitted).</li>
+                  <li><strong>Accuracy &amp; load check:</strong> Dial-indicator repeatability test across rated payload.</li>
+                  <li><strong>Burn-in test:</strong> Continuous 24–48 hr motion cycle checking motor heat &amp; loose bolts.</li>
+                  <li><strong>Head-specific check:</strong> Laser head <em>requires</em> closed interlocked box, OD eyewear &amp; exhaust; dispenser requires food-safe parts for edibles.</li>
+                  <li><strong>Compliance file:</strong> Formal ISO 10218-1/-2:2025 risk review &amp; lab test before claiming certified status.</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-green-50/60 border border-green-200 space-y-1.5">
+                <div class="font-extrabold text-green-800">Packing, Documents &amp; Spare-Parts Kit</div>
+                <ul class="space-y-1 text-slate-700 list-disc ml-4">
+                  <li><strong>Protective crate:</strong> Sturdy wooden/heavy-corrugated crate with custom foam blocks &amp; joint-lock straps.</li>
+                  <li><strong>Printed manuals:</strong> Setup guide, safe-use poster, wiring diagram, E-Stop test sheet &amp; maintenance schedule.</li>
+                  <li><strong>Starter spares pouch:</strong> Spare fuses, hex keys, mounting bolts, suction cups/gripper pads &amp; cable ties.</li>
+                  <li><strong>Identification label:</strong> Serial number, power rating, date, warning stickers &amp; support/service log sheet.</li>
+                </ul>
+              </div>
             </div>
-          </li>
-        </ol>
+          </details>
+        </div>
       </section>
 
       <!-- 5. Practical Reality: For Business Owners & Investors -->
