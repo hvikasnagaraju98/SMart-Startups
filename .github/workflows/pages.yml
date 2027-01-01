@@ -29,10 +29,14 @@ jobs:
           rm -rf _site
           mkdir -p _site
           cp index.html quality.html smart_startups_home.html smart_startups_robotic_arm.html robots.txt sitemap.xml .nojekyll _site/
-          cp -r assets sectors opportunities blueprints data _site/
-          # Fail fast if any disallowed extension sneaks into _site
-          if find _site -type f \( -name '*.pdf' -o -name '*.csv' -o -name '*.step' -o -name '*.stp' -o -name '*.dxf' -o -name '*.py' -o -name '*.mjs' -o -name '*.md' -o -name '*.xlsx' \) | grep -q .; then
+          cp -r assets sectors opportunities blueprints data releases _site/
+          # Fail fast if any disallowed extension sneaks into _site (only explicitly approved public PDF allowed)
+          if find _site -type f \( -name '*.csv' -o -name '*.step' -o -name '*.stp' -o -name '*.dxf' -o -name '*.py' -o -name '*.mjs' -o -name '*.md' -o -name '*.xlsx' \) | grep -q .; then
             echo "ERROR: Disallowed file type detected inside _site/!"
+            exit 1
+          fi
+          if find _site -type f -name '*.pdf' ! -path '_site/releases/SM-S01-I01_CAD_Assembly_Template_v1.pdf' | grep -q .; then
+            echo "ERROR: Unapproved PDF detected inside _site/!"
             exit 1
           fi
 

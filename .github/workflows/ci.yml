@@ -33,16 +33,17 @@ jobs:
           rm -rf _site
           mkdir -p _site
           cp index.html quality.html smart_startups_home.html smart_startups_robotic_arm.html robots.txt sitemap.xml .nojekyll _site/
-          cp -r assets sectors opportunities blueprints data _site/
+          cp -r assets sectors opportunities blueprints data releases _site/
 
           node --input-type=module -e '
             import fs from "node:fs";
             import path from "node:path";
 
             const root = "_site";
+            const approvedPublicPdfs = new Set(["releases/SM-S01-I01_CAD_Assembly_Template_v1.pdf"]);
             const forbiddenExts = new Set([".pdf", ".csv", ".step", ".stp", ".dxf", ".py", ".mjs", ".md", ".xlsx"]);
             const forbiddenPaths = ["downloads", "templates", "tests", "docs", "scripts", "private-packages", "data/blueprints"];
-            const forbiddenLinkRe = /(downloads\/|templates\/|tests\/|docs\/|scripts\/|private-packages\/|data\/blueprints\/|\.pdf\b|\.csv\b|\.step\b|\.dxf\b)/i;
+            const forbiddenLinkRe = /(downloads\/|templates\/|tests\/|docs\/|scripts\/|private-packages\/|data\/blueprints\/|\.csv\b|\.step\b|\.dxf\b)/i;
 
             function walk(dir) {
               let out = [];
@@ -60,7 +61,9 @@ jobs:
             for (const f of files) {
               const rel = path.relative(root, f).replace(/\\/g, "/");
               const ext = path.extname(f).toLowerCase();
-              if (forbiddenExts.has(ext)) errors.push(`Forbidden file type in _site/: ${rel}`);
+              if (forbiddenExts.has(ext) && !approvedPublicPdfs.has(rel)) {
+                errors.push(`Forbidden file type in _site/: ${rel}`);
+              }
               for (const fp of forbiddenPaths) {
                 if (rel === fp || rel.startsWith(fp + "/")) errors.push(`Forbidden path in _site/: ${rel}`);
               }
@@ -69,6 +72,14 @@ jobs:
                 if (forbiddenLinkRe.test(html)) {
                   const m = html.match(forbiddenLinkRe);
                   errors.push(`Forbidden reference "${m[0]}" in ${rel}`);
+                }
+                const pdfRefRe = /href="([^"]*\.pdf)"/gi;
+                let pm;
+                while ((pm = pdfRefRe.exec(html))) {
+                  const targetRel = path.relative(root, path.resolve(path.dirname(f), pm[1].split("#")[0].split("?")[0])).replace(/\\/g, "/");
+                  if (!approvedPublicPdfs.has(targetRel)) {
+                    errors.push(`Unapproved PDF link "${pm[1]}" (${targetRel}) in ${rel}`);
+                  }
                 }
                 if (/<form\b/i.test(html)) errors.push(`Unexpected <form> (no fake login/payment allowed) in ${rel}`);
                 const hrefRe = /(?:href|src)="([^"]+)"/g;
@@ -88,7 +99,7 @@ jobs:
               console.error("SECURITY / LINK ERRORS:\n" + errors.map(e => " - " + e).join("\n"));
               process.exit(1);
             }
-            console.log(`PASS: ${files.length} public files validated in _site/ (zero leaks, zero broken links, zero forms).`);
+            console.log(`PASS: ${files.length} public files validated in _site/ (approved PDF only, zero leaks, zero broken links, zero forms).`);
           '
 
       - name: Verify repo root contains no internal/paid dirs
