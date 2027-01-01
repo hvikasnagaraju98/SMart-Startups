@@ -35,7 +35,7 @@ jobs:
             echo "ERROR: Disallowed file type detected inside _site/!"
             exit 1
           fi
-          if find _site -type f -name '*.pdf' ! -path '_site/releases/SM-S01-I01_CAD_Assembly_Template_v1.pdf' | grep -q .; then
+          if find _site -type f -name '*.pdf' ! -path '_site/releases/SM-S01-I01_CAD_Assembly_Template_v1.pdf' ! -path '_site/releases/SM-S01-I01_Complete_Blueprint_Set_v2.pdf' | grep -q .; then
             echo "ERROR: Unapproved PDF detected inside _site/!"
             exit 1
           fi
