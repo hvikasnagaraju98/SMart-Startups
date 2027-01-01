@@ -107,7 +107,90 @@
         </div>
       </section>
 
-      <!-- 3. Practical Reality: For Business Owners & Investors -->
+      <!-- 3. How Much Is Imported to India vs. Made Locally -->
+      <section class="glass-card rounded-3xl p-7 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-bold text-slate-900">How Much Do We Import to India?</h2>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-orange-800 border border-orange-200">ESTIMATED SHARE · PHASE 1</span>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Based on our indicative 17-item parts plan (core arm + starter gripper, <strong>ex-GST &amp; ex-freight</strong>), roughly <strong>half of the part value comes from imported motion kits</strong> in Phase 1, while the body and wiring can be built in India. <em>Exact national import totals, duties, and landed prices must be confirmed on live DGFT/customs portals before ordering.</em>
+        </p>
+
+        <!-- Clean Stacked Share Bar (Brand Colors: Green / Blue / Orange) -->
+        <div class="space-y-2">
+          <div class="h-4 w-full rounded-full overflow-hidden flex border border-slate-200 bg-slate-100" role="img" aria-label="Phase 1 indicative sourcing share: roughly 30 to 35 percent made in India, about 21 percent mixed, and roughly 44 to 49 percent imported">
+            <div class="bg-brand-green h-full" style="width: 32%;" title="Made in India (~30–35%)"></div>
+            <div class="bg-brand-blueMid h-full" style="width: 21%;" title="Mixed Sourcing (~21%)"></div>
+            <div class="bg-brand-orange h-full" style="width: 47%;" title="Imported Phase 1 (~44–49%)"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-green-50/70 border border-green-200">
+              <div class="font-extrabold text-green-800 mb-0.5">~30%–35% · Made in India</div>
+              <div class="text-slate-600"><strong>9 local groups:</strong> base plate, arm links, wrist housings, tool mount, cabinet, 3D-printed covers, cables &amp; fasteners.</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200">
+              <div class="font-extrabold text-brand-blue mb-0.5">~21% · Mixed Sourcing</div>
+              <div class="text-slate-600"><strong>6 groups:</strong> sealed bearings, controller board/chips, sensors, power supply, E-Stop relay &amp; starter gripper parts.</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-orange-50/70 border border-orange-200">
+              <div class="font-extrabold text-orange-800 mb-0.5">~44%–49% · Imported (Phase 1)</div>
+              <div class="text-slate-600"><strong>2 key groups:</strong> matched 6-axis closed-loop motors/drivers (HSN 8501*) &amp; low-backlash gear reducers (HSN 8483*).</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500">
+            *Indicative HSN headings only—verify live 8-digit customs codes, duty rates, and BIS rules with a licensed customs broker before importing. Over time, localising PCBs and partnering for domestic gears reduces import share.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. How It Is Built: Procurement → Parts → Assembly → Apps & Software -->
+      <section class="glass-card rounded-3xl p-7 sm:p-8 space-y-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">How We Build It (Simple Step-by-Step Process)</h2>
+          <p class="text-sm text-slate-600 mt-1">From buying the first bolt to running the finished robot safely with apps and software.</p>
+        </div>
+
+        <ol class="space-y-3 text-sm text-slate-700">
+          <li class="p-4 rounded-2xl bg-white/90 border border-slate-200 flex gap-3.5 items-start">
+            <span class="w-8 h-8 rounded-xl bg-orange-50 text-brand-orange border border-orange-200 font-extrabold text-xs flex items-center justify-center shrink-0">01</span>
+            <div>
+              <strong class="text-slate-900 block mb-0.5">Procurement (Buying the Parts)</strong>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Collect written quotes from at least 3 local workshops and 2 motor/gear suppliers. Confirm live import codes, lead times (often 3–8 weeks for imported gears), and inspect every part carefully when it arrives.</p>
+            </div>
+          </li>
+          <li class="p-4 rounded-2xl bg-white/90 border border-slate-200 flex gap-3.5 items-start">
+            <span class="w-8 h-8 rounded-xl bg-green-50 text-brand-green border border-green-200 font-extrabold text-xs flex items-center justify-center shrink-0">02</span>
+            <div>
+              <strong class="text-slate-900 block mb-0.5">Manufacturing the Parts (Making the Body)</strong>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Send metal drawings to local CNC shops to cut the aluminum arm links, base plate, wrist housings, and tool mount. Bend and coat the control box locally. In-house, 3D-print light covers, wire guides, and simple alignment jigs.</p>
+            </div>
+          </li>
+          <li class="p-4 rounded-2xl bg-white/90 border border-slate-200 flex gap-3.5 items-start">
+            <span class="w-8 h-8 rounded-xl bg-blue-50 text-brand-blue border border-blue-200 font-extrabold text-xs flex items-center justify-center shrink-0">03</span>
+            <div>
+              <strong class="text-slate-900 block mb-0.5">Assembling (Putting It All Together)</strong>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Press-fit bearings and connect all 6 joints (J1–J6) with torque wrenches. Wire flexible shielded cables, sensors, power supply, and the hardwired Emergency Stop button. Zero-calibrate every joint, then test under load for 24–48 hours.</p>
+            </div>
+          </li>
+          <li class="p-4 rounded-2xl bg-white/90 border border-slate-200 flex gap-3.5 items-start">
+            <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 font-extrabold text-xs flex items-center justify-center shrink-0">04</span>
+            <div>
+              <strong class="text-slate-900 block mb-0.5">Developing Apps &amp; Software (The Brain — Supporting Layer)</strong>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Build 3 simple layers: <strong>(a) Robot Firmware</strong> inside the controller so motors move smoothly and stop safely; <strong>(b) Easy User App / Screen</strong> (desktop or web) to jog joints, save positions, and switch tool heads without coding; and <strong>(c) Lab Interface</strong> (Python / ROS2) for colleges and developers. <em>Software supports the physical robot—it is not a separate product sector.</em></p>
+            </div>
+          </li>
+          <li class="p-4 rounded-2xl bg-white/90 border border-slate-200 flex gap-3.5 items-start">
+            <span class="w-8 h-8 rounded-xl bg-green-50 text-brand-green border border-green-200 font-extrabold text-xs flex items-center justify-center shrink-0">05</span>
+            <div>
+              <strong class="text-slate-900 block mb-0.5">Safety Check, Packing &amp; Support</strong>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Verify Emergency Stop cutoff, accuracy, and guarding (plus closed safety cover and eyewear for laser heads) before shipping. Pack in a padded crate with clear manuals, spare parts info, and safety instructions.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 5. Practical Reality: For Business Owners & Investors -->
       <section class="glass-card rounded-3xl p-7 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-5 text-sm text-slate-700 leading-relaxed">
         <div>
           <h2 class="text-base font-bold text-slate-900 mb-2">What You Need First (Business Owners)</h2>
