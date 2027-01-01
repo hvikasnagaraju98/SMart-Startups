@@ -9,6 +9,7 @@
     {
       "number": "01",
       "accent": "orange",
+      "url": "sectors/sector-01-manufacturing.html",
       "title": "Manufacturing, Industrial Development & Technology Products",
       "summary": "Industrial machinery, electronics, components, robotics, automation, and practical hardware products built for workshops and factories.",
       "ideas": [
@@ -26,6 +27,7 @@
     {
       "number": "02",
       "accent": "blue",
+      "url": "sectors/sector-02-energy-mobility.html",
       "title": "Energy, Mobility & Infrastructure",
       "summary": "Renewable energy, energy storage, electric mobility, charging, transport, logistics, water, waste, and everyday infrastructure solutions.",
       "ideas": [
@@ -43,6 +45,7 @@
     {
       "number": "03",
       "accent": "green",
+      "url": "sectors/sector-03-agri-food-health.html",
       "title": "Agriculture, Food, Healthcare & Essential Industries",
       "summary": "Agri-tech, farming equipment, food processing, storage, cold-chain systems, healthcare essentials, diagnostics, and local supply chains.",
       "ideas": [
