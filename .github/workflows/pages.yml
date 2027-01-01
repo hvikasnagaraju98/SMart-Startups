@@ -35,7 +35,13 @@ jobs:
             echo "ERROR: Disallowed file type detected inside _site/!"
             exit 1
           fi
-          if find _site -type f -name '*.pdf' ! -path '_site/releases/SM-S01-I01_Complete_Blueprint_Set_v2.pdf' | grep -q .; then
+          if find _site -type f -name '*.pdf' \
+            ! -path '_site/releases/SM-S01-I01-F01_Business_Opportunity_Overview.pdf' \
+            ! -path '_site/releases/SM-S01-I01-F02_Market_Research_Report.pdf' \
+            ! -path '_site/releases/SM-S01-I01-F03_Manufacturing_Assembly_Blueprint.pdf' \
+            ! -path '_site/releases/SM-S01-I01-F04_Business_Model_Financial_Plan.pdf' \
+            ! -path '_site/releases/SM-S01-I01-F05_DPR_Implementation_Plan.pdf' \
+            ! -path '_site/releases/SM-S01-I01_Complete_Blueprint_Set_v2.pdf' | grep -q .; then
             echo "ERROR: Unapproved PDF detected inside _site/!"
             exit 1
           fi
