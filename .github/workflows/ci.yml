@@ -46,7 +46,13 @@ jobs:
               "releases/SM-S01-I01-F03_Manufacturing_Assembly_Blueprint.pdf",
               "releases/SM-S01-I01-F04_Business_Model_Financial_Plan.pdf",
               "releases/SM-S01-I01-F05_DPR_Implementation_Plan.pdf",
-              "releases/SM-S01-I01_Complete_Blueprint_Set_v2.pdf"
+              "releases/SM-S01-I01_Complete_Blueprint_Set_v2.pdf",
+              "releases/SM-S01-I02-F01_Business_Opportunity_Overview.pdf",
+              "releases/SM-S01-I02-F02_Market_Research_Report.pdf",
+              "releases/SM-S01-I02-F03_Manufacturing_Assembly_Blueprint.pdf",
+              "releases/SM-S01-I02-F04_Business_Model_Financial_Plan.pdf",
+              "releases/SM-S01-I02-F05_DPR_Implementation_Plan.pdf",
+              "releases/SM-S01-I02_Complete_Blueprint_Set_v2.pdf"
             ]);
             const forbiddenExts = new Set([".pdf", ".csv", ".step", ".stp", ".dxf", ".py", ".mjs", ".md", ".xlsx"]);
             const forbiddenPaths = ["downloads", "templates", "tests", "docs", "scripts", "private-packages", "data/blueprints"];
