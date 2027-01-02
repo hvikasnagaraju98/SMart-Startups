@@ -30,6 +30,15 @@
             "releases/SM-S01-I01-F05_DPR_Implementation_Plan.pdf",
             "releases/SM-S01-I01_Complete_Blueprint_Set_v2.pdf"
           ]
+        },
+        {
+          "id": "SM-S01-I02",
+          "slug": "s01-02-cnc-stone-carving",
+          "title": "CNC Stone Carving Machine (Single & Multi-Head)",
+          "category": "Industrial Stone Machinery & CNC",
+          "previewTier": "F01 Overview + BP0–BP4 SVGs",
+          "url": "opportunities/s01-02-cnc-stone-carving.html",
+          "pdfDownloadEnabled": false
         }
       ]
     },

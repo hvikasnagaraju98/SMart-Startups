@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 886" width="1200" height="886" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="SM-S01-I02 Blueprint 0 CNC Stone Carving Machine System Overview">
+  <defs>
+    <pattern id="gMin0" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.7"/></pattern>
+    <pattern id="gMaj0" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="url(#gMin0)"/><path d="M 120 0 L 0 0 0 120" fill="none" stroke="#CBD5E1" stroke-width="1.1"/></pattern>
+    <marker id="arrB0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1E3A8A"/></marker>
+  </defs>
+  <rect width="1200" height="886" fill="#FFFFFF"/>
+  <rect x="14" y="14" width="1172" height="858" fill="url(#gMaj0)" stroke="#1E3A8A" stroke-width="2"/>
+  <rect x="14" y="14" width="398.5" height="6" fill="#FF7A00"/>
+  <rect x="412.5" y="14" width="386.8" height="6" fill="#1E3A8A"/>
+  <rect x="799.2" y="14" width="257.8" height="6" fill="#009B1F"/>
+  <rect x="1057.1" y="14" width="128.9" height="6" fill="#D97706"/>
+
+  <rect x="16" y="20" width="1168" height="74" fill="#FFFFFF" opacity="0.96"/>
+  <line x1="14" y1="94" x2="1186" y2="94" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="36" y="54" font-size="19.5" font-weight="800" fill="#0F172A">BLUEPRINT 0: CNC STONE CARVING MACHINE (SINGLE &amp; MULTI-HEAD)</text>
+  <text x="36" y="79" font-size="12.2" font-weight="600" fill="#334155">Shared heavy-duty 4×8 ft (1300×2500 mm) wet-cutting bed · Overall envelope 3160 × 1960 × 1680 mm (B-Rep)</text>
+  <rect x="780" y="34" width="388" height="28" rx="6" fill="#FFFBEB" stroke="#92400E" stroke-width="1.6"/>
+  <text x="974" y="52" text-anchor="middle" font-size="10.0" font-weight="800" fill="#92400E" letter-spacing="0.4">CONCEPTUAL DESIGN – NOT VALIDATED FOR MANUFACTURING</text>
+  <text x="1168" y="80" text-anchor="end" font-size="12" font-weight="700" fill="#1E3A8A">SMart Startups · SM-S01-I02-BP0 · Rev v2.0</text>
+
+  <!-- Main Top-Down Plan View -->
+  <rect x="44" y="122" width="760" height="444" rx="10" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8"/>
+  <text x="64" y="150" font-size="13.5" font-weight="800" fill="#1E3A8A">TOP-DOWN MACHINE PLAN (DOUBLE-HEAD CONFIG SHOWN)</text>
+
+  <!-- Slurry Tank & Chiller (top left outside bed) -->
+  <rect x="108" y="176" width="136" height="62" rx="6" fill="#F0FDF4" stroke="#009B1F" stroke-width="2"/>
+  <text x="176" y="203" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">SLURRY TANK</text>
+  <text x="176" y="218" text-anchor="middle" font-size="8.8" fill="#166534">&amp; CHILLER</text>
+
+  <!-- Heavy Bed Frame (scaled: 2800x1660 -> 560x332? use 520x284) -->
+  <rect x="92" y="240" width="520" height="284" rx="8" fill="#E2E8F0" stroke="#0F172A" stroke-width="2.6"/>
+  <!-- Side X Linear Rail Guards -->
+  <rect x="96" y="244" width="512" height="18" fill="#1E3A8A"/>
+  <rect x="96" y="502" width="512" height="18" fill="#1E3A8A"/>
+  <!-- SS-316 Water-Bath Trough -->
+  <rect x="106" y="268" width="492" height="228" rx="6" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <!-- Slats -->
+  <g fill="#94A3B8">
+    <rect x="148" y="274" width="24" height="216"/><rect x="244" y="274" width="24" height="216"/>
+    <rect x="340" y="274" width="24" height="216"/><rect x="436" y="274" width="24" height="216"/>
+    <rect x="532" y="274" width="24" height="216"/>
+  </g>
+  <!-- Sample Granite Slab -->
+  <rect x="140" y="298" width="424" height="168" rx="4" fill="#DCFCE7" stroke="#009B1F" stroke-width="2"/>
+  <text x="230" y="376" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">GRANITE / MARBLE</text>
+  <text x="230" y="394" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">SLAB (4×8 ft CLASS)</text>
+
+  <!-- Reinforced Bridge Gantry -->
+  <rect x="322" y="242" width="60" height="280" rx="4" fill="#FF7A00" stroke="#9A3412" stroke-width="2.2"/>
+  <!-- Dual Modular Spindles -->
+  <rect x="382" y="298" width="38" height="44" rx="5" fill="#1E3A8A" stroke="#0F172A" stroke-width="1.6"/>
+  <circle cx="430" cy="320" r="16" fill="#D97706" stroke="#0F172A" stroke-width="1.8"/>
+  <text x="430" y="324" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">S1</text>
+
+  <rect x="382" y="422" width="38" height="44" rx="5" fill="#1E3A8A" stroke="#0F172A" stroke-width="1.6"/>
+  <circle cx="430" cy="444" r="16" fill="#D97706" stroke="#0F172A" stroke-width="1.8"/>
+  <text x="430" y="448" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">S2</text>
+
+  <!-- IP54 Electrical Control Cabinet -->
+  <rect x="614" y="316" width="84" height="132" rx="6" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2.2"/>
+  <text x="656" y="372" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E3A8A">IP54</text>
+  <text x="656" y="388" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E3A8A">CONTROL</text>
+  <text x="656" y="404" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E3A8A">CABINET</text>
+  <circle cx="656" cy="340" r="7" fill="#FF7A00"/>
+
+  <!-- Dimensions -->
+  <line x1="92" y1="546" x2="698" y2="546" stroke="#1E3A8A" stroke-width="1.8" marker-start="url(#arrB0)" marker-end="url(#arrB0)"/>
+  <text x="395" y="541" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1E3A8A">3,160 mm overall X (2,800 mm bed + 360 mm IP54 cabinet)</text>
+  <line x1="728" y1="176" x2="728" y2="524" stroke="#1E3A8A" stroke-width="1.8" marker-start="url(#arrB0)" marker-end="url(#arrB0)"/>
+  <text x="742" y="350" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1E3A8A" transform="rotate(90 742 350)">1,960 mm overall Y (incl. tank)</text>
+
+  <!-- Right Column Specs + Market Benchmarks -->
+  <rect x="826" y="122" width="338" height="248" rx="10" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8"/>
+  <rect x="826" y="122" width="338" height="32" rx="8" fill="#1E3A8A"/>
+  <text x="842" y="143" font-size="12" font-weight="800" fill="#FFFFFF">CORE SPECIFICATIONS (INDICATIVE)</text>
+  <g font-size="10.8" fill="#0F172A">
+    <text x="842" y="176"><tspan font-weight="700" fill="#475569">Working Bed:</tspan> 1300×2500 (4×8 ft) / 5×10 ft</text>
+    <text x="842" y="200"><tspan font-weight="700" fill="#475569">B-Rep Envelope:</tspan> 3160 × 1960 × 1680 mm</text>
+    <text x="842" y="224"><tspan font-weight="700" fill="#475569">Spindle Options:</tspan> 1× / 2× / 3–4× (5.5–7.5 kW)</text>
+    <text x="842" y="248"><tspan font-weight="700" fill="#475569">Cooling:</tspan> SS-316 water bath + chiller</text>
+    <text x="842" y="272"><tspan font-weight="700" fill="#475569">Drive Spec:</tspan> Rack/Pinion X/Y + Ballscrew Z</text>
+    <text x="842" y="296"><tspan font-weight="700" fill="#475569">Motors:</tspan> Servo (preferred for hard granite)</text>
+    <text x="842" y="320"><tspan font-weight="700" fill="#475569">HSN Heading:</tspan> 8464 90 00 · 18% GST (Verify)</text>
+    <text x="842" y="344"><tspan font-weight="700" fill="#475569">CAD Status:</tspan> 19/19 valid · 0 collisions</text>
+  </g>
+
+  <rect x="826" y="388" width="338" height="178" rx="10" fill="#F0FDF4" stroke="#009B1F" stroke-width="2"/>
+  <text x="842" y="416" font-size="11.5" font-weight="800" fill="#166534">INDIA BENCHMARK PRICING (EX-GST)</text>
+  <g font-size="10.6" fill="#1E293B">
+    <text x="842" y="444">• Single-Head 4×8 ft: <tspan font-weight="800">₹5.5L – ₹7.0L</tspan></text>
+    <text x="842" y="468">• Heavy Single 5×10 ft: <tspan font-weight="800">₹7.0L – ₹9.0L+</tspan></text>
+    <text x="842" y="492">• Double / Multi-Head: <tspan font-weight="800">₹10.5L – ₹14.75L+</tspan></text>
+    <text x="842" y="516">• 4-Axis Rotary Statue: <tspan font-weight="800">₹11L – ₹18L+</tspan></text>
+    <text x="842" y="544" font-size="9.2" fill="#475569">Source: IndiaMART/TradeIndia benchmarks (verify live).</text>
+  </g>
+
+  <!-- 5-sheet index -->
+  <rect x="44" y="586" width="1120" height="148" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="64" y="614" font-size="12.5" font-weight="800" fill="#1E3A8A">UNIFIED 5-SHEET BLUEPRINT INDEX (SM-S01-I02 · v2.0)</text>
+  <g font-size="10.3">
+    <rect x="64" y="628" width="206" height="86" rx="8" fill="#FFFFFF" stroke="#FF7A00" stroke-width="1.8"/>
+    <text x="78" y="650" font-weight="800" fill="#C2410C">BP0 · System Overview</text>
+    <text x="78" y="670" fill="#334155">Plan view, bed envelope,</text>
+    <text x="78" y="686" fill="#334155">pricing &amp; HSN 8464 90 00.</text>
+
+    <rect x="284" y="628" width="206" height="86" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8"/>
+    <text x="298" y="650" font-weight="800" fill="#1E3A8A">BP1 · Single vs Multi-Head</text>
+    <text x="298" y="670" fill="#334155">Modular gantry swap: 1H,</text>
+    <text x="298" y="686" fill="#334155">2H, 3–4H &amp; 4th-axis rotary.</text>
+
+    <rect x="504" y="628" width="206" height="86" rx="8" fill="#FFFFFF" stroke="#009B1F" stroke-width="1.8"/>
+    <text x="518" y="650" font-weight="800" fill="#166534">BP2 · Wet Slurry &amp; Power</text>
+    <text x="518" y="670" fill="#334155">Closed-loop water bath,</text>
+    <text x="518" y="686" fill="#334155">VFD, RCD/ELCB &amp; E-stop.</text>
+
+    <rect x="724" y="628" width="206" height="86" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+    <text x="738" y="650" font-weight="800" fill="#92400E">BP3 · Gantry &amp; Z-Carriage</text>
+    <text x="738" y="670" fill="#334155">Linear rail bellows, spindle</text>
+    <text x="738" y="686" fill="#334155">clamp &amp; Z-clearance layout.</text>
+
+    <rect x="944" y="628" width="200" height="86" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+    <text x="958" y="650" font-weight="800" fill="#0F172A">BP4 · Apps &amp; Silicosis Safety</text>
+    <text x="958" y="670" fill="#334155">Temples, granite units, PPE</text>
+    <text x="958" y="686" fill="#334155">&amp; mandatory wet-cut rules.</text>
+  </g>
+
+  <rect x="44" y="750" width="1120" height="66" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/>
+  <text x="62" y="771" font-size="10.2" font-weight="800" fill="#92400E">MANDATORY DISCLAIMER:</text>
+  <text x="62" y="789" font-size="8.7" fill="#78350F">SMart Startups provides business ideas, information, research, education and structured guidance. It does not guarantee business success, profitability, customer demand, funding, government approvals or</text>
+  <text x="62" y="804" font-size="8.7" fill="#78350F">financial returns. Investment figures and projections are indicative and subject to actual market conditions. Customers must independently verify information and make their own business decisions.</text>
+
+  <line x1="44" y1="830" x2="1164" y2="830" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="44" y="852" font-size="10.5" font-weight="700" fill="#475569">SMart Startups · Sector 01: Manufacturing, Industrial &amp; Tech · Conceptual v2.0 Blueprint Set</text>
+  <text x="1164" y="852" text-anchor="end" font-size="10.5" font-weight="700" fill="#1E3A8A">Sheet 1 of 5 · NTS · 2027-01-02</text>
+</svg>
