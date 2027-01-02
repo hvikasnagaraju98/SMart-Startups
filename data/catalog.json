@@ -1,10 +1,11 @@
 {
   "platform": "SMart Startups",
-  "schemaVersion": "2.0.0",
-  "lastUpdated": "2027-01-01",
+  "schemaVersion": "2.0.1",
+  "lastUpdated": "2027-01-02",
   "language": "en",
   "supportedLanguagesFuture": ["en", "kn"],
-  "paidDownloadsStatus": "pending-secure-infrastructure",
+  "paidDownloadsStatus": "early-preview-s01-only-checkout-pending",
+  "engineeringStatusLabel": "CONCEPTUAL DESIGN – NOT VALIDATED FOR MANUFACTURING",
   "sectors": [
     {
       "number": "01",
@@ -18,9 +19,17 @@
           "slug": "s01-01-robotic-arm",
           "title": "Modular 6-Axis Robotic Arm",
           "category": "Robotics & Industrial Automation",
-          "previewTier": "F01 Overview (Webpage Text Only)",
+          "previewTier": "F01–F06 Early Preview (PDFs Open)",
           "url": "opportunities/s01-01-robotic-arm.html",
-          "pdfDownloadEnabled": false
+          "pdfDownloadEnabled": true,
+          "earlyPreviewPdfs": [
+            "releases/SM-S01-I01-F01_Business_Opportunity_Overview.pdf",
+            "releases/SM-S01-I01-F02_Market_Research_Report.pdf",
+            "releases/SM-S01-I01-F03_Manufacturing_Assembly_Blueprint.pdf",
+            "releases/SM-S01-I01-F04_Business_Model_Financial_Plan.pdf",
+            "releases/SM-S01-I01-F05_DPR_Implementation_Plan.pdf",
+            "releases/SM-S01-I01_Complete_Blueprint_Set_v2.pdf"
+          ]
         }
       ]
     },
