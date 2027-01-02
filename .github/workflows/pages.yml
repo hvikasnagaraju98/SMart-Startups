@@ -41,7 +41,14 @@ jobs:
             ! -path '_site/releases/SM-S01-I01-F03_Manufacturing_Assembly_Blueprint.pdf' \
             ! -path '_site/releases/SM-S01-I01-F04_Business_Model_Financial_Plan.pdf' \
             ! -path '_site/releases/SM-S01-I01-F05_DPR_Implementation_Plan.pdf' \
-            ! -path '_site/releases/SM-S01-I01_Complete_Blueprint_Set_v2.pdf' | grep -q .; then
+            ! -path '_site/releases/SM-S01-I01_Complete_Blueprint_Set_v2.pdf' \
+            ! -path '_site/releases/SM-S01-I02-F01_Business_Opportunity_Overview.pdf' \
+            ! -path '_site/releases/SM-S01-I02-F02_Market_Research_and_Opportunity_Report.pdf' \
+            ! -path '_site/releases/SM-S01-I02-F03_Manufacturing_and_Assembly_Blueprint.pdf' \
+            ! -path '_site/releases/SM-S01-I02-F04_Business_Model_and_Financial_Plan.pdf' \
+            ! -path '_site/releases/SM-S01-I02-F05_DPR_and_Implementation_Plan.pdf' \
+            ! -path '_site/releases/SM-S01-I02-F06_CAD_Blueprint_and_40Line_Material_List.pdf' \
+            ! -path '_site/releases/SM-S01-I02_Complete_Blueprint_Set_v2.pdf' | grep -q .; then
             echo "ERROR: Unapproved PDF detected inside _site/!"
             exit 1
           fi
