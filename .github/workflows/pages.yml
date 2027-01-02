@@ -48,7 +48,8 @@ jobs:
             ! -path '_site/releases/SM-S01-I02-F04_Business_Model_and_Financial_Plan.pdf' \
             ! -path '_site/releases/SM-S01-I02-F05_DPR_and_Implementation_Plan.pdf' \
             ! -path '_site/releases/SM-S01-I02-F06_CAD_Blueprint_and_40Line_Material_List.pdf' \
-            ! -path '_site/releases/SM-S01-I02_Complete_Blueprint_Set_v2.pdf' | grep -q .; then
+            ! -path '_site/releases/SM-S01-I02_Complete_Blueprint_Set_v2.pdf' \
+            ! -path '_site/releases/SM-S02-I01_Complete_Blueprint_Set_v2.pdf' | grep -q .; then
             echo "ERROR: Unapproved PDF detected inside _site/!"
             exit 1
           fi
