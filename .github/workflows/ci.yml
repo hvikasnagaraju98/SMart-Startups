@@ -48,10 +48,11 @@ jobs:
               "releases/SM-S01-I01-F05_DPR_Implementation_Plan.pdf",
               "releases/SM-S01-I01_Complete_Blueprint_Set_v2.pdf",
               "releases/SM-S01-I02-F01_Business_Opportunity_Overview.pdf",
-              "releases/SM-S01-I02-F02_Market_Research_Report.pdf",
-              "releases/SM-S01-I02-F03_Manufacturing_Assembly_Blueprint.pdf",
-              "releases/SM-S01-I02-F04_Business_Model_Financial_Plan.pdf",
-              "releases/SM-S01-I02-F05_DPR_Implementation_Plan.pdf",
+              "releases/SM-S01-I02-F02_Market_and_Competitor_Research.pdf",
+              "releases/SM-S01-I02-F03_Technical_Specs_and_Engineering.pdf",
+              "releases/SM-S01-I02-F04_Manufacturing_Process_and_Machinery.pdf",
+              "releases/SM-S01-I02-F05_Investment_Costing_and_Financial_Model.pdf",
+              "releases/SM-S01-I02-F06_Sales_Distribution_and_Execution.pdf",
               "releases/SM-S01-I02_Complete_Blueprint_Set_v2.pdf"
             ]);
             const forbiddenExts = new Set([".pdf", ".csv", ".step", ".stp", ".dxf", ".py", ".mjs", ".md", ".xlsx"]);
